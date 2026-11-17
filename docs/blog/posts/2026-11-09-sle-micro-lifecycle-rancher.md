@@ -1,6 +1,5 @@
 ---
 date: 2026-11-09
-draft: true
 authors:
   - coulof
 categories:
@@ -33,7 +32,7 @@ I drive SLE Micro's lifecycle from Rancher, the same way we drive Kubernetes. Ev
 ## Two kinds of OS change
 
 * **The weekly patch.** We stay on the same VM. `transactional-update` builds a new btrfs snapshot in the background. The node is drained, reboots into the snapshot, and comes back. If anything goes wrong, we boot the previous snapshot.
-* **The distribution bump**, twice a year, for example SLE Micro 6.1 to 6.2. Here SUSE recommends a fresh install. On SUSE Virtualization (Harvester), a fresh install is cheap : point the machine pool at the new image and let Rancher replace the nodes.
+* **The distribution bump**, once a year, for example SLE Micro 6.1 to 6.2. Here SUSE recommends a fresh install. On SUSE Virtualization (Harvester), a fresh install is cheap : point the machine pool at the new image and let Rancher replace the nodes.
 
 Both end with every node on the same version, and both start from Rancher.
 
