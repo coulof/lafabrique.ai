@@ -6,23 +6,23 @@ categories:
   - Kubernetes
   - SUSE
   - Linux
-title: "Patching and Upgrading SLE Micro from Rancher"
+title: "Patching and Upgrading SL Micro from Rancher"
 description: "Two OS lifecycles for SUSE Linux Micro nodes under K3s : weekly in-place patches with Fleet and the System Upgrade Controller, and distribution bumps by replacing nodes from a Rancher machine pool."
 ---
 
-# Patching and Upgrading SLE Micro from Rancher
+# Patching and Upgrading SL Micro from Rancher
 
 When you upgrade OpenShift :simple-redhat:, the operating system comes along. CoreOS and the cluster move together, node by node.
 
 The Rancher ecosystem, including [K3s](https://docs.k3s.io/){target="_blank"} :material-open-in-new: and [RKE2](https://docs.rke2.io/){target="_blank"} :material-open-in-new:, leaves the choice and management of the OS completely open.
 
-My recommendation is to use an immutable distribution. In my customer projects, that is most of the time [SLE Micro](https://documentation.suse.com/sle-micro/){target="_blank"} :simple-suse:.
+My recommendation is to use an immutable distribution. In my customer projects, that is most of the time [SL Micro](https://documentation.suse.com/sle-micro/){target="_blank"} :simple-suse:.
 
 The lifecycle is therefore split in two : Kubernetes upgrades on one side, OS upgrades underneath on the other. Rancher gives all the tools to manage both from a single stack.
 
-I drive SLE Micro's lifecycle from Rancher, the same way we drive Kubernetes. Everything runs on a live cluster while an application keeps answering.
+I drive SL Micro's lifecycle from Rancher, the same way we drive Kubernetes. Everything runs on a live cluster while an application keeps answering.
 
-<video autoplay loop muted playsinline preload="auto" width="100%" aria-label="SLE Micro lifecycle with Rancher, intro animation">
+<video autoplay loop muted playsinline preload="auto" width="100%" aria-label="SL Micro lifecycle with Rancher, intro animation">
   <source src="../../assets/images/suc-sle-micro/sl-micro-intro-1080p.mp4" type="video/mp4">
   <source src="../../assets/images/suc-sle-micro/sl-micro-intro-1080p.webm" type="video/webm">
 </video>
@@ -32,7 +32,7 @@ I drive SLE Micro's lifecycle from Rancher, the same way we drive Kubernetes. Ev
 ## Two kinds of OS change
 
 * **The weekly patch.** We stay on the same VM. `transactional-update` builds a new btrfs snapshot in the background. The node is drained, reboots into the snapshot, and comes back. If anything goes wrong, we boot the previous snapshot.
-* **The distribution bump**, once a year, for example SLE Micro 6.1 to 6.2. Here SUSE recommends a fresh install. On SUSE Virtualization (Harvester), a fresh install is cheap : point the machine pool at the new image and let Rancher replace the nodes.
+* **The distribution bump**, once a year, for example SL Micro 6.1 to 6.2. Here SUSE recommends a fresh install. On SUSE Virtualization (Harvester), a fresh install is cheap : point the machine pool at the new image and let Rancher replace the nodes.
 
 Both end with every node on the same version, and both start from Rancher.
 
@@ -43,13 +43,13 @@ Both end with every node on the same version, and both start from Rancher.
 | Node | Same VM, drain, reboot, uncordon | New VM joins, old VM removed |
 | Rollback | Boot the previous snapshot | Pool back to the previous image |
 
-The demo cluster has three SLE Micro 6.1 nodes on SUSE Virtualization, running K3s and managed by Rancher. Each node holds every role (control plane, etcd, worker), so they upgrade strictly one at a time. A small heartbeat page queries the cluster every second through a single floating IP and shows which pod and node answered.
+The demo cluster has three SL Micro 6.1 nodes on SUSE Virtualization, running K3s and managed by Rancher. Each node holds every role (control plane, etcd, worker), so they upgrade strictly one at a time. A small heartbeat page queries the cluster every second through a single floating IP and shows which pod and node answered.
 
 ## The weekly patch : Fleet and the System Upgrade Controller
 
 ### Stop nodes from patching themselves
 
-By default, SLE Micro patches and reboots itself on a timer. On a cluster node, that reboot happens without a drain. The machine pool's [cloud-init](https://github.com/coulof/sle-micro-os-lifecycle/blob/main/cloud-init/harvester-machine-pool-userdata.yaml){target="_blank"} :simple-github: registers the node with SCC, then turns self-patching off, so the cluster is the only owner of the OS lifecycle :
+By default, SL Micro patches and reboots itself on a timer. On a cluster node, that reboot happens without a drain. The machine pool's [cloud-init](https://github.com/coulof/sle-micro-os-lifecycle/blob/main/cloud-init/harvester-machine-pool-userdata.yaml){target="_blank"} :simple-github: registers the node with SCC, then turns self-patching off, so the cluster is the only owner of the OS lifecycle :
 
 ```yaml
 #cloud-config
@@ -186,7 +186,7 @@ fi
 
 The weekly patch on the demo cluster, 15 minutes squeezed into one (waiting phases at ×50) :
 
-<video controls muted playsinline preload="metadata" width="100%" aria-label="Weekly patch of SLE Micro from Rancher, time-lapse">
+<video controls muted playsinline preload="metadata" width="100%" aria-label="Weekly patch of SL Micro from Rancher, time-lapse">
   <source src="../../assets/images/suc-sle-micro/sle-micro-patch-1080p.mp4" type="video/mp4">
 </video>
 
@@ -219,7 +219,7 @@ kubectl get nodes -L os-lifecycle/os-version,os-lifecycle/rpm-fp,os-lifecycle/os
 
 ## The distribution bump : replace the nodes
 
-For SLE Micro 6.1 to 6.2, I don't migrate in place. In Rancher, under **Cluster Management**, I edit the [machine pool](https://docs.harvesterhci.io/v1.9/rancher/node/k3s-cluster#create-k3s-kubernetes-cluster){target="_blank"} :simple-suse:, switch the image to the SLE Micro 6.2 one, and save. The same change could be a Terraform diff.
+For SL Micro 6.1 to 6.2, I don't migrate in place. In Rancher, under **Cluster Management**, I edit the [machine pool](https://docs.harvesterhci.io/v1.9/rancher/node/k3s-cluster#create-k3s-kubernetes-cluster){target="_blank"} :simple-suse:, switch the image to the SL Micro 6.2 one, and save. The same change could be a Terraform diff.
 
 Rancher then rolls the pool :
 
@@ -231,11 +231,11 @@ Every node IP changes, but users hit a stable MetalLB VIP, so it doesn't matter.
 
 The 6.1 to 6.2 bump on the demo cluster, 15 minutes squeezed into one (waiting phases at ×40) :
 
-<video controls muted playsinline preload="metadata" width="100%" aria-label="SLE Micro 6.1 to 6.2 distribution bump from Rancher, time-lapse">
+<video controls muted playsinline preload="metadata" width="100%" aria-label="SL Micro 6.1 to 6.2 distribution bump from Rancher, time-lapse">
   <source src="../../assets/images/suc-sle-micro/sle-micro-bump-1080p.mp4" type="video/mp4">
 </video>
 
-In the clip, the new nodes show up as "SUSE Linux Enterprise Server 16.0" : SLE Micro 6.2 is built on the SLES 16 code base, and that is the OS name Kubernetes reports for those nodes.
+In the clip, the new nodes show up as "SUSE Linux Enterprise Server 16.0" : SL Micro 6.2 is built on the SLES 16 code base, and that is the OS name Kubernetes reports for those nodes.
 
 ## Trade-offs and what's left
 
@@ -247,10 +247,10 @@ This is a prototype. Its limits :
 
 ## Conclusion
 
-On SLE Micro, patches stay in place through snapshots, and distribution bumps replace the nodes. With [Fleet](https://fleet.rancher.io/){target="_blank"} :material-open-in-new:, the [System Upgrade Controller](https://documentation.suse.com/suse-edge/3.7/html/edge/components-system-upgrade-controller.html){target="_blank"} :simple-suse: and a machine pool, Rancher starts both, and a rollback stops the rollout on the failing node.
+On SL Micro, patches stay in place through snapshots, and distribution bumps replace the nodes. With [Fleet](https://fleet.rancher.io/){target="_blank"} :material-open-in-new:, the [System Upgrade Controller](https://documentation.suse.com/suse-edge/3.7/html/edge/components-system-upgrade-controller.html){target="_blank"} :simple-suse: and a machine pool, Rancher starts both, and a rollback stops the rollout on the failing node.
 
 The Plans, scripts and cloud-init are in the [sle-micro-os-lifecycle repository](https://github.com/coulof/sle-micro-os-lifecycle){target="_blank"} :simple-github:. To go further :
 
 * [K3s automated upgrades with SUC](https://docs.k3s.io/upgrades/automated){target="_blank"} :material-open-in-new:
 * [SUSE Linux Micro documentation](https://documentation.suse.com/sle-micro/){target="_blank"} :simple-suse:
-* [Installing SUSE Linux Micro on Hyper-V](2026-04-16-sles-micro-hyper-v.md), if you want to try SLE Micro on your laptop first
+* [Installing SUSE Linux Micro on Hyper-V](2026-04-16-sles-micro-hyper-v.md), if you want to try SL Micro on your laptop first
