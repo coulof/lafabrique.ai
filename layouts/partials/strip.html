@@ -1,7 +1,7 @@
 {{- /* Marking strip: No. / Family / Date / Read / Tags. Context: dict "m" meta "page" page */ -}}
 <div class="strip mk">
   <div><span>No.</span>{{ .m.no }}</div>
-  <div><span>Family</span>{{ .m.fam.en }} / {{ .m.fam.fr }}</div>
+  <div><span>Family</span>{{ .m.fam.en }}{{ if ne .m.fam.en .m.fam.fr }} / {{ .m.fam.fr }}{{ end }}</div>
   <div><span>Date</span>{{ .m.date }}</div>
   <div><span>Read</span>{{ .m.read }}</div>
   <div><span>Tags</span>{{ delimit (.page.Params.categories | default slice) ", " }}</div>

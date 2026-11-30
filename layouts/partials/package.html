@@ -1,7 +1,7 @@
 {{- /* Post card. Context: dict "page" p "big" bool */ -}}
 {{- $m := partial "meta.html" .page -}}
 <a class="pk{{ if .big }} big{{ end }}" style="--fld:{{ $m.fam.field }};--on:{{ $m.fam.on }}" href="{{ .page.RelPermalink }}">
-  <div class="top"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}<br>{{ $m.fam.fr }}</span></div>
+  <div class="top"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}{{ if ne $m.fam.en $m.fam.fr }}<br>{{ $m.fam.fr }}{{ end }}</span></div>
   <div class="pic">{{ partial "pictogram.html" (dict "fam" $m.fam "rot" $m.rot) }}</div>
   <h3>{{ $m.title }}</h3>
   {{- if and .big .page.Description }}<p>{{ .page.Description }}</p>{{ end }}

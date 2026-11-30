@@ -18,7 +18,7 @@
 {{- end -}}
 
 <section class="band" aria-label="Post" data-pagefind-ignore>
-  <div class="tl"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}<br>{{ $m.fam.fr }}</span></div>
+  <div class="tl"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}{{ if ne $m.fam.en $m.fam.fr }}<br>{{ $m.fam.fr }}{{ end }}</span></div>
   <div class="pic">{{ partial "pictogram.html" (dict "fam" $m.fam "rot" $m.rot) }}</div>
   <h1>{{ $m.title }}</h1>
   {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}

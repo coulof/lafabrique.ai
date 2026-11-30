@@ -14,6 +14,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
 .mk{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:0.01em;line-height:1.35}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px 12px;z-index:9}
 
 /* masthead */
@@ -50,7 +51,7 @@ button,input{font:inherit;color:inherit}
 .pk.big h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-0.04em;line-height:1.02}
 .pk.big p{max-width:46ch;margin:0 0 18px;font-size:16px;line-height:1.45;opacity:.85}
 .pk .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid currentColor;padding-top:7px;gap:8px;font:400 12px/1.35 var(--mono)}
-.pk .ms span{display:block;opacity:.7}.pk .ms>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk .ms span{display:block;opacity:.82}.pk .ms>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1.5px solid var(--rule);padding:14px 0 0}
 .sec h2{grid-column:span 4;font-weight:500;font-size:28px;letter-spacing:-0.035em;line-height:1.05;margin:0}
 .sec .sub{grid-column:span 8;color:var(--mute);max-width:60ch;margin:4px 0 0}
@@ -88,7 +89,7 @@ footer.foot a{text-underline-offset:3px}
 .band .lede{grid-column:1/span 7;margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;opacity:.88}
 .band .strip{grid-column:1/-1;border-top-color:currentColor;border-bottom:0}
 .band .strip>div{border-right-color:color-mix(in srgb,currentColor 35%,transparent)}
-.band .strip span{color:inherit;opacity:.7}
+.band .strip span{color:inherit;opacity:.82}
 .hero{margin:16px 0 0;border-radius:3px;overflow:hidden;background:var(--card)}
 .hero video,.hero img{display:block;width:100%;height:auto}
 .hero figure{margin:0}.hero figcaption{padding:8px 0 0}

@@ -4,7 +4,7 @@ title = "la fabrique"
 enableEmoji = true
 enableRobotsTXT = false
 summaryLength = 0
-ignoreFiles = ['\.DS_Store$']
+ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$']
 
 [params]
   description = "Kubernetes, storage, networking and AI, written up as products in a range."

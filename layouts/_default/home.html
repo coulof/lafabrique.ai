@@ -13,7 +13,8 @@
   <div><span>Latest</span>{{ with $latest }}{{ (index . 0).Date.Format "02.01.2006" }}{{ end }}</div>
 </div>
 
-<section class="shelf" id="shelf" aria-label="Latest posts">
+<h2 class="sr">Latest</h2>
+<section class="shelf" id="shelf">
 {{- range $i, $p := first 9 $latest }}
   {{ partial "package.html" (dict "page" $p "big" (eq $i 0)) }}
 {{- end }}
