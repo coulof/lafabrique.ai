@@ -1,0 +1,12 @@
+$ kubectl ko nbctl lr-route-list vpc-tenant-b
+IPv4 Routes
+Route Table <main>:
+            192.168.56.50             192.168.56.62 src-ip
+         192.168.56.48/28             192.168.56.49 src-ip
+                0.0.0.0/0             10.144.124.30 dst-ip
+
+$ kubectl ko nbctl lr-policy-list vpc-tenant-c
+Routing Policies
+     31000                        ip4.dst == 192.168.56.64/28           allow
+     29100                  ip4.src == $VEG.4352ff7237d4.ipv4         reroute             192.168.56.67
+     29100                   ip4.src == $VEG.4352ff7237d4_ip4         reroute             192.168.56.67

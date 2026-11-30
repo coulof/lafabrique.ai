@@ -1,0 +1,7 @@
+# From a pod on the transit subnet (10.144.124.22) to the DNAT ports
+$ nc -v -w3 10.144.124.16 2222
+nc: connect to 10.144.124.16 port 2222 (tcp) timed out: Operation in progress
+$ nc -v -w3 10.144.124.20 2222
+nc: connect to 10.144.124.20 port 2222 (tcp) timed out: Operation in progress
+$ nc -v -w3 10.144.124.19 2222
+nc: connect to 10.144.124.19 port 2222 (tcp) failed: Connection refused

@@ -1,0 +1,13 @@
+$ kubectl ko nbctl lr-nat-list vpc-tenant-a
+TYPE             GATEWAY_PORT          MATCH                 EXTERNAL_IP        EXTERNAL_PORT    LOGICAL_IP          EXTERNAL_MAC         LOGICAL_PORT
+snat                                                         10.144.124.16                       192.168.56.32/28
+
+$ kubectl ko nbctl lr-lb-list vpc-tenant-a
+UUID                                    LB                  PROTO      VIP                   IPs
+837a9f33-0918-41b5-94fd-27028a403069    dnat-tenant-a-ss    tcp        10.144.124.16:2222    192.168.56.34:22
+
+$ kubectl ko nbctl lr-nat-list vpc-tenant-b
+(empty: the NAT is in the gateway pod)
+
+$ kubectl ko nbctl lr-nat-list vpc-tenant-c
+(empty: the NAT is in the gateway pods)

@@ -1,0 +1,26 @@
+$ kubectl get ovn-eips,ovn-snat-rules,ovn-dnat-rules -A | grep tenant
+NAME                                      V4IP            V6IP   MAC                 TYPE   NAT         READY   EXTERNALSUBNET
+ovneip.kubeovn.io/vpc-tenant-a-external   10.144.124.17          4e:18:60:f7:ba:a9   lrp                true    external
+ovneip.kubeovn.io/vpc-tenant-a-nat-eip    10.144.124.16          92:5c:89:74:a3:99   nat    dnat,snat   true    external
+ovneip.kubeovn.io/vpc-tenant-b-external   10.144.124.12          ba:5d:13:0b:c0:76   lrp                true    external
+ovneip.kubeovn.io/vpc-tenant-c-external   10.144.124.21          da:e4:5b:8c:50:28   lrp                true    external
+NAME                                   VPC            V4EIP           V6EIP   V4IPCIDR           V6IPCIDR   READY
+ovnsnatrule.kubeovn.io/snat-tenant-a   vpc-tenant-a   10.144.124.16           192.168.56.32/28              true
+NAME                                       VPC            EIP                    PROTOCOL   V4EIP           V6EIP   V4IP            V6IP   INTERNALPORT   EXTERNALPORT   IPNAME   READY
+ovndnatrule.kubeovn.io/dnat-tenant-a-ssh   vpc-tenant-a   vpc-tenant-a-nat-eip   tcp        10.144.124.16           192.168.56.34          22             2222                    true
+
+$ kubectl get iptables-eips,vpc-nat-gateways | grep tenant
+NAME                                  IP              MAC                 NAT         NATGWDP         READY
+iptableseip.kubeovn.io/eip-tenant-b   10.144.124.20   8a:3a:7d:0f:a0:50   dnat,snat   gw-tenant-b     true
+NAME                                     VPC            SUBNET            LANIP
+vpcnatgateway.kubeovn.io/gw-tenant-b     vpc-tenant-b   subnet-tenant-b   192.168.56.62
+
+$ kubectl get veg -n tenant-c -o wide
+NAME          VPC            REPLICAS   BFD ENABLED   EXTERNAL SUBNET   PHASE       READY   INTERNAL IPS        EXTERNAL IPS        WORKING NODES   AGE
+gw-tenant-c   vpc-tenant-c   1          false         external          Completed   true    ["192.168.56.67"]   ["10.144.124.19"]   ["hv-02"]       71m
+
+$ kubectl get vmi -A -o wide | grep tenant
+NAMESPACE   NAME                    AGE    PHASE     IP              NODENAME   READY   LIVE-MIGRATABLE   PAUSED
+tenant-a    vm-tenant-a             62m    Running   192.168.56.34   hv-02      True    True              
+tenant-b    vm-tenant-b             3d2h   Running   192.168.56.50   hv-04      True    True              
+tenant-c    vm-tenant-c             69m    Running   192.168.56.66   hv-04      True    True              

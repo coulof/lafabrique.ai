@@ -1,0 +1,88 @@
+--- current post
++++ proposal
+@@ -49,7 +49,7 @@
+ 4. NAT happens on the router. The active chassis sends traffic out of its physical NIC, and BFD handles chassis failover.
+ 
+ > [!NOTE] Why is the label not automatic ?
+-> The controller only sets the label itself on the legacy path : the `ovn-external-gw-config` ConfigMap for the default VPC, where you list nodes in `external-gw-nodes`. On the CRD path (custom VPC with `enableExternal` or `extraExternalSubnets`), I found no code that labels nodes, so it stays your choice. That makes sense : only nodes wired to the external VLAN can be gateways. With no ready labeled node, the router port has no chassis and the reconcile fails. TODO: confirm with the Kube-OVN maintainers.
++> The controller only sets the label itself on the legacy path : the `ovn-external-gw-config` ConfigMap for the default VPC, where you list nodes in `external-gw-nodes`. On the CRD path (custom VPC with `enableExternal` or `extraExternalSubnets`), I found no code that labels nodes, so it stays your choice. That makes sense : only nodes wired to the external VLAN can be gateways. With no ready labeled node, the router port has no chassis and the reconcile fails. I reproduced it on v1.16.2 : nothing labeled the nodes and the controller logged `no external gw nodes` (see Step 2).
+ 
+ ## Feature comparison
+ 
+@@ -143,7 +143,7 @@
+ 
+ ### Step 2 : Tenant A, OVN Gateway
+ 
+-`Vpc` with `enableExternal` and `extraExternalSubnets`, an `OvnEip` of type `lrp` for the router port, an `OvnEip` of type `nat`, an `OvnSnatRule` for the subnet, and an `OvnDnatRule` for SSH. TODO: test output.
++`Vpc` with `enableExternal` and `extraExternalSubnets`, an `OvnEip` of type `lrp` for the router port, an `OvnEip` of type `nat`, an `OvnSnatRule` for the subnet, and an `OvnDnatRule` for SSH.
+ 
+ {{< diagram "kube-ovn-vpc-ns-nat" "Tenant A, OVN Gateway: the logical router vpc-tenant-a does SNAT and DNAT between the subnet and the transit network" >}}
+ 
+@@ -252,17 +252,25 @@
+ ```
+ 
+ > [!WARNING] Label a gateway node first
+-> The VPC needs at least one node labeled as external gateway. Without it the controller logs `no external gw nodes`, the router port gets no chassis, and the `OvnEip` of type `nat` stays without an IP.
++> The VPC needs at least one node labeled as external gateway. Without it the router port gets no chassis, the `OvnEip` of type `nat` stays without an IP, and the controller logs :
+ >
++> ```text
++> failed to add external subnet external connection for vpc vpc-tenant-a, error no external gw nodes
++> ```
++>
+ > ```bash
+ > kubectl label node hv-04 ovn.kubernetes.io/external-gw=true
+ > ```
+ >
+ > Every VPC with `enableExternal` then gets its router port on that node, not only this one.
+ 
++Once the node is labeled, kvovn-topo shows it as the active gateway of the router ports.
++
++![kvovn-topo chassis view: hv-04 is marked gateway, and the router ports vpc-tenant-a-external and vpc-tenant-b-external list hv-04 as active gateway](/assets/images/kube-ovn-vpc/kvovn-topo-chassis.png)
++
+ ### Step 3 : Tenant B, VPC NAT Gateway
+ 
+-`VpcNatGateway` with a `lanIp` on the tenant subnet, `IptablesEIP`, `IptablesSnatRule`, `IptablesDnatRule`, and a `policySrc` route on the VPC. TODO: test output.
++`VpcNatGateway` with a `lanIp` on the tenant subnet, `IptablesEIP`, `IptablesSnatRule`, `IptablesDnatRule`, and a `policySrc` route on the VPC.
+ 
+ {{< diagram "kube-ovn-vpc-ns-natgw" "Tenant B, VPC NAT Gateway: a gateway pod does iptables SNAT and DNAT, and a policySrc route on the logical router sends the VM traffic to it" >}}
+ 
+@@ -503,10 +511,38 @@
+ 
+ {{< details title="Verification commands" >}}
+ 
+-TODO: `kubectl get veg`, `kubectl ko nbctl lr-policy-list vpc-tenant-c`, `iptables -t nat -S` in the gateway pods.
++```bash
++kubectl get veg -n tenant-c -o wide
++kubectl ko nbctl lr-nat-list vpc-tenant-a
++kubectl ko nbctl lr-lb-list vpc-tenant-a
++kubectl ko nbctl lr-route-list vpc-tenant-b
++kubectl ko nbctl lr-policy-list vpc-tenant-c
++kubectl exec -n kube-system vpc-nat-gw-gw-tenant-b-0 -- iptables-legacy -t nat -S
++kubectl exec -n tenant-c deploy/gw-tenant-c -c gateway -- iptables -t nat -S
++```
+ 
+ {{< /details >}}
+ 
++## Where the NAT lives
++
++Once the three tenants run, OVN and the gateways show where each translation happens.
++
++`lr-nat-list` lists the NAT entries of a logical router. Tenant A has one, the SNAT. Its DNAT is not in that list: on v1.16.2 the `OvnDnatRule` becomes a load balancer on the router, so it appears in `lr-lb-list`. Tenants B and C list nothing, although both translate addresses, because their NAT happens in the gateway pods.
++
++![lr-nat-list and lr-lb-list: tenant A has a SNAT entry and a DNAT load balancer, tenants B and C have no NAT entry](/assets/images/kube-ovn-vpc/ovn-nat-lists.png)
++
++For B, the router only steers : a `policySrc` route sends the VM to the gateway pod. For C, Kube-OVN adds the reroute policy itself.
++
++![Routes of vpc-tenant-b with the policySrc route to 192.168.56.62, and policies of vpc-tenant-c with the automatic reroute to the gateway pod](/assets/images/kube-ovn-vpc/ovn-routes-policies.png)
++
++The translation is in the pods : SNAT and DNAT rules in `iptables` for B, a single MASQUERADE rule for C.
++
++![iptables nat tables of the NAT gateway pod (SNAT and DNAT to 192.168.56.50:22) and of the egress gateway (MASQUERADE)](/assets/images/kube-ovn-vpc/gateway-iptables.png)
++
++[kvovn-topo]({{< relref "2026-10-29-following-a-packet-through-ovn.md" >}}) shows the same picture in one tree : `nat 1 · lb 1` for tenant A, `nat 0 (+1 NAT gw)` for B and three policies for C.
++
++![kvovn-topo VPC tree with the three tenant VPCs, their routers, switches and the shared external switch](/assets/images/kube-ovn-vpc/kvovn-topo-vpcs.png)
++
+ ## Limits
+ 
+ > [!WARNING] Know these before you pick

@@ -1,0 +1,5 @@
+$ kubectl -n kube-system logs deploy/kube-ovn-controller | grep -E "vpc-tenant-a|no external gw nodes"
+E1130 13:59:20.570432       7 vpc.go:716] failed to add external subnet external connection for vpc vpc-tenant-a, error no external gw nodes
+E1130 13:59:20.570460       7 vpc.go:637] failed to handle update external subnet for vpc vpc-tenant-a, no external gw nodes
+E1130 13:59:20.583282       7 vpc.go:716] failed to add external subnet external connection for vpc vpc-tenant-a, error no external gw nodes
+E1130 13:59:20.607230       7 vpc.go:716] failed to add external subnet external connection for vpc vpc-tenant-a, error no external gw nodes

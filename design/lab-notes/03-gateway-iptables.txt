@@ -1,0 +1,22 @@
+$ kubectl exec -n kube-system vpc-nat-gw-gw-tenant-b-0 -- iptables-legacy -t nat -S | grep -E "SNAT|DNAT"
+-A PREROUTING -j DNAT_FILTER
+-A POSTROUTING -j SNAT_FILTER
+-A DNAT_FILTER -j EXCLUSIVE_DNAT
+-A DNAT_FILTER -j SHARED_DNAT
+-A HAIRPIN_SNAT -o net1 -m mark --mark 0x1/0x1 -m conntrack --ctstate DNAT --ctorigdst 10.144.124.20 -j SNAT --to-source 10.144.124.20 --random-fully
+-A SHARED_DNAT -d 10.144.124.20/32 -p tcp -m tcp --dport 2222 -j DNAT --to-destination 192.168.56.50:22
+-A SHARED_SNAT -s 192.168.56.48/28 -o net2 -j SNAT --to-source 10.144.124.20 --random-fully
+-A SNAT_FILTER -j EXCLUSIVE_SNAT
+-A SNAT_FILTER -j SHARED_SNAT
+-A SNAT_FILTER -j HAIRPIN_SNAT
+
+$ kubectl exec -n tenant-c deploy/gw-tenant-c -c gateway -- iptables -t nat -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N VEG-MASQUERADE
+-A PREROUTING -i eth0 -j MARK --set-xmark 0x4000/0x4000
+-A POSTROUTING -j VEG-MASQUERADE
+-A VEG-MASQUERADE -j MARK --set-xmark 0x0/0xffffffff
+-A VEG-MASQUERADE -j MASQUERADE --random-fully
