@@ -1,0 +1,14 @@
+# Identification key (style C). Example matching content/blog/kube-ovn-gateways.diagram.yaml.
+rows:
+  - q: Need inbound access (EIP, FIP, DNAT)?
+    yes: {go: 3}
+    no: {go: 2}
+  - q: Need ECMP across several gateway instances?
+    yes: {outcome: Egress gateway, family: net}
+    no: {go: 4}
+  - q: Need per-EIP QoS, Service takeover or shared DNAT?
+    yes: {outcome: NAT gateway, family: virt}
+    no: {go: 4}
+  - q: VLAN provider network available on the nodes?
+    yes: {outcome: OVN gateway, family: os}
+    no: {outcome: NAT gateway, family: virt}

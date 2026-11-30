@@ -1,0 +1,25 @@
+{{- /* {{< key "name" >}}  identification key from data/keys/<name>.yaml (style C).
+       Complete without JavaScript: each answer is a link to another row or an outcome. */ -}}
+{{- $name := .Get 0 -}}
+{{- $k := index hugo.Data.keys $name -}}
+{{- if not $k }}{{ errorf "key %q not found in data/keys: %s" $name .Position }}{{ end -}}
+{{- $fams := hugo.Data.families -}}
+<div class="key" id="key-{{ $name }}">
+{{- range $i, $r := $k.rows }}
+  {{- $no := printf "%02d" (add $i 1) }}
+  <section class="krow" id="key-{{ $name }}-{{ $no }}">
+    <span class="mk kno">{{ $no }}</span>
+    <p class="kq">{{ $r.q }}</p>
+    <div class="kans">
+    {{- range $a := slice (dict "label" "Yes" "to" $r.yes) (dict "label" "No" "to" $r.no) }}
+      {{- with $a.to.go }}
+      <a class="kbtn" href="#key-{{ $name }}-{{ printf "%02d" (int .) }}">{{ $a.label }}<small class="mk">go to {{ printf "%02d" (int .) }}</small></a>
+      {{- else }}
+      {{- $f := index (where $fams "key" ($a.to.family | default "k8s")) 0 }}
+      <a class="kbtn out" style="--fld:{{ $f.field }};--on:{{ $f.on }}" href="{{ $a.to.href | default "#" }}">{{ $a.label }}<small class="mk">{{ $a.to.outcome }}</small></a>
+      {{- end }}
+    {{- end }}
+    </div>
+  </section>
+{{- end }}
+</div>

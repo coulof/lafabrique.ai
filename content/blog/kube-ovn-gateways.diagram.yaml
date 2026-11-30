@@ -1,0 +1,18 @@
+title: Kube-OVN, which gateway for a VPC
+nodes:
+  inbound: {text: "Need inbound access?", sub: "EIP · FIP · DNAT", at: [480, 50], strong: true}
+  ecmp:    {text: "Need ECMP across several\ngateway instances?", at: [210, 200]}
+  qos:     {text: "Per-EIP QoS, Service takeover\nor shared DNAT?", at: [750, 200]}
+  vlan:    {text: "VLAN provider network\navailable on the nodes?", at: [480, 335]}
+  egress:  {text: "EGRESS GATEWAY", kind: outcome, color: eg, at: [130, 470]}
+  ovn:     {text: "OVN GATEWAY", sub: "OVN NAT rules", kind: outcome, color: ovn, at: [480, 470]}
+  nat:     {text: "NAT GATEWAY", kind: outcome, color: nat, at: [830, 470]}
+edges:
+  - {from: inbound, to: ecmp, label: "no · outbound", route: down}
+  - {from: inbound, to: qos, label: "yes · inbound", route: down}
+  - {from: ecmp, to: egress, label: "yes", route: down, fx: -80, tx: 0}
+  - {from: ecmp, to: vlan, label: "no", route: side, fx: 80}
+  - {from: qos, to: nat, label: "yes", route: down, fx: 80, tx: 0}
+  - {from: qos, to: vlan, label: "no", route: side, fx: -80}
+  - {from: vlan, to: ovn, label: "yes", route: down}
+  - {from: vlan, to: nat, label: "no", route: down, fx: 90, tx: -60, my: 412}
