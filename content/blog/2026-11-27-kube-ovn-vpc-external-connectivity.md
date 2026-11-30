@@ -11,14 +11,14 @@ authors:
   - "coulof"
 callouts:
   - {value: "3", label: "ways to connect a custom VPC to the external network"}
-  - {value: "10", label: "gateway replicas at most for the Egress Gateway"}
+  - {value: "0", label: "gateway pods in the data path with the OVN Gateway"}
   - {value: "3 s", label: "until BFD declares a peer down, with the defaults"}
 draft: true
 ---
 
 A Kube-OVN custom VPC can reach the external network in three ways :
 
-* **[VPC NAT Gateway](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-vpc-nat-gateway)** : a pod translates the traffic with iptables. Pick it for [FIP](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-floating-ip), [DNAT](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-dnat-rules), [per-EIP QoS](https://kubeovn.github.io/docs/stable/en/vpc/vpc-qos/#eip-qos) or [Service takeover](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#vpc-nat-gateway-taking-over-kubernetes-services).
+* **[VPC NAT Gateway](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-vpc-nat-gateway)** : a pod translates the traffic with `iptables`. Pick it for [FIP](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-floating-ip), [DNAT](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#create-dnat-rules), [per-EIP QoS](https://kubeovn.github.io/docs/stable/en/vpc/vpc-qos/#eip-qos), or [Service takeover](https://kubeovn.github.io/docs/stable/en/vpc/vpc/#vpc-nat-gateway-taking-over-kubernetes-services).
 * **[OVN Gateway](https://kubeovn.github.io/docs/stable/en/vpc/ovn-eip-fip-snat/)** : the OVN logical router does the NAT, with no gateway pod. Pick it when you want NAT inside OVN and can provide a VLAN subnet.
 * **[VPC Egress Gateway](https://kubeovn.github.io/docs/stable/en/vpc/vpc-egress-gateway/)** : several pods share outbound SNAT through ECMP. Pick it for outbound-only traffic with a stable source IP.
 
@@ -28,23 +28,28 @@ A Kube-OVN custom VPC can reach the external network in three ways :
 
 {{< diagram "kube-ovn-vpc-exits-rows" "Three ways out of a Kube-OVN VPC, one line each from the OVN logical router to the external network" >}}
 
-* **NAT Gateway.** Traffic leaves OVN, goes through a multi-NIC pod, and iptables translates it there.
+* **NAT Gateway.** Traffic leaves OVN, goes through a multi-NIC pod, and `iptables` translates it there.
 * **OVN Gateway.** The logical router does the NAT. No gateway pod sits in the data path.
 * **Egress Gateway.** Several gateway pods share the load through ECMP. They do SNAT only.
 
-> **Macvlan** gives a pod its own MAC address on a physical NIC, so the pod appears as a separate device on the LAN. It needs a network that accepts several MACs per port, so it does not work on public clouds.
+> [!NOTE] Macvlan
+> macvlan gives a pod its own MAC address on a physical NIC, so the pod appears as a separate device on the LAN. It needs a network that accepts several MACs per port, so it does not work on public clouds.
 
-> **BFD** (Bidirectional Forwarding Detection, RFC 5880) is a hello protocol between two peers. The peer is declared down after `multiplier × minRX` ms without a hello, 3 s with the defaults (1000 ms, 3). The router then drops that next hop.
+> [!NOTE] BFD
+> BFD (Bidirectional Forwarding Detection, RFC 5880) is a hello protocol between two peers. The peer is declared down after `multiplier × minRX` ms without a hello, 3 s with the defaults (1000 ms, 3). The router then drops that next hop. Lower `minRX` and `multiplier` to fail over faster; the docs claim under one second.
+
+> [!NOTE] Terms
+> **EIP** is an external IP owned by the VPC. **FIP** maps one external IP to one pod or VM. **SNAT** rewrites the source address of outbound traffic, **DNAT** rewrites the destination of inbound traffic (a port forward). **ECMP** spreads flows over several equal next hops. **LRP** is a logical router port.
 
 ## How the OVN Gateway attaches
 
 1. A `ProviderNetwork` names the host NIC, a `Vlan` sets the VLAN ID, and a `Subnet` on that VLAN holds the external CIDR.
 2. `enableExternal` or `extraExternalSubnets` on the VPC makes the controller create a router port named `<vpc>-<external-subnet>`.
-3. You choose the gateway nodes by labelling them `ovn.kubernetes.io/external-gw=true`. The controller puts the labelled nodes in the router port's gateway chassis list.
+3. You choose the gateway nodes by labeling them `ovn.kubernetes.io/external-gw=true`. The controller puts the labeled nodes in the router port's gateway chassis list.
 4. NAT happens on the router. The active chassis sends traffic out of its physical NIC, and BFD handles chassis failover.
 
 > [!NOTE] Why is the label not automatic ?
-> The controller only sets the label itself on the legacy path : the `ovn-external-gw-config` ConfigMap for the default VPC, where you list nodes in `external-gw-nodes`. On the CRD path (custom VPC with `enableExternal` or `extraExternalSubnets`), I found no code that labels nodes, so it stays your choice. That makes sense : only nodes wired to the external VLAN can be gateways. With no ready labelled node, the router port has no chassis and the reconcile fails. TODO: confirm with the Kube-OVN maintainers.
+> The controller only sets the label itself on the legacy path : the `ovn-external-gw-config` ConfigMap for the default VPC, where you list nodes in `external-gw-nodes`. On the CRD path (custom VPC with `enableExternal` or `extraExternalSubnets`), I found no code that labels nodes, so it stays your choice. That makes sense : only nodes wired to the external VLAN can be gateways. With no ready labeled node, the router port has no chassis and the reconcile fails. TODO: confirm with the Kube-OVN maintainers.
 
 ## Feature comparison
 
@@ -55,12 +60,12 @@ A Kube-OVN custom VPC can reach the external network in three ways :
 | EIP, FIP, DNAT | Yes | Yes | No |
 | Gateway pod in data path | Yes | No | Yes |
 | High availability | Replicas with BFD | BFD through the VPC `enableBfd` | ECMP active-active with BFD |
-| Throughput scaling | No | Not documented | Yes, up to 10 replicas |
+| Throughput scaling | No | Not documented | Yes, add replicas |
 | Per-EIP QoS | Yes (`qosPolicy`) | No QoS field in the CRDs | Not documented |
 | Service takeover | Yes | Not documented | Not documented |
-| Load-balanced DNAT (`type: share`) | Yes | No | No |
+| Load-balanced DNAT (`type: share`) | Yes (not in the v1.16.2 CRDs) | No | No |
 | BGP / EVPN | BGP speaker | Not documented | BGP and EVPN |
-| Needs Macvlan | Yes | No, provider network and VLAN subnet | Yes |
+| Needs macvlan | Yes | No, provider network and VLAN subnet | Yes |
 
 "Not documented" means the docs and CRD specs are silent. It does not mean unsupported.
 
@@ -71,15 +76,22 @@ A Kube-OVN custom VPC can reach the external network in three ways :
 * **FIP or DNAT, per-EIP QoS, or Service takeover :** NAT Gateway. It has the most features.
 * **FIP or DNAT without a gateway pod :** OVN Gateway. You need to be comfortable with OVN, and the external subnet must be a provider-network VLAN subnet.
 * **Outbound only, stable source IP, several gateway instances :** Egress Gateway.
-* **Public cloud :** neither NAT Gateway nor Egress Gateway, because Macvlan needs user-defined MACs. Whether the OVN Gateway works there is unverified.
+* **Public cloud :** neither NAT Gateway nor Egress Gateway, because macvlan needs user-defined MACs. Whether the OVN Gateway works there is unverified.
 
 ## Lab
 
-One Harvester 1.9 cluster, one shared transit network, three tenant VPCs, one pattern each. Each VPC has one VM and its own `/28`. The upstream firewall only knows the transit subnet, so it needs no route to the tenant subnets. TODO: Kube-OVN version, node count.
+One Harvester 1.9 cluster, one shared transit network, three tenant VPCs, one pattern each. Each VPC has one VM and its own `/28`. The upstream firewall only knows the transit subnet, so it needs no route to the tenant subnets. It runs Kube-OVN v1.16.2 from the Harvester `kubeovn-operator` addon, on 4 nodes (3 control-plane and etcd, 1 worker).
+
+| | Mode | Subnet | External IP | VM |
+| --- | --- | --- | --- | --- |
+| Transit | shared | `10.144.124.0/27` | upstream firewall `.30` | n/a |
+| Tenant A | OVN Gateway | `192.168.56.32/28` | NAT IP `.16`, router port `.17` | `.34` |
+| Tenant B | VPC NAT Gateway | `192.168.56.48/28` | EIP `.20`, gateway pod `.18` | `.50` |
+| Tenant C | VPC Egress Gateway | `192.168.56.64/28` | egress IP `.19` | `.66` |
 
 ### Step 1 : Transit network
 
-A `ProviderNetwork` on the host NIC, an untagged `Vlan`, and a `Subnet` named `external` for the transit CIDR. All three tenants share it. TODO: the node labelling step (see the note above).
+A `ProviderNetwork` on the host NIC, an untagged `Vlan`, and a `Subnet` named `external` for the transit CIDR. All three tenants share it. TODO: the node labeling step (see the note above).
 
 ```yaml
 # 1. Map physical NIC to a Kube-OVN ProviderNetwork
@@ -131,7 +143,9 @@ spec:
 
 ### Step 2 : Tenant A, OVN Gateway
 
-`Vpc` with `enableExternal` and `extraExternalSubnets`, an `OvnEip` of type `lrp` for the router port, an `OvnEip` of type `nat`, an `OvnSnatRule` for the subnet and an `OvnDnatRule` for SSH. TODO: test output.
+`Vpc` with `enableExternal` and `extraExternalSubnets`, an `OvnEip` of type `lrp` for the router port, an `OvnEip` of type `nat`, an `OvnSnatRule` for the subnet, and an `OvnDnatRule` for SSH. TODO: test output.
+
+{{< diagram "kube-ovn-vpc-ns-nat" "Tenant A, OVN Gateway: the logical router vpc-tenant-a does SNAT and DNAT between the subnet and the transit network" >}}
 
 ```yaml
 # 1. Namespace
@@ -241,6 +255,8 @@ spec:
 
 `VpcNatGateway` with a `lanIp` on the tenant subnet, `IptablesEIP`, `IptablesSnatRule`, `IptablesDnatRule`, and a `policySrc` route on the VPC. TODO: test output.
 
+{{< diagram "kube-ovn-vpc-ns-natgw" "Tenant B, VPC NAT Gateway: a gateway pod does iptables SNAT and DNAT, and a policySrc route on the logical router sends the VM traffic to it" >}}
+
 ```yaml
 # 1. Namespace for Tenant B
 apiVersion: v1
@@ -273,7 +289,7 @@ spec:
   - tenant-b
   enableExternal: true
   extraExternalSubnets:
-  - external                         # Transit Subnet name from 01-transit-network.yaml
+  - external                         # Transit Subnet name from Step 1
   staticRoutes:
   # Upstream default gateway via transit network
   - cidr: 0.0.0.0/0
@@ -357,9 +373,15 @@ spec:
   internalPort: "22"
 ```
 
+> [!WARNING] Two traps in this manifest
+> * The NAT gateway pod takes `.18` on the external subnet, so the EIP must use another address (`.20` here).
+> * The `policySrc` route must be a `/32` for the VM, not the subnet `/28`. Kube-OVN already installs a `policySrc` route from the subnet CIDR to the subnet gateway, and a `/28` here fights with it : the next hop flips between `.49` and `.62`.
+
 ### Step 4 : Tenant C, VPC Egress Gateway
 
 `VpcEgressGateway` with `internalSubnet`, `externalSubnet` and a `snat: true` policy. Kube-OVN creates the logical router policy itself. TODO: source IP seen from outside, then `replicas: 2` with BFD and a failover test.
+
+{{< diagram "kube-ovn-vpc-ns-egw" "Tenant C, VPC Egress Gateway: an automatic policy on the logical router reroutes outbound traffic to the gateway pods, which SNAT it. There is no inbound path" >}}
 
 ```yaml
 # 1. Namespace for Tenant C
@@ -393,7 +415,7 @@ spec:
   - tenant-c
   enableExternal: true
   extraExternalSubnets:
-  - external                         # Transit Subnet name from 01-transit-network.yaml
+  - external                         # Transit Subnet name from Step 1
   staticRoutes:
   - cidr: 0.0.0.0/0
     nextHopIP: 10.144.124.30         # Upstream gateway IP (VyOS / Perimeter Firewall)
@@ -444,7 +466,7 @@ spec:
     subnets:
     - subnet-tenant-c
   # bfd:
-  #   enabled: true                  # Enable BFD probe (<1s failover); requires vpc.spec.bfdPort
+  #   enabled: true                  # Enable BFD probe (3 s with defaults, tune minRX/multiplier for under 1 s); requires vpc.spec.bfdPort
 ```
 
 {{< details title="Verification commands" >}}
@@ -456,7 +478,7 @@ TODO: `kubectl get veg`, `kubectl ko nbctl lr-policy-list vpc-tenant-c`, `iptabl
 ## Limits
 
 > [!WARNING] Know these before you pick
-> * Egress Gateway does not record source address translation relationships.
+> * Egress Gateway does not record the source address translation mapping (which pod IP became which egress IP).
 > * NAT Gateway Service takeover supports `ExternalTrafficPolicy: Cluster` only.
 > * OVN Gateway does not maintain routes for additional external networks. Configure them in the VPC spec.
 > * Whether the modes can be mixed in one VPC is unverified.
@@ -467,8 +489,9 @@ TODO: 2 to 3 sentences, ending on a limit or next step (for example BGP with the
 
 ## Further reading
 
-* [Kube-OVN VPC Egress Gateway](https://kubeovn.github.io/docs/v1.17.x/en/vpc/vpc-egress-gateway/)
-* Kube-OVN VPC NAT Gateway and OVN EIP, FIP and SNAT pages. TODO: add verified URLs.
+* [Kube-OVN VPC Egress Gateway](https://kubeovn.github.io/docs/stable/en/vpc/vpc-egress-gateway/)
+* [Kube-OVN VPC and VPC NAT Gateway](https://kubeovn.github.io/docs/stable/en/vpc/vpc/)
+* [Kube-OVN OVN EIP, FIP and SNAT](https://kubeovn.github.io/docs/stable/en/vpc/ovn-eip-fip-snat/)
 * [Harvester v1.9 : Kube-OVN VPC](https://docs.harvesterhci.io/v1.9/networking/kubeovn-vpc)
 * [Harvester v1.9 : VPC NAT Gateway](https://docs.harvesterhci.io/v1.9/networking/kubeovn-vpcnatgateway)
 * [Following a packet through OVN]({{< relref "2026-10-29-following-a-packet-through-ovn.md" >}})
