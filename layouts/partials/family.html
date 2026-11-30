@@ -1,0 +1,20 @@
+{{- /* Returns the family (a data/families.yaml entry) for a page: front matter `family:` first,
+       then the first family whose categories match, then the last entry (default). */ -}}
+{{- $page := . -}}
+{{- $fams := hugo.Data.families -}}
+{{- $s := newScratch -}}
+{{- with $page.Params.family -}}
+  {{- $key := . -}}
+  {{- range $fams }}{{ if eq .key $key }}{{ $s.Set "f" . }}{{ end }}{{ end -}}
+  {{- if not ($s.Get "f") }}{{ warnf "%s: unknown family %q" $page.File.Path $key }}{{ end -}}
+{{- end -}}
+{{- if not ($s.Get "f") -}}
+  {{- $cats := apply ($page.Params.categories | default slice) "lower" "." -}}
+  {{- range $fams -}}
+    {{- $fam := . -}}
+    {{- if not ($s.Get "f") -}}
+      {{- range .categories }}{{ if in $cats (lower .) }}{{ $s.Set "f" $fam }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($s.Get "f" | default (index $fams (sub (len $fams) 1))) -}}

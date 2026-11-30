@@ -1,0 +1,8 @@
+{{- if .IsBlock -}}
+{{- $n := add (.Page.Store.Get "fig" | default 0) 1 -}}
+{{- .Page.Store.Set "fig" $n -}}
+{{- $cap := .Title | default .PlainText -}}
+<figure class="img"><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"><figcaption class="mk"><span>Fig. {{ $n }}</span>{{ $cap }}</figcaption></figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- end -}}

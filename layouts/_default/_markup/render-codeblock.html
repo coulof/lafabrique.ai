@@ -1,0 +1,5 @@
+{{- $r := transform.HighlightCodeBlock . -}}
+{{- $lines := add (strings.Count "\n" (strings.TrimRight "\n" .Inner)) 1 -}}
+{{- $lang := .Type | default "text" -}}
+{{- $labels := dict "yaml" "YAML" "yml" "YAML" "sh" "Shell" "bash" "Shell" "shell" "Shell" "console" "Console" "json" "JSON" "diff" "Diff" "go" "Go" "python" "Python" "text" "Text" "toml" "TOML" "dockerfile" "Dockerfile" "hcl" "HCL" "ini" "INI" "js" "JavaScript" "powershell" "PowerShell" -}}
+<figure class="code"><figcaption class="mk"><span>{{ index $labels $lang | default $lang }}</span><span>{{ $lines }} line{{ if gt $lines 1 }}s{{ end }}</span><button class="copy" type="button">Copy</button></figcaption>{{ $r.Wrapped }}</figure>

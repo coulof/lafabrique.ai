@@ -1,0 +1,4 @@
+{{ define "main" }}
+<section class="listhead"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</section>
+{{ partial "index-rows.html" (.Pages.ByDate.Reverse) }}
+{{ end }}

@@ -1,0 +1,2 @@
+{{- /* Displayed title: emoji stripped, front matter untouched. */ -}}
+{{- return (.Title | replaceRE `[\x{1F000}-\x{1FFFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}\x{200D}]` "" | strings.TrimSpace) -}}

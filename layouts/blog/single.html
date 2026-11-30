@@ -1,0 +1,55 @@
+{{ define "bodystyle" }}{{ $f := partial "family.html" . }}--fld:{{ $f.field }};--on:{{ $f.on }}{{ end }}
+{{ define "main" }}
+{{- $m := partial "meta.html" . -}}
+{{- $c := .Content -}}
+
+{{- /* hero: first video or figure in the intro, before the first H2 */ -}}
+{{- $intro := index (split $c "<h2 ") 0 -}}
+{{- $hero := "" -}}
+{{- with findRE `(?s)<figure class="img">.*?</figure>|<video.*?</video>` $intro 1 }}{{ $hero = index . 0 }}{{ end -}}
+{{- if $hero }}{{ $c = strings.Replace $c $hero "" 1 }}{{ end -}}
+
+{{- /* callouts before the first H2 */ -}}
+{{- with .Params.callouts -}}
+  {{- $calls := `<div class="calls">` -}}
+  {{- range first 3 . }}{{ $calls = printf `%s<div><b>%s</b><span class="mk">%s</span></div>` $calls (.value | string | htmlEscape) (.label | htmlEscape) }}{{ end -}}
+  {{- $calls = printf "%s</div>\n<h2 " $calls -}}
+  {{- $c = strings.Replace $c "<h2 " $calls 1 -}}
+{{- end -}}
+
+<section class="band" aria-label="Post" data-pagefind-ignore>
+  <div class="tl"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}<br>{{ $m.fam.fr }}</span></div>
+  <div class="pic">{{ partial "pictogram.html" (dict "fam" $m.fam "rot" $m.rot) }}</div>
+  <h1>{{ $m.title }}</h1>
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ partial "strip.html" (dict "m" $m "page" .) }}
+</section>
+{{ with $hero }}<div class="hero">{{ . | safeHTML }}</div>{{ end }}
+
+<div class="layout">
+  <aside class="rail" data-pagefind-ignore>
+    <div class="stick">
+      <nav aria-label="Contents">
+        <button class="railtoggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+        <h2>Contents</h2>
+        <ol class="toc" id="toc">{{ partial "toc-items.html" .Fragments.Headings }}</ol>
+      </nav>
+      {{ with .Params.spec }}
+      <div class="spec"><h2>Spec</h2><dl>{{ range . }}<dt>{{ .k }}</dt><dd>{{ .v | markdownify }}</dd>{{ end }}</dl></div>
+      {{ end }}
+    </div>
+  </aside>
+  <article data-pagefind-body data-pagefind-meta="title:{{ $m.title }}">
+    {{ $c | safeHTML }}
+  </article>
+</div>
+
+{{- $next := slice -}}
+{{- with .NextInSection }}{{ $next = $next | append . }}{{ with .NextInSection }}{{ $next = $next | append . }}{{ end }}{{ end -}}
+{{- if lt (len $next) 2 }}{{ with .PrevInSection }}{{ $next = $next | append . }}{{ end }}{{ end -}}
+{{ if $next }}
+<section class="more" aria-labelledby="more-h" data-pagefind-ignore><h2 id="more-h">Next in the range</h2>
+  <div class="grid">{{ range first 2 $next }}{{ partial "package.html" (dict "page" .) }}{{ end }}</div>
+</section>
+{{ end }}
+{{ end }}

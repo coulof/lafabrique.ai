@@ -1,0 +1,7 @@
+{{- /* Map of RelPermalink -> zero-padded number, by publication order (oldest = 001).
+       Call through partialCached. Drafts are not in site.RegularPages unless built with -D. */ -}}
+{{- $m := dict -}}
+{{- range $i, $p := (where site.RegularPages "Section" "blog").ByDate -}}
+  {{- $m = merge $m (dict $p.RelPermalink (printf "%03d" (add $i 1))) -}}
+{{- end -}}
+{{- return $m -}}

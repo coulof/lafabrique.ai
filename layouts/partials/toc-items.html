@@ -1,0 +1,5 @@
+{{- /* Level 2 headings, walking through any parent H1. Context: .Fragments.Headings */ -}}
+{{- range . -}}
+  {{- if eq .Level 2 -}}<li><a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
+  {{- else }}{{ partial "toc-items.html" .Headings }}{{ end -}}
+{{- end -}}

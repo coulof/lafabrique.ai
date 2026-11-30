@@ -1,0 +1,9 @@
+{{- /* Index rows for a list of pages. Context: pages */ -}}
+<ol class="idx">
+{{- range . }}
+  {{- $m := partial "meta.html" . }}
+  <li><a href="{{ .RelPermalink }}" style="--fld:{{ $m.fam.field }}"><span class="no mk">No. {{ $m.no }}</span><span class="sw"></span><span class="t">{{ $m.title }}</span><span class="fam mk">{{ $m.fam.en }}</span><span class="m mk">{{ $m.date }}<br>{{ $m.read }}</span></a></li>
+{{- else }}
+  <li class="empty">Nothing here yet.</li>
+{{- end }}
+</ol>

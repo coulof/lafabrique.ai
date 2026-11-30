@@ -1,0 +1,6 @@
+{{- /* {{< video src="/assets/images/x/y.mp4" poster="/assets/images/x/y.jpg" caption="..." loop=true >}} */ -}}
+{{- $loop := .Get "loop" -}}
+{{- $n := add (.Page.Store.Get "film" | default 0) 1 -}}
+{{- .Page.Store.Set "film" $n -}}
+<figure class="vid"><video {{ if $loop }}autoplay loop{{ else }}controls{{ end }} muted playsinline preload="metadata"{{ with .Get "poster" }} poster="{{ . }}"{{ end }}{{ with .Get "caption" }} aria-label="{{ . }}"{{ end }}><source src="{{ .Get "src" }}" type="video/mp4"></video>
+{{- with .Get "caption" }}<figcaption class="mk"><span>Film {{ $n }}</span>{{ . }}</figcaption>{{ end }}</figure>

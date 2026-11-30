@@ -1,0 +1,4 @@
+<footer class="foot mk">
+  <span>la fabrique · lafabrique.ai · coulof</span>
+  <span>{{ range $i, $m := site.Menus.footer }}{{ if $i }} · {{ end }}<a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>{{ end }} · <a href="/blog/index.xml">RSS</a></span>
+</footer>

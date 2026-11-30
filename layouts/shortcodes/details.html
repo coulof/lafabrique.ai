@@ -1,0 +1,3 @@
+<details class="fold"><summary>{{ .Get "title" | default "Details" }}</summary>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</details>

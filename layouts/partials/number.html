@@ -1,0 +1,2 @@
+{{- /* Post number for a page, e.g. "038". */ -}}
+{{- return (index (partialCached "numbers.html" "n") .RelPermalink) -}}

@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+{{- $latest := $posts.ByDate.Reverse -}}
+{{- $mins := 0 }}{{ range $posts }}{{ $mins = add $mins .ReadingTime }}{{ end -}}
+<section class="intro" id="top">
+  <h1>Notes from the workshop. Kubernetes, virtualization, networking and the AI that runs on them.</h1>
+</section>
+<div class="strip mk">
+  <div><span>Posts</span>{{ len $posts }}</div>
+  <div><span>Since</span>{{ with $posts.ByDate }}{{ (index . 0).Date.Format "2006" }}{{ end }}</div>
+  <div><span>Families</span>{{ len hugo.Data.families }}</div>
+  <div><span>Reading time</span>{{ div $mins 60 }} h</div>
+  <div><span>Latest</span>{{ with $latest }}{{ (index . 0).Date.Format "02.01.2006" }}{{ end }}</div>
+</div>
+
+<section class="shelf" id="shelf" aria-label="Latest posts">
+{{- range $i, $p := first 9 $latest }}
+  {{ partial "package.html" (dict "page" $p "big" (eq $i 0)) }}
+{{- end }}
+</section>
+
+<section id="range">
+  <div class="sec"><h2>The range</h2><p class="sub">Seven families. Each has one colour field, one pictogram and a bilingual label. Pick one to see its posts.</p></div>
+  <div class="fams">
+  {{- range hugo.Data.families }}
+    {{- $f := . }}
+    {{- $n := 0 }}{{ range $posts }}{{ if eq (partial "family.html" .).key $f.key }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    <a class="fm" style="--fld:{{ .field }}" href="/family/{{ .key }}/">{{ partial "pictogram.html" (dict "fam" .) }}<div><span class="n">{{ printf "%02d" $n }}</span><b>{{ .en }}</b><small>{{ .fr }}</small></div></a>
+  {{- end }}
+  </div>
+</section>
+
+<section id="index">
+  <div class="sec"><h2>Index</h2><p class="sub">Every post, newest first. Number, family, title, date, reading time.</p></div>
+  {{ partial "index-rows.html" $latest }}
+</section>
+{{ end }}

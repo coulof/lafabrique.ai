@@ -1,0 +1,51 @@
+# Order equals resolution priority: first match wins. The last entry is the default.
+# Source of truth: handoff/VISUAL_IDENTITY.md section 3 and 7.
+- key: ai
+  en: AI
+  fr: Intelligence artificielle
+  field: "#f2581d"
+  on: "#0f1115"
+  categories: [AI]
+  pictogram: '<circle cx="12" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="60" cy="12" r="5"/><circle cx="12" cy="36" r="5"/><circle cx="36" cy="36" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="36" r="5"/><circle cx="12" cy="60" r="5"/><circle cx="36" cy="60" r="5"/><circle cx="60" cy="60" r="5"/>'
+- key: net
+  en: Networking
+  fr: Réseau
+  field: "#0b5f7a"
+  on: "#ffffff"
+  categories: [Networking]
+  pictogram: '<circle cx="14" cy="36" r="10"/><circle cx="58" cy="14" r="8"/><circle cx="58" cy="58" r="8"/><path d="M14 36L58 14M14 36L58 58" stroke="currentColor" stroke-width="4"/>'
+- key: virt
+  en: Virtualization
+  fr: Virtualisation
+  field: "#2c46d1"
+  on: "#ffffff"
+  categories: [Harvester, Virtualization, Disaster Recovery]
+  pictogram: '<rect x="6" y="6" width="60" height="60" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="32" height="32"/>'
+- key: sto
+  en: Storage
+  fr: Stockage
+  field: "#d4f04c"
+  on: "#0f1115"
+  categories: [Storage, Dell]
+  pictogram: '<rect x="8" y="10" width="56" height="14" rx="7"/><rect x="8" y="29" width="56" height="14" rx="7"/><rect x="8" y="48" width="56" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="4"/>'
+- key: os
+  en: Linux
+  fr: Système
+  field: "#30ba78"
+  on: "#0f1115"
+  categories: [Linux, SUSE]
+  pictogram: '<path d="M10 16l20 20-20 20" fill="none" stroke="currentColor" stroke-width="6"/><rect x="36" y="50" width="28" height="6"/>'
+- key: tool
+  en: Tools
+  fr: Outils
+  field: "#c7b9f7"
+  on: "#1f1446"
+  categories: [Tools, Development, DevOps, Ansible, Announcements]
+  pictogram: '<path d="M8 8h12v44h44v12H8z"/><path d="M28 8l36 36H28z" opacity=".45"/>'
+- key: k8s
+  en: Kubernetes
+  fr: Kubernetes
+  field: "#1c1f24"
+  on: "#eef0f3"
+  categories: []
+  pictogram: '<rect x="8" y="8" width="24" height="24"/><rect x="40" y="8" width="24" height="24"/><rect x="8" y="40" width="24" height="24"/><rect x="40" y="40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="4"/>'

@@ -1,0 +1,8 @@
+{{ define "bodystyle" }}{{ $f := index (where hugo.Data.families "key" .Params.key) 0 }}--fld:{{ $f.field }};--on:{{ $f.on }}{{ end }}
+{{ define "main" }}
+{{- $f := index (where hugo.Data.families "key" .Params.key) 0 -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if eq (partial "family.html" .).key $f.key }}{{ $posts = $posts | append . }}{{ end }}{{ end -}}
+<section class="listhead fam-head"><h1>{{ $f.en }} / {{ $f.fr }}</h1><p>{{ len $posts }} posts. <a href="/#range">All families</a></p></section>
+{{ partial "index-rows.html" $posts }}
+{{ end }}
