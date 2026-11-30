@@ -1,0 +1,5 @@
+{{- /* Heading id compatible with the old Material site (Python-Markdown toc.slugify), so in-post
+       links and deep links from outside keep working. ASCII only: accented letters are dropped. */ -}}
+{{- $t := . | plainify | htmlUnescape | lower -}}
+{{- $t = replaceRE `[^\w\s-]` "" $t | strings.TrimSpace -}}
+{{- return (replaceRE `[-\s]+` "-" $t) -}}

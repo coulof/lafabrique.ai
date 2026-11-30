@@ -1,1 +1,1 @@
-<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}</h{{ .Level }}>
+<h{{ .Level }} id="{{ partial "anchor.html" .Text }}">{{ .Text | safeHTML }}</h{{ .Level }}>
