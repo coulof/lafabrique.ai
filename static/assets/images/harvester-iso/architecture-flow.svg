@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%">
+  <defs>
+    <style>
+      .box { rx: 10px; ry: 10px; stroke-width: 2px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: 15px; }
+      .desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 400; font-size: 12px; }
+      .arrow { stroke-width: 2px; marker-end: url(#arrowhead); }
+      .badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0284c7" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e11d48" />
+    </marker>
+    <linearGradient id="grad-tool" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="grad-ansible" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="grad-dell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="grad-harvester" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="#f8fafc" rx="16" />
+  <rect width="958" height="418" x="1" y="1" fill="none" stroke="#e2e8f0" stroke-width="2" rx="16" />
+
+  <!-- Stage 1: Build & Remaster -->
+  <g transform="translate(30, 40)">
+    <!-- Config YAML Box -->
+    <rect class="box" x="0" y="20" width="180" height="70" fill="#ffffff" stroke="#94a3b8" />
+    <text class="title" x="15" y="48" fill="#0f172a">1. Site YAML Config</text>
+    <text class="desc" x="15" y="68" fill="#64748b">Disk, Bond, IP, VIP, Token</text>
+
+    <!-- Stock ISO Box -->
+    <rect class="box" x="0" y="110" width="180" height="70" fill="#ffffff" stroke="#94a3b8" />
+    <text class="title" x="15" y="138" fill="#0f172a">Upstream Harvester ISO</text>
+    <text class="desc" x="15" y="158" fill="#64748b">v1.8.2 Stock Image (~4 GB)</text>
+
+    <!-- Connectors to Toolchain -->
+    <path d="M 180 55 L 230 100" stroke="#0284c7" class="arrow" />
+    <path d="M 180 145 L 230 105" stroke="#0284c7" class="arrow" />
+
+    <!-- Toolchain Box -->
+    <rect class="box" x="240" y="40" width="220" height="130" fill="url(#grad-tool)" stroke="#0284c7" />
+    <rect x="252" y="52" width="196" height="24" rx="6" fill="#0369a1" />
+    <text class="badge" x="350" y="68" fill="#ffffff">harvester-iso-remaster</text>
+    <text class="desc" x="255" y="98" fill="#cbd5e1">• harvester-cmdline (Go engine)</text>
+    <text class="desc" x="255" y="118" fill="#cbd5e1">• Buffer guard &lt; 2048 bytes</text>
+    <text class="desc" x="255" y="138" fill="#cbd5e1">• xorriso + EFI boot image</text>
+
+    <!-- Output Remastered ISO -->
+    <path d="M 460 105 L 500 105" stroke="#0284c7" class="arrow" />
+    <rect class="box" x="510" y="70" width="160" height="70" fill="#ffffff" stroke="#0284c7" />
+    <text class="title" x="525" y="98" fill="#0369a1">Remastered ISO</text>
+    <text class="desc" x="525" y="118" fill="#64748b">GRUB params baked in</text>
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="40" y1="230" x2="920" y2="230" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6,6" />
+
+  <!-- Stage 2: Ansible + iDRAC Automation -->
+  <g transform="translate(30, 260)">
+    <!-- Ansible Playbook Box -->
+    <rect class="box" x="0" y="10" width="230" height="110" fill="url(#grad-ansible)" stroke="#e11d48" />
+    <rect x="12" y="20" width="140" height="22" rx="5" fill="#e11d48" />
+    <text class="badge" x="82" y="35" fill="#ffffff">Ansible Playbook</text>
+    <text class="desc" x="15" y="62" fill="#f8fafc">• redfish_command: VirtualMediaInsert</text>
+    <text class="desc" x="15" y="82" fill="#f8fafc">• redfish_command: SetOneTimeBoot</text>
+    <text class="desc" x="15" y="102" fill="#f8fafc">• redfish_command: PowerForceRestart</text>
+
+    <!-- Arrow to Dell iDRAC -->
+    <path d="M 230 65 L 340 65" stroke="#e11d48" class="arrow" marker-end="url(#arrowhead-red)" />
+    <text class="desc" x="242" y="55" fill="#e11d48" font-weight="600">Redfish REST API</text>
+
+    <!-- Dell PowerEdge iDRAC Box -->
+    <rect class="box" x="350" y="10" width="250" height="110" fill="url(#grad-dell)" stroke="#0284c7" />
+    <text class="title" x="365" y="38" fill="#ffffff">Dell PowerEdge iDRAC 9</text>
+    <text class="desc" x="365" y="62" fill="#e0f2fe">• Mounts ISO as Virtual CD</text>
+    <text class="desc" x="365" y="82" fill="#e0f2fe">• Boots UEFI target once</text>
+    <text class="desc" x="365" y="102" fill="#e0f2fe">• Zero network rootfs download</text>
+
+    <!-- Arrow to Harvester Node -->
+    <path d="M 600 65 L 700 65" stroke="#0284c7" class="arrow" />
+    <text class="desc" x="612" y="55" fill="#0284c7" font-weight="600">Local Boot</text>
+
+    <!-- Target Node Box -->
+    <rect class="box" x="710" y="10" width="220" height="110" fill="url(#grad-harvester)" stroke="#059669" />
+    <text class="title" x="725" y="38" fill="#ffffff">Harvester Node</text>
+    <text class="desc" x="725" y="62" fill="#d1fae5">• Auto-reads /proc/cmdline</text>
+    <text class="desc" x="725" y="82" fill="#d1fae5">• Unattended install runs</text>
+    <text class="desc" x="725" y="102" fill="#d1fae5">• Ready in minutes</text>
+  </g>
+</svg>
