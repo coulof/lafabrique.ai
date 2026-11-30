@@ -1,0 +1,4 @@
+{{- /* Family keys a page belongs to: its main family, plus the family its subtopic maps to. */ -}}
+{{- $keys := slice (partial "family.html" .).key -}}
+{{- with .Params.subtopic }}{{ with index hugo.Data.subtopics . }}{{ if not (in $keys .) }}{{ $keys = $keys | append . }}{{ end }}{{ end }}{{ end -}}
+{{- return $keys -}}

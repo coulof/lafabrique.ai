@@ -2,7 +2,7 @@
 {{ define "main" }}
 {{- $f := index (where hugo.Data.families "key" .Params.key) 0 -}}
 {{- $posts := slice -}}
-{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if eq (partial "family.html" .).key $f.key }}{{ $posts = $posts | append . }}{{ end }}{{ end -}}
-<section class="listhead fam-head"><h1>{{ $f.en }} / {{ $f.fr }}</h1><p>{{ len $posts }} posts. <a href="/#range">All families</a></p></section>
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ if in (partial "topics.html" .) $f.key }}{{ $posts = $posts | append . }}{{ end }}{{ end -}}
+<section class="listhead fam-head"><h1>{{ $f.en }} / {{ $f.fr }}</h1><p>{{ len $posts }} posts. <a href="/#topics">All topics</a></p></section>
 {{ partial "index-rows.html" $posts }}
 {{ end }}

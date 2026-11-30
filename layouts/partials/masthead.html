@@ -1,7 +1,7 @@
 <header class="masthead">
   <a class="logo" href="/" aria-label="la fabrique, home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h5v17h17v5H2z" fill="currentColor"/><path d="M11 2h13v13z" fill="currentColor" opacity=".35"/></svg>la fabrique</a>
   <nav aria-label="Main">
-    <a href="/#shelf">Latest</a><a href="/#range">Range</a><a href="/#index">Index</a>{{ range site.Menus.main }}<a href="{{ .URL }}" target="_blank" rel="noopener">{{ .Name }}</a>{{ end }}
+    <a href="/#shelf">Latest</a><a href="/#topics">Topics</a><a href="/#index">Index</a>{{ range site.Menus.main }}<a href="{{ .URL }}" target="_blank" rel="noopener">{{ .Name }}</a>{{ end }}
   </nav>
   <form class="find" role="search" action="/blog/" onsubmit="return false">
     <label class="mk" for="q">Find</label>

@@ -20,12 +20,12 @@
 {{- end }}
 </section>
 
-<section id="range">
-  <div class="sec"><h2>The range</h2><p class="sub">Seven families. Each has one colour field, one pictogram and a bilingual label. Pick one to see its posts.</p></div>
+<section id="topics">
+  <div class="sec"><h2>Topics</h2><p class="sub">Pick a topic to see every post on it, newest first. The number is how many posts it holds.</p></div>
   <div class="fams">
   {{- range hugo.Data.families }}
     {{- $f := . }}
-    {{- $n := 0 }}{{ range $posts }}{{ if eq (partial "family.html" .).key $f.key }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- $n := 0 }}{{ range $posts }}{{ if in (partial "topics.html" .) $f.key }}{{ $n = add $n 1 }}{{ end }}{{ end }}
     <a class="fm" style="--fld:{{ .field }}" href="/family/{{ .key }}/">{{ partial "pictogram.html" (dict "fam" .) }}<div><span class="n">{{ printf "%02d" $n }}</span><b>{{ .en }}</b><small>{{ .fr }}</small></div></a>
   {{- end }}
   </div>

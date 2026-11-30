@@ -37,7 +37,6 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 ├── Taskfile.yml               # setup, serve, diagrams, build, cf:deploy
 ├── content/
 │   ├── _index.md              # home (layout: layouts/_default/home.html)
-│   ├── resume.md              # /resume/ (not in nav)
 │   ├── blog/                  # posts: YYYY-MM-DD-slug.md, URL is /blog/<slug>/
 │   │   └── *.diagram.yaml     # diagram specs, next to the post that uses them
 │   └── family/_content.gotmpl # generates /family/<key>/ pages from data/families.yaml
@@ -69,7 +68,8 @@ description: "One or two sentences. Used as the lede and for SEO."
 categories: [Kubernetes, Networking]
 authors: [coulof]
 # draft: true            # excluded from production builds
-# family: net            # optional override of the category mapping
+# family: net            # main topic, overrides the category mapping
+# subtopic: Kube-OVN     # shown on cards and in the strip; data/subtopics.yaml can also file it under another topic
 # callouts:              # optional, max 3, figures that appear in the text
 #   - {value: "3", label: "nodes, upgraded one at a time"}
 # spec:                  # optional rail card

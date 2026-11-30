@@ -4,5 +4,5 @@
   <div><span>Family</span>{{ .m.fam.en }}{{ if ne .m.fam.en .m.fam.fr }} / {{ .m.fam.fr }}{{ end }}</div>
   <div><span>Date</span>{{ .m.date }}</div>
   <div><span>Read</span>{{ .m.read }}</div>
-  <div><span>Tags</span>{{ delimit (.page.Params.categories | default slice) ", " }}</div>
+  <div><span>Tags</span>{{ with .page.Params.subtopic }}{{ . }}{{ if $.page.Params.categories }}, {{ end }}{{ end }}{{ delimit (.page.Params.categories | default slice) ", " }}</div>
 </div>

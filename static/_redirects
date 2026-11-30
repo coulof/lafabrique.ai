@@ -1,4 +1,7 @@
 # Cloudflare Pages redirects. First match wins.
+# The resume page is gone.
+/resume/  /  301
+
 # Old Material blog archive and pagination have no equivalent: send to the index.
 /blog/archive/*  /blog/  301
 /blog/page/*     /blog/  301
