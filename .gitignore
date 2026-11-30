@@ -14,3 +14,11 @@ __pycache__/
 
 # WSL / Windows NTFS alternate data stream metadata
 *:Zone.Identifier
+
+# Hugo
+public/
+resources/_gen/
+.hugo_build.lock
+
+# macOS
+.DS_Store

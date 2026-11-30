@@ -1,0 +1,3 @@
+{{ range hugo.Data.families }}
+  {{ $.AddPage (dict "path" .key "title" (printf "%s / %s" .en .fr) "kind" "page" "type" "family" "params" (dict "key" .key)) }}
+{{ end }}
