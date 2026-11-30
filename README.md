@@ -103,6 +103,8 @@ The post number (`No. 038`) is computed at build time by publication order among
 | Decision key | `{{< key "name" >}}`, rows in `data/keys/name.yaml` |
 | Link to another post | `[text]({{< relref "YYYY-MM-DD-slug.md" >}})` |
 
+Images and inlined diagrams in a post open in a lightbox on click (Enter on keyboard, Esc to close); images wrapped in a link are left alone.
+
 External links open in a new tab and get a `↗` marker automatically; do not add icons or `{target=...}`. Emoji are stripped from displayed titles only.
 
 ### Diagrams

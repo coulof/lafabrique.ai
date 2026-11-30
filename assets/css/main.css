@@ -214,3 +214,15 @@ figure.diagram{margin:14px 0 32px}
 .kbtn.out{background:var(--fld);color:var(--on)}.kbtn.out small{color:inherit;opacity:.8}
 .kbtn:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:640px){.krow{grid-template-columns:2em minmax(0,1fr)}.kans{grid-column:1/-1}}
+
+/* lightbox */
+.zoomable{cursor:zoom-in}
+dialog.lb{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(96vw,1600px);max-width:none;max-height:96vh;border-radius:3px;overflow:hidden}
+dialog.lb::backdrop{background:rgb(16 18 20 / .86)}
+.lb-x{position:absolute;top:8px;right:8px;z-index:1;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--hair);border-radius:3px;background:var(--bg);cursor:pointer}
+.lb-x:hover{background:var(--card)}
+.lb-view{overflow:auto;max-height:calc(96vh - 64px);padding:56px 16px 8px;background:var(--bg)}
+.lb-view img{display:block;margin:0 auto;max-width:100%;max-height:calc(96vh - 150px);width:auto;height:auto;cursor:zoom-in;background:var(--card)}
+.lb-view.full img{max-width:none;max-height:none;cursor:zoom-out}
+.lb-view svg{display:block;width:100%;height:auto;max-height:calc(96vh - 150px);min-width:0}
+.lb-cap{margin:0;padding:8px 16px 14px;color:var(--mute);max-height:5.5em;overflow:auto}

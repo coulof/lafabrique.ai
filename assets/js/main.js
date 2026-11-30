@@ -34,6 +34,45 @@
     document.addEventListener('click', e => { if (!e.target.closest('.find')) close(); });
   }
 
+  // Lightbox: click a post image or diagram to view it full size (native <dialog>, no dependency)
+  const zoomables = [...document.querySelectorAll('article img, .hero img, figure.diagram .dg svg')]
+    .filter(el => !el.closest('a'));
+  if (zoomables.length && typeof HTMLDialogElement === 'function') {
+    let dlg;
+    const build = () => {
+      dlg = document.createElement('dialog');
+      dlg.className = 'lb';
+      dlg.setAttribute('aria-label', 'Enlarged image');
+      dlg.innerHTML = '<button class="lb-x mk" type="button">Close</button><div class="lb-view"></div><p class="lb-cap mk"></p>';
+      document.body.append(dlg);
+      dlg.addEventListener('click', e => {
+        if (e.target === dlg) dlg.close();
+        else if (e.target.closest('.lb-x')) dlg.close();
+        else if (e.target.matches('.lb-view img')) dlg.querySelector('.lb-view').classList.toggle('full');
+      });
+      dlg.addEventListener('close', () => { dlg.querySelector('.lb-view').replaceChildren(); });
+    };
+    const open = el => {
+      if (el.tagName === 'IMG' && el.naturalWidth && el.naturalWidth < 120) return; // icons, badges
+      if (!dlg) build();
+      const view = dlg.querySelector('.lb-view');
+      view.classList.remove('full');
+      view.replaceChildren(el.cloneNode(true));
+      const clone = view.firstChild;
+      if (clone.tagName === 'IMG') { clone.removeAttribute('loading'); clone.removeAttribute('class'); }
+      dlg.querySelector('.lb-cap').textContent = (el.closest('figure')?.querySelector('figcaption')?.textContent || el.getAttribute('alt') || '').replace(/^(Fig\. \d+|Film \d+)/, '$1 ').trim();
+      dlg.showModal();
+    };
+    zoomables.forEach(el => {
+      el.classList.add('zoomable');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      if (!el.getAttribute('aria-label') && el.tagName === 'svg') el.setAttribute('aria-label', 'Enlarge diagram');
+      el.addEventListener('click', () => open(el));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+    });
+  }
+
   // copy buttons
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
     const t = b.closest('.code').querySelector('pre').innerText;
