@@ -227,3 +227,9 @@ dialog.lb::backdrop{background:rgb(16 18 20 / .86)}
 .lb-view.full img{max-width:none;max-height:none;cursor:zoom-out}
 .lb-view svg{display:block;width:100%;height:auto;max-height:calc(96vh - 150px);min-width:0}
 .lb-cap{margin:0;padding:8px 16px 14px;color:var(--mute);max-height:5.5em;overflow:auto}
+
+/* figure and film numbers follow document order (hero included) */
+body{counter-reset:fig film}
+figure.img{counter-increment:fig}figure.vid{counter-increment:film}
+figure.img figcaption .fn::before{content:"Fig. " counter(fig)}
+figure.vid figcaption .fn::before{content:"Film " counter(film)}

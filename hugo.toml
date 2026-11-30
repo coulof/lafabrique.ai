@@ -19,6 +19,10 @@ ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$']
 [markup.goldmark.renderer]
   unsafe = true
 
+[markup.goldmark.parser]
+  # standalone images become block figures (see layouts/_default/_markup/render-image.html)
+  wrapStandAloneImageWithinParagraph = false
+
 [markup.goldmark.extensions]
   linkify = false
 

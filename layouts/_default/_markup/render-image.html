@@ -1,8 +1,7 @@
 {{- if .IsBlock -}}
-{{- $n := add (.Page.Store.Get "fig" | default 0) 1 -}}
-{{- .Page.Store.Set "fig" $n -}}
+{{- /* The "Fig. N" label is a CSS counter (main.css), so numbers follow document order across images and diagrams. */ -}}
 {{- $cap := .Title | default .PlainText -}}
-<figure class="img"><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"><figcaption class="mk"><span>Fig. {{ $n }}</span>{{ $cap }}</figcaption></figure>
+<figure class="img"><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"><figcaption class="mk"><span class="fn"></span>{{ $cap }}</figcaption></figure>
 {{- else -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
 {{- end -}}

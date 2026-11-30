@@ -5,7 +5,5 @@
 {{- if not $found }}{{ errorf "diagram %q not found in assets/diagrams/{drawn,generated} (run task diagrams): %s" $name .Position }}{{ end -}}
 {{- if gt (len $found) 1 }}{{ errorf "diagram name %q exists in more than one folder under assets/diagrams: %s" $name .Position }}{{ end -}}
 {{- $svg := index $found 0 -}}
-{{- $n := add (.Page.Store.Get "fig" | default 0) 1 -}}
-{{- .Page.Store.Set "fig" $n -}}
 <figure class="img diagram"><div class="dg">{{ $svg.Content | safeHTML }}</div>
-{{- with .Get 1 }}<figcaption class="mk"><span>Fig. {{ $n }}</span>{{ . }}</figcaption>{{ end }}</figure>
+{{- with .Get 1 }}<figcaption class="mk"><span class="fn"></span>{{ . }}</figcaption>{{ end }}</figure>
