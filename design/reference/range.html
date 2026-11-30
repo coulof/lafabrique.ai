@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lafabrique.ai range</title>
+<style>
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+/* VOICE: Scandinavian restraint, product-first, science over fiction
+   IDEA: every post is a product in a range, packaged with one colour field, one pictogram and a marking strip
+   PICTURE: a shelf of packages; the newest one large
+   COLOUR and TYPE: plain white and graphite, no warm neutrals, one solid field per family; one typeface, one weight, hierarchy by size and tracking only
+   LAYOUT: ranged left, strict 12-column grid, marking strips on hairlines, quiet command bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101214);--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--rule:light-dark(#101214,#eef0f3);--hair:light-dark(#dfe1e5,#2a2e33);--card:light-dark(#f2f3f5,#1a1d21);--f:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--f);letter-spacing:-0.005em;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.mk{font-family:'Geist Mono',monospace;font-weight:400;font-size:12px;letter-spacing:0.01em;line-height:1.3}
+header{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;padding:22px 0 14px;border-bottom:1.5px solid var(--rule)}
+.logo{grid-column:span 4;display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-0.035em}
+.logo svg{width:26px;height:26px;flex:none}
+header nav{grid-column:span 5;display:flex;flex-wrap:wrap;gap:4px 22px}
+header nav a{padding:6px 0}header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.cmd{grid-column:span 3;display:flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:4px;padding:0 10px;height:40px;background:var(--card)}
+.cmd input{border:0;background:transparent;outline:none;width:100%;font-size:16px;height:38px}
+.cmd kbd{font:inherit;font-size:12px;color:var(--mute);border:1px solid var(--hair);border-radius:3px;padding:0 6px}
+.cmd:focus-within{border-color:var(--ink)}
+.intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:44px 0 30px}
+.intro h1{grid-column:1/span 9;font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-0.045em;margin:0;text-wrap:balance}
+.intro .side{grid-column:10/span 3;align-self:end;color:var(--mute)}
+.intro .side b{font-weight:500;color:var(--ink)}
+.palbar{padding:0 0 22px}.palbar>p{color:var(--mute);margin:0 0 8px}
+#pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pal{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--hair);border-radius:4px}
+.pal:hover{border-color:var(--mute)}.pal[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.pal:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pal b{font-weight:500;font-size:15px}.pal small{font-size:12px;color:var(--mute);line-height:1.35}
+.sw7{display:grid;grid-template-columns:repeat(7,1fr);height:26px;border-radius:2px;overflow:hidden;outline:1px solid var(--hair)}.sw7 i{display:block}
+.strip{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--hair)}
+.strip>div{padding:8px 16px 8px 0;margin-right:16px;border-right:1px solid var(--hair)}.strip>div:last-child{border-right:0}
+.strip span{display:block;color:var(--mute)}
+.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:18px 0 56px}
+.pk{grid-column:span 3;display:flex;flex-direction:column;background:var(--fld);color:var(--on);border-radius:3px;min-height:360px;padding:16px;position:relative;transition:transform .25s ease}
+.pk:hover{transform:translateY(-4px)}
+.pk.big{grid-column:span 6;grid-row:span 2;min-height:736px;padding:24px}
+.pk .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pk .no{font-size:13px;letter-spacing:0.06em}
+.pk .fam{text-align:right}
+.pk .pic{margin:auto 0;padding:24px 0;display:flex}
+.pk .pic svg{width:72px;height:72px}
+.pk.big .pic svg{width:200px;height:200px}
+.pk h3{font-weight:500;font-size:20px;line-height:1.12;letter-spacing:-0.025em;margin:0 0 14px;text-wrap:balance}
+.pk.big h3{font-size:clamp(30px,3.4vw,46px);letter-spacing:-0.04em;line-height:1.02}
+.pk.big p{max-width:46ch;margin:0 0 18px;font-size:16px;line-height:1.45;opacity:.85}
+.pk .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid currentColor;padding-top:7px;gap:8px}
+.pk .ms span{display:block;opacity:.7}.pk .ms>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1.5px solid var(--rule);padding:14px 0 0}
+.sec h2{grid-column:span 4;font-weight:500;font-size:28px;letter-spacing:-0.035em;line-height:1.05;margin:0}
+.sec .sub{grid-column:span 8;color:var(--mute);max-width:60ch;margin:4px 0 0}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:22px 0 56px}
+@media(min-width:1100px){.fams{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.fm{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:22px;border-top:6px solid var(--fld);padding:12px 0 6px}
+.fm svg{width:40px;height:40px;color:var(--ink)}
+.fm b{font-weight:500;font-size:20px;letter-spacing:-0.025em;display:block}
+.fm small{display:block;color:var(--mute);font-size:13px}
+.fm .n{font-size:40px;letter-spacing:-0.05em;line-height:1}
+.fm[aria-pressed=true]{background:var(--card);padding-inline:10px}
+.fm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.idx{list-style:none;margin:0;padding:10px 0 60px}
+.idx li a{display:grid;grid-template-columns:5em 2.2em minmax(0,1fr) 9em 5em;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+.idx li a:hover{background:var(--card)}
+.idx .sw{width:14px;height:14px;border-radius:2px;background:var(--fld);align-self:center}
+.idx .t{font-size:18px;letter-spacing:-0.02em;line-height:1.25}
+.idx .m{color:var(--mute);text-align:right;white-space:nowrap}
+.empty{color:var(--mute);padding:20px 0}
+.spec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:22px 0 60px}
+.spec .page{grid-column:span 8;background:var(--card);border-radius:3px;padding:clamp(20px,3vw,40px)}
+.spec .page h4{font-weight:500;font-size:clamp(30px,3.6vw,48px);letter-spacing:-0.045em;line-height:1.02;margin:18px 0 22px;max-width:16ch}
+.spec .page p{max-width:62ch;line-height:1.6;margin:0 0 14px}
+.spec .page .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--rule);padding-top:8px;margin:24px 0}
+.spec .page .call b{font-weight:500;font-size:40px;letter-spacing:-0.05em;line-height:1;grid-row:span 2}
+.spec aside{grid-column:span 4;display:flex;flex-direction:column;gap:18px}
+.spec aside div{border-top:1px solid var(--rule);padding-top:8px}
+.spec aside p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+footer{border-top:1.5px solid var(--rule);padding:14px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mute)}
+@media(max-width:1000px){.pk{grid-column:span 6}.pk.big{grid-column:span 12;grid-row:auto;min-height:520px}.intro .side{grid-column:1/-1}.intro h1{grid-column:1/-1}.spec .page,.spec aside{grid-column:1/-1}}
+@media(max-width:760px){header{grid-template-columns:1fr}.logo,header nav,.cmd{grid-column:1/-1}.sec h2,.sec .sub{grid-column:1/-1}.idx li a{grid-template-columns:2.6em minmax(0,1fr);row-gap:2px}.idx .no,.idx .fam{display:none}.idx .m{grid-column:2;text-align:left}}
+@media(max-width:520px){.pk{grid-column:1/-1;min-height:300px}.pk.big{min-height:460px}.pk.big .pic svg{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){.pk{transition:none}.pk:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top" aria-label="la fabrique, home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h5v17h17v5H2z" fill="currentColor"/><path d="M11 2h13v13z" fill="currentColor" opacity=".35"/></svg>la fabrique</a>
+  <nav aria-label="Main"><a href="#shelf">Latest</a><a href="#range">Range</a><a href="#index">Index</a><a href="#spec">Post page</a><a href="https://kvtools.lafabrique.ai/" target="_blank" rel="noopener">Tools</a></nav>
+  <label class="cmd"><span class="mk" aria-hidden="true">Find</span><input id="q" type="search" placeholder="ovn, harvester, gpu" aria-label="Search posts"><kbd>/</kbd></label>
+</header>
+
+<section class="intro" id="top">
+  <h1>Notes from the workshop. Kubernetes, virtualization, networking and the AI that runs on them.</h1>
+</section>
+
+<section class="palbar" aria-label="Colour variants"><p class="mk">Colour variant · white ground and Linux green fixed</p><div id="pals"></div></section>
+<div class="strip mk" id="stats"></div>
+
+<section class="shelf" id="shelf" aria-label="Latest posts"></section>
+
+<section id="range">
+  <div class="sec"><h2>The range</h2><p class="sub">Seven families. Each has one colour field, one pictogram and a bilingual label. Pick one to filter the index.</p></div>
+  <div class="fams" id="fams"></div>
+</section>
+
+<section id="index">
+  <div class="sec"><h2 id="idxh">Index</h2><p class="sub" id="idxs">Every post, newest first. Number, family, title, date, reading time.</p></div>
+  <ol class="idx" id="idx"></ol>
+</section>
+
+<section id="spec">
+  <div class="sec"><h2>Post page</h2><p class="sub">The same marking strip heads every article. Key figures from the text are lifted into callouts, the way a spec sheet lists output and range.</p></div>
+  <div class="spec" id="specbody"></div>
+</section>
+
+<footer class="mk"><span>la fabrique · lafabrique.ai · coulof</span><span>Prototype in the spirit of Scandinavian product identity systems. Posts are real; callout figures on the post page are illustrative.</span></footer>
+</div>
+<script>
+{
+const POSTS=[{"d": "2026-11-09", "s": "sle-micro-lifecycle-rancher", "t": "Patching and Upgrading SL Micro from Rancher", "c": ["Kubernetes", "SUSE", "Linux"], "x": "Two OS lifecycles for SUSE Linux Micro nodes under K3s : weekly in-place patches with Fleet and the System Upgrade Controller, and distribution bumps by replaci", "u": "https://lafabrique.ai/blog/patching-and-upgrading-sl-micro-from-rancher/", "m": 10}, {"d": "2026-10-29", "s": "following-a-packet-through-ovn", "t": "Following a Packet Through OVN on KubeVirt", "c": ["Kubernetes", "Networking", "Harvester"], "x": "OVN is the open source SDN behind OpenStack and KubeVirt. Why its packet paths are hard to follow, the read-only tool I built to see them, and a Kube-OVN NAT ga", "u": "https://lafabrique.ai/blog/following-a-packet-through-ovn-on-kubevirt/", "m": 9}, {"d": "2026-04-17", "s": "bgp-kube-ovn-harvester", "t": "Kube-OVN BGP Speaker on Harvester", "c": ["Kubernetes", "Networking", "Harvester"], "x": "", "u": "https://lafabrique.ai/blog/kube-ovn-bgp-speaker-on-harvester/", "m": 5}, {"d": "2026-04-16", "s": "sles-micro-hyper-v", "t": "Installing SUSE Linux Micro on Hyper-V", "c": ["Linux", "SUSE", "Virtualization"], "x": "", "u": "https://lafabrique.ai/blog/installing-suse-linux-micro-on-hyper-v/", "m": 3}, {"d": "2026-03-26", "s": "egress-ip-harvester", "t": "Per-Namespace Egress IPs on Harvester", "c": ["Kubernetes", "Networking", "Harvester"], "x": "", "u": "https://lafabrique.ai/blog/per-namespace-egress-ips-on-harvester/", "m": 6}, {"d": "2026-02-17", "s": "building-with-ai-field-report", "t": "My AI Coworker Ships Fast, Breaks Things, and Never Takes a Coffee Break", "c": ["AI"], "x": "Three projects, ten days, one AI agent. A field report on what works, what breaks, and why it's still the best colleague I've had in a decade.", "u": "https://lafabrique.ai/blog/my-ai-coworker-ships-fast-breaks-things-and-never-takes-a-coffee-break/", "m": 5}, {"d": "2026-02-12", "s": "blackwell-gpu-benchmarks", "t": "Blackwell GPUs for Local LLMs : RTX PRO 6000 vs RTX 5070 Ti - The Benchmark Nobody Asked For", "c": ["AI"], "x": "Eight LLM models, two Blackwell GPUs, two backends, two operating systems. The $950 card punches way above its weight.", "u": "https://lafabrique.ai/blog/blackwell-gpus-for-local-llms-rtx-pro-6000-vs-rtx-5070-ti-the-benchmark-nobody-asked-for/", "m": 11}, {"d": "2026-01-30", "s": "devstral2", "t": "Devstral 2 and `vibe`: Hidden Gems of AI Coding Agents", "c": ["AI", "Development", "Tools"], "x": "", "u": "https://lafabrique.ai/blog/devstral-2-and-vibe-hidden-gems-of-ai-coding-agents/", "m": 4}, {"d": "2026-01-22", "s": "welcome", "t": "Welcome to LaFabrique.AI", "c": ["Announcements"], "x": "", "u": "https://lafabrique.ai/blog/welcome-to-lafabriqueai/", "m": 2}, {"d": "2025-11-19", "s": "csi-powerflex-multi-network-openshift", "t": "CSI for PowerFlex on OpenShift with Multiple Networks", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/csi-for-powerflex-on-openshift-with-multiple-networks/", "m": 3}, {"d": "2025-10-01", "s": "powerstore-metro-kubernetes", "t": "PowerStore Metro + Dell CSI: What Matters for Kubernetes", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/powerstore-metro-dell-csi-what-matters-for-kubernetes/", "m": 4}, {"d": "2025-09-30", "s": "powerscale-multi-tenancy-kubernetes", "t": "Enable Storage Multi-tenancy on Kubernetes with PowerScale", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/enable-storage-multi-tenancy-on-kubernetes-with-powerscale/", "m": 4}, {"d": "2025-02-26", "s": "harvester-dell-storage", "t": "Use Harvester with Dell Storage", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/use-harvester-with-dell-storage/", "m": 2}, {"d": "2025-01-12", "s": "disaster-recovery-vms-on-kubernetes", "t": "🌩️🛟 Disaster Recovery for VMs on Kubernetes", "c": ["Kubernetes", "Disaster Recovery"], "x": "", "u": "https://lafabrique.ai/blog/disaster-recovery-for-vms-on-kubernetes/", "m": 5}, {"d": "2024-11-21", "s": "kubernetes-csi-hardening", "t": "🔒🧰 Hardening Kubernetes CSI Drivers: Reducing `CAP_SYS_ADMIN` Without Breaking Storage", "c": ["Kubernetes", "Linux"], "x": "", "u": "https://lafabrique.ai/blog/hardening-kubernetes-csi-drivers-reducing-cap_sys_admin-without-breaking-storage/", "m": 3}, {"d": "2024-09-19", "s": "csm-deployment-best-practices", "t": "Best Practices for Deployment and Life Cycle Management of Dell CSM Modules", "c": ["Kubernetes", "DevOps"], "x": "", "u": "https://lafabrique.ai/blog/best-practices-for-deployment-and-life-cycle-management-of-dell-csm-modules/", "m": 4}, {"d": "2024-04-29", "s": "powerscale-csi-network-design", "t": "Network Design for PowerScale CSI", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/network-design-for-powerscale-csi/", "m": 3}, {"d": "2024-04-29", "s": "custom-dell-csi-driver", "t": "How to Build a Custom Dell CSI Driver", "c": ["Kubernetes", "Development"], "x": "", "u": "https://lafabrique.ai/blog/how-to-build-a-custom-dell-csi-driver/", "m": 2}, {"d": "2024-04-16", "s": "kustomize-and-helm-better-together", "t": "Helm and Kustomize better together", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/helm-and-kustomize-better-together/", "m": 2}, {"d": "2023-12-12", "s": "kubernetes-node-non-graceful-shutdown", "t": "Kubernetes Node Non-Graceful Shutdown and Remediation: Insights from Dell Technologies", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/kubernetes-node-non-graceful-shutdown-and-remediation-insights-from-dell-technologies/", "m": 2}, {"d": "2023-10-02", "s": "kubernetes-z-powermax", "t": "Kubernetes on Z with PowerMax: Modern Software Running on Mainframe", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/kubernetes-on-z-with-powermax-modern-software-running-on-mainframe/", "m": 4}, {"d": "2023-03-03", "s": "delve-with-csi-and-kubernetes", "t": "Use go debugger's `delve` with Kubernetes", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/use-go-debuggers-delve-with-kubernetes/", "m": 2}, {"d": "2022-11-04", "s": "velero-powerscale-s3", "t": "Velero backup to PowerScale S3 Bucket", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/velero-backup-to-powerscale-s3-bucket/", "m": 2}, {"d": "2022-07-10", "s": "azure-arc-csm", "t": "Dell Container Storage Module - A GitOps-ready platform!", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/dell-container-storage-module-a-gitops-ready-platform/", "m": 2}, {"d": "2022-03-23", "s": "custom-driver-build", "t": "Build a custom Dell CSI Driver", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/build-a-custom-dell-csi-driver/", "m": 2}, {"d": "2022-03-01", "s": "dell-csi-powerflex-performance", "t": "CSI PowerFlex performance", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/csi-powerflex-performance/", "m": 2}, {"d": "2021-02-02", "s": "config_builder-kubectl-completion", "t": "Blazing fast kubectl completion", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/blazing-fast-kubectl-completion/", "m": 2}, {"d": "2021-01-04", "s": "tanzu-vyos", "t": "Implement Tanzu on private networks with VyOS", "c": ["Linux", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/implement-tanzu-on-private-networks-with-vyos/", "m": 2}, {"d": "2020-12-29", "s": "karavi-observability-cert-manager", "t": "Use cert-manager with Karavi Observability", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/use-cert-manager-with-karavi-observability/", "m": 2}, {"d": "2020-12-20", "s": "webhook-cloudiq-slack", "t": "CloudIQ Webhook to Slack", "c": ["Dell"], "x": "", "u": "https://lafabrique.ai/blog/cloudiq-webhook-to-slack/", "m": 2}, {"d": "2020-11-01", "s": "pv-static-provisioning", "t": "PersistentVolume static provisioning", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/persistentvolume-static-provisioning/", "m": 2}, {"d": "2020-10-01", "s": "webhook-cloudiq-snow", "t": "CloudIQ Webhook to ServiceNow", "c": ["Dell"], "x": "", "u": "https://lafabrique.ai/blog/cloudiq-webhook-to-servicenow/", "m": 2}, {"d": "2020-08-29", "s": "ansible-isilon", "t": "Home dir automation with Ansible PowerScale / Isilon", "c": ["Dell", "Ansible"], "x": "", "u": "https://lafabrique.ai/blog/home-dir-automation-with-ansible-powerscale-isilon/", "m": 3}, {"d": "2020-07-14", "s": "k8s-selinux-mount-pv", "t": "K8s mount PV with SELinux", "c": ["Linux", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/k8s-mount-pv-with-selinux/", "m": 2}, {"d": "2020-06-19", "s": "dell-csi-isilon-custom-envvars", "t": "Pod uses dynamic environment variable", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/pod-uses-dynamic-environment-variable/", "m": 2}, {"d": "2020-05-29", "s": "gitlab-powermax", "t": "Gitlab CI/CD with CSI PowerMax", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/gitlab-cicd-with-csi-powermax/", "m": 2}, {"d": "2020-05-28", "s": "configmap-and-secret", "t": "Merge ConfigMap and Secrets", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/merge-configmap-and-secrets/", "m": 2}, {"d": "2020-05-27", "s": "kubernetes-event-monitoring", "t": "K8s events monitoring", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/k8s-events-monitoring/", "m": 2}];
+const PIC={
+ ai:'<circle cx="12" cy="12" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="60" cy="12" r="5"/><circle cx="12" cy="36" r="5"/><circle cx="36" cy="36" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="36" r="5"/><circle cx="12" cy="60" r="5"/><circle cx="36" cy="60" r="5"/><circle cx="60" cy="60" r="5"/>',
+ net:'<circle cx="14" cy="36" r="10"/><circle cx="58" cy="14" r="8"/><circle cx="58" cy="58" r="8"/><path d="M14 36L58 14M14 36L58 58" stroke="currentColor" stroke-width="4"/>',
+ sto:'<rect x="8" y="10" width="56" height="14" rx="7"/><rect x="8" y="29" width="56" height="14" rx="7"/><rect x="8" y="48" width="56" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="4"/>',
+ vir:'<rect x="6" y="6" width="60" height="60" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="32" height="32"/>',
+ os:'<path d="M10 16l20 20-20 20" fill="none" stroke="currentColor" stroke-width="6"/><rect x="36" y="50" width="28" height="6"/>',
+ k8s:'<rect x="8" y="8" width="24" height="24"/><rect x="40" y="8" width="24" height="24"/><rect x="8" y="40" width="24" height="24"/><rect x="40" y="40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="4"/>',
+ tool:'<path d="M8 8h12v44h44v12H8z"/><path d="M28 8l36 36H28z" opacity=".45"/>'};
+const L='#30ba78';
+const PAL=[
+ {id:'signal',n:'Signal',d:'Current. Orange, petrol, cobalt, lime, lavender.',c:['#f2581d','#0b5f7a','#2c46d1','#d4f04c',L,'#c7b9f7','#1c1f24']},
+ {id:'mono',n:'Mono plus two',d:'Everything graphite and grey. Only AI orange and Linux green speak.',c:['#f2581d','#2b2f36','#5a616c','#c9cdd3',L,'#e6e8eb','#111316']},
+ {id:'primaries',n:'Swiss primaries',d:'Vermilion, ultramarine, yellow. Loud and graphic.',c:['#ff3d1f','#1238ff','#ffd400','#e4e6e9',L,'#ff9ccf','#111316']},
+ {id:'nordic',n:'Nordic pastel',d:'Soft fields, dark text everywhere. Calm, Askul-like.',c:['#ffa47e','#a9d3ff','#ffe17a','#dff5a8',L,'#d9cdff','#1c1f24']},
+ {id:'deep',n:'Deep ink',d:'Dark, saturated fields with one lime spark.',c:['#c4163f','#0d3b6e','#4b2a8a','#d4f04c',L,'#7a5cff','#16181c']},
+ {id:'electric',n:'Electric',d:'Magenta, cyan, ultramarine. Screen-native.',c:['#ff47c8','#00b8f0','#3a2cff','#d4f04c',L,'#ffb000','#111316']}];
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const onOf=h=>{const l=lum(h);return (1.05)/(l+.05)>=(l+.05)/(lum('#0f1115')+.05)?'#ffffff':'#0f1115'};
+const FAM=[
+ {k:'ai',en:'AI',fr:'Intelligence artificielle',fld:'#f2581d',on:'#1f0a02',m:['AI']},
+ {k:'net',en:'Networking',fr:'Réseau',fld:'#0b6b63',on:'#eaf7f5',m:['Networking']},
+ {k:'vir',en:'Virtualization',fr:'Virtualisation',fld:'#2c46d1',on:'#eff2fd',m:['Harvester','Virtualization','Disaster Recovery']},
+ {k:'sto',en:'Storage',fr:'Stockage',fld:'#d4f04c',on:'#1b2205',m:['Storage','Dell']},
+ {k:'os',en:'Linux',fr:'Système',fld:'#30ba78',on:'#04251a',m:['Linux','SUSE']},
+ {k:'tool',en:'Tools',fr:'Outils',fld:'#c7b9f7',on:'#1f1446',m:['Tools','Development','DevOps','Ansible','Announcements']},
+ {k:'k8s',en:'Kubernetes',fr:'Kubernetes',fld:'#1c1f24',on:'#eef0f3',m:['Kubernetes']}];
+const famOf=p=>FAM.find(f=>p.c.some(c=>f.m.includes(c)))||FAM[6];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=POSTS.length;
+POSTS.forEach((p,i)=>{p.t=p.t.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'').trim();p.no=String(N-i).padStart(3,'0');p.f=famOf(p)});
+const dt=d=>{const[y,m,dd]=d.split('-');return `${dd}.${m}.${y}`};
+const svg=(k,cls='')=>`<svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true" class="${cls}">${PIC[k]}</svg>`;
+const vars=f=>`--fld:${f.fld};--on:${f.on}`;
+const $=s=>document.querySelector(s);
+
+const pk=(p,big)=>`<a class="pk${big?' big':''}" style="${vars(p.f)}" href="${esc(p.u)}" target="_blank" rel="noopener">
+ <div class="top"><span class="no">No. ${p.no}</span><span class="fam mk">${esc(p.f.en)}<br>${esc(p.f.fr)}</span></div>
+ <div class="pic">${svg(p.f.k)}</div>
+ <h3>${esc(p.t)}</h3>${big&&p.x?`<p>${esc(p.x)}${p.x.length>=160?'…':''}</p>`:''}
+ <div class="ms mk"><div><span>Date</span>${dt(p.d)}</div><div><span>Read</span>${p.m} min</div><div><span>Tag</span>${esc(p.c.filter(c=>c!==p.f.en)[0]||p.c[0])}</div></div></a>`;
+const paint=()=>{
+$('#shelf').innerHTML=POSTS.slice(0,9).map((p,i)=>pk(p,i===0)).join('');
+
+};
+const years=new Set(POSTS.map(p=>p.d.slice(0,4)));
+const mins=POSTS.reduce((a,p)=>a+p.m,0);
+$('#stats').innerHTML=[['Posts',N],['Since',[...years].sort()[0]],['Families',FAM.length],['Reading time',Math.round(mins/60)+' h'],['Latest',dt(POSTS[0].d)]].map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join('');
+
+let fam=null,q='';
+const count=f=>POSTS.filter(p=>p.f===f).length;
+const drawFams=()=>{$('#fams').innerHTML=FAM.map(f=>`<button class="fm" style="${vars(f)}" data-k="${f.k}" aria-pressed="${fam===f.k}">${svg(f.k)}<div><span class="n">${String(count(f)).padStart(2,'0')}</span><b>${esc(f.en)}</b><small>${esc(f.fr)}</small></div></button>`).join('')};
+const drawIdx=()=>{
+  const ql=q.toLowerCase();
+  const r=POSTS.filter(p=>(!fam||p.f.k===fam)&&(!ql||(p.t+' '+p.x+' '+p.c.join(' ')).toLowerCase().includes(ql)));
+  const f=FAM.find(x=>x.k===fam);
+  $('#idxh').textContent=f?f.en+' / '+f.fr:(q?'Results':'Index');
+  $('#idxs').textContent=`${r.length} of ${N} posts${q?` matching “${q}”`:''}${f?'. Pick the family again to clear.':'.'}`;
+  $('#idx').innerHTML=r.length?r.map(p=>`<li><a href="${esc(p.u)}" target="_blank" rel="noopener" style="${vars(p.f)}"><span class="no mk">No. ${p.no}</span><span class="sw"></span><span class="t">${esc(p.t)}</span><span class="fam mk">${esc(p.f.en)}</span><span class="m mk">${dt(p.d)}<br>${p.m} min</span></a></li>`).join(''):'<li class="empty">Nothing in the range matches. Try harvester, csi or gpu.</li>';
+};
+$('#fams').addEventListener('click',e=>{const b=e.target.closest('.fm');if(!b)return;fam=fam===b.dataset.k?null:b.dataset.k;drawFams();drawIdx()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();drawIdx();if(q)$('#index').scrollIntoView({block:'start'})});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
+
+const s=POSTS.find(p=>p.s.startsWith('following-a-packet'))||POSTS[0];
+const paintSpec=()=>{$('#specbody').innerHTML=`<article class="page">
+ <div class="strip mk" style="${vars(s.f)}"><div><span>No.</span>${s.no}</div><div><span>Family</span>${esc(s.f.en)} / ${esc(s.f.fr)}</div><div><span>Date</span>${dt(s.d)}</div><div><span>Read</span>${s.m} min</div><div><span>Tags</span>${s.c.map(esc).join(', ')}</div></div>
+ <h4>${esc(s.t)}</h4>
+ <p>${esc(s.x)}${s.x.length>=160?'…':''}</p>
+ <div class="call mk"><b>3</b><span>layers rename the same object</span><span style="color:var(--mute)">Kube-OVN, OVN, ovn-kubernetes</span></div>
+ <p style="color:var(--mute)">Body copy continues in the same face and weight. Code blocks sit on the card tone with no syntax rainbow, only the family colour for the prompt.</p>
+</article>
+<aside>
+ <div style="border-top:6px solid ${s.f.fld}"><span class="mk">Pictogram</span><p>${svg(s.f.k).replace('<svg','<svg style="width:56px;height:56px;display:block;margin:8px 0"')}One per family, built from squares, circles and 4 px strokes.</p></div>
+ <div><span class="mk">Typography</span><p>One face, one weight. Size and tracking carry the hierarchy: tight for titles, open for marking strips.</p></div>
+ <div><span class="mk">Marking strip</span><p>Number, family in English and French, date, reading time, tags. Same order everywhere, on hairlines.</p></div>
+ <div><span class="mk">Numbering</span><p>Posts are numbered in order of publication like a product range: No. 001 is the first post from 2020.</p></div>
+</aside>`;};
+const swatches=p=>FAM.map((f,i)=>`<i style="background:${p.c[i]}" title="${esc(f.en)}"></i>`).join('');
+const drawPal=cur=>{$('#pals').innerHTML=PAL.map(p=>`<button class="pal" data-p="${p.id}" aria-pressed="${p.id===cur}"><span class="sw7">${swatches(p)}</span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></button>`).join('')};
+const apply=id=>{const p=PAL.find(x=>x.id===id)||PAL[0];FAM.forEach((f,i)=>{f.fld=p.c[i];f.on=onOf(p.c[i])});drawPal(p.id);paint();drawFams();drawIdx();paintSpec();try{history.replaceState(null,'','#'+p.id)}catch(e){location.hash=p.id}};
+$('#pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b)apply(b.dataset.p)});
+addEventListener('hashchange',()=>apply(location.hash.slice(1)));
+apply(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

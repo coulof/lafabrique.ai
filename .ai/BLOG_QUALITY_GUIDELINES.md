@@ -1,6 +1,6 @@
 # Blog Post Quality Guidelines
 
-Reference voice : the 2025-2026 posts in `docs/blog/posts/`. Older posts are terser but share the same bones.
+Reference voice : the 2025-2026 posts in `content/blog/`. Older posts are terser but share the same bones.
 
 ## Voice & Tone
 
@@ -75,7 +75,7 @@ Variants :
 - Images : descriptive alt text plus an italic caption line directly under (`*Fig 1 : ...*` in benchmark posts)
 - Videos : `:simple-youtube:` lead-in ("Here is the video walkthrough :") then the embed
 - Admonitions : `!!! tip`, `!!! note`, `!!! warning "Title"`, `??? example` for long verification commands
-- Emojis and icons sparse and consistent, prefer mkdocs-material-icons. Use emoji as category markers (🔖 🧪 🔥) or a closing 🚀, not on every heading
+- Emojis and icons sparse and consistent, no inline icons. Use emoji as category markers (🔖 🧪 🔥) or a closing 🚀, not on every heading
 - Straight quotes `'` `"`
 - **No em dash.** Use a comma, colon, period or ` : `
 - Ranges written as "5 to 15%"

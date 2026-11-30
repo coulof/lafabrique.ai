@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>la fabrique type specimen</title>
+<style>
+@font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Martian Mono';src:url(fonts/martian-mono-latin-standard-normal.woff2) format('woff2');font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
+@font-face{font-family:'Fira Code';src:url(fonts/fira-code-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Recursive';src:url(fonts/recursive-latin-full-normal.woff2) format('woff2');font-weight:300 1000;font-display:swap}
+/* VOICE: a type foundry specimen sheet for one blog, exact and comparative
+   IDEA: the same SL Micro post set in each candidate, switched live
+   PICTURE: the post band and body at real size, plus a large glyph line
+   COLOUR and TYPE: plain white, Linux green band; the faces under test are the subject
+   LAYOUT: sticky control bar, specimen below, verdict line per choice */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101214);--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--rule:light-dark(#101214,#eef0f3);--hair:light-dark(#dfe1e5,#2a2e33);--card:light-dark(#f2f3f5,#1a1d21);--tint:light-dark(#e3f6ec,#12301f);--ui:'Inter Tight',Helvetica,Arial,sans-serif;
+ --tf:'Inter Tight';--tvs:normal;--tw:500;--tt:-0.045em;--bt:-0.003em;--bs:17px;--sf:'Inter Tight';--svs:normal;--ss:12px;--st:0.04em;--cf:'JetBrains Mono';--cvs:normal;--lig:normal}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--ui);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--rule);padding:14px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 8px}
+.row>span{font-size:12px;letter-spacing:.04em;color:var(--mute);width:5.5em}
+.opt{all:unset;cursor:pointer;padding:8px 12px;border:1px solid var(--hair);border-radius:4px;font-size:14px;line-height:1.1;min-height:16px}
+.opt small{display:block;font-size:11px;color:var(--mute);margin-top:3px;letter-spacing:.02em}
+.opt:hover{border-color:var(--mute)}.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.verdict{margin:6px 0 0;font-size:14px;color:var(--ink);max-width:90ch}.verdict b{font-weight:500;background:var(--tint);padding:0 .25em}
+
+.mk{font-family:var(--sf),monospace;font-variation-settings:var(--svs);font-size:var(--ss);letter-spacing:var(--st);line-height:1.35;font-weight:400}
+.band{background:#30ba78;color:#0f1115;border-radius:3px;margin:22px 0 0;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:18px;min-height:420px}
+.band .tl{display:flex;justify-content:space-between}
+.band svg{width:110px;height:auto}
+.band h1{font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-weight:var(--tw);font-size:clamp(36px,5.4vw,70px);line-height:1.02;letter-spacing:var(--tt);margin:auto 0 0;text-wrap:balance;max-width:16ch}
+.band p{font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-weight:400;margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.45;max-width:60ch;letter-spacing:var(--bt)}
+.band .ms{display:flex;flex-wrap:wrap;border-top:1px solid currentColor;padding-top:8px}
+.band .ms div{padding-right:18px;margin-right:18px;border-right:1px solid rgba(15,17,21,.3)}.band .ms div:last-child{border:0}
+.band .ms span{display:block;opacity:.7}
+
+.spec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:36px 0 30px}
+article{grid-column:1/span 8;font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-size:var(--bs);line-height:1.62;letter-spacing:var(--bt);font-weight:400}
+article h2{font-weight:var(--tw);font-size:clamp(28px,2.6vw,36px);line-height:1.08;letter-spacing:calc(var(--tt) * .8);margin:0 0 14px;padding-top:12px;border-top:1.5px solid var(--rule)}
+article h3{font-weight:var(--tw);font-size:21px;line-height:1.2;margin:30px 0 8px;letter-spacing:calc(var(--tt) * .45)}
+article p{margin:0 0 16px;max-width:66ch}
+article a{color:inherit;text-decoration-color:#30ba78;text-decoration-thickness:2px;text-underline-offset:3px}
+article code{font-family:var(--cf),monospace;font-variation-settings:var(--cvs);font-variant-ligatures:var(--lig);font-size:.84em;background:var(--card);padding:.1em .35em;border-radius:3px}
+aside.side{grid-column:10/span 3;display:flex;flex-direction:column;gap:18px}
+aside.side div{border-top:1px solid var(--rule);padding-top:8px}
+aside.side b{display:block;font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-weight:var(--tw);font-size:64px;line-height:.95;letter-spacing:-0.06em}
+aside.side p{margin:6px 0 0;color:var(--mute)}
+
+.code{margin:10px 0 24px;background:var(--card);border-radius:3px;overflow:hidden}
+.code .cap{display:flex;gap:14px;padding:8px 16px;border-bottom:1px solid var(--hair);color:var(--mute)}
+.code pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--cf),monospace;font-variation-settings:var(--cvs);font-variant-ligatures:var(--lig);font-size:13.5px;line-height:1.62;font-weight:400}
+.cm{color:var(--mute)}.st{color:light-dark(#0b5f7a,#7cc4dd)}.kw{font-weight:500}
+
+.glyphs{border-top:1.5px solid var(--rule);padding:14px 0 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.glyphs div{border-top:1px solid var(--hair);padding-top:8px}
+.glyphs p{margin:6px 0 0;font-size:clamp(34px,5vw,62px);line-height:1.1;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.g-t{font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-weight:400}
+.g-c{font-family:var(--cf),monospace;font-variation-settings:var(--cvs);font-variant-ligatures:var(--lig);font-weight:400;letter-spacing:0!important}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 0 50px}
+.pk{border-radius:3px;padding:16px;min-height:250px;display:flex;flex-direction:column}
+.pk .tl{display:flex;justify-content:space-between}
+.pk h3{font-family:var(--tf),sans-serif;font-variation-settings:var(--tvs);font-weight:var(--tw);font-size:21px;line-height:1.12;letter-spacing:calc(var(--tt) * .55);margin:auto 0 14px}
+.pk .ms{border-top:1px solid currentColor;padding-top:7px;display:flex;gap:22px}
+footer{border-top:1.5px solid var(--rule);padding:14px 0 40px;color:var(--mute);font-size:12px}
+@media(max-width:860px){article,aside.side{grid-column:1/-1}aside.side{flex-direction:row;flex-wrap:wrap}aside.side div{flex:1 1 160px}.glyphs{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.row>span{width:100%}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <div class="row" id="rt"><span>Text face</span></div>
+  <div class="row" id="rc"><span>Code face</span></div>
+  <div class="row"><span>Ligatures</span><button class="opt" id="lig" aria-pressed="true">On</button><span style="width:auto;color:var(--mute);font-size:12px">applies to code: -&gt; =&gt; != &gt;= &amp;&amp; ||</span></div>
+  <p class="verdict" id="verdict"></p>
+</div></div>
+
+<div class="wrap">
+<section class="band" aria-label="Post header">
+  <div class="tl mk"><span>No. 038</span><span style="text-align:right">Linux<br>Système</span></div>
+  <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 16l20 20-20 20" fill="none" stroke="currentColor" stroke-width="6"/><rect x="36" y="50" width="28" height="6" fill="currentColor"/></svg>
+  <h1>Patching and Upgrading SL Micro from Rancher</h1>
+  <p>Two OS lifecycles for SUSE Linux Micro nodes under K3s : weekly in-place patches with Fleet and the System Upgrade Controller, and distribution bumps by replacing nodes from a Rancher machine pool.</p>
+  <div class="ms mk"><div><span>Date</span>09.11.2026</div><div><span>Read</span>10 min</div><div><span>Family</span>Linux / Système</div><div><span>Tags</span>Kubernetes, SUSE, Linux</div></div>
+</section>
+
+<section class="spec">
+<article>
+  <h2>Ordering Plans with a label</h2>
+  <p>SUC can't run one Plan after another. When a node finishes a Plan, SUC labels it <code>plan.upgrade.cattle.io/&lt;plan&gt;=&lt;hash&gt;</code>, where the hash is the Plan's <code>status.latestHash</code>. I use that label to order the Plans.</p>
+  <p>The <code>prepare</code> step of <code>os-patch-cp</code> and <code>os-patch-workers</code> runs <a href="#">wait-plan.sh</a>. It counts the nodes of the previous group, counts those carrying the current hash label, and loops until both numbers match :</p>
+  <figure class="code"><div class="cap mk"><span style="color:var(--ink)">Shell</span><span>6 lines</span></div><pre><span class="kw">hash</span>=$(kubectl -n <span class="st">"$NS"</span> get plan <span class="st">"$PLAN"</span> -o jsonpath=<span class="st">'{.status.latestHash}'</span>)
+<span class="kw">total</span>=$(kubectl get nodes -l <span class="st">"$SELECTOR"</span> -o name | wc -l)
+<span class="kw">done_</span>=$(kubectl get nodes -l <span class="st">"$SELECTOR,plan.upgrade.cattle.io/$PLAN=$hash"</span> -o name | wc -l)
+[ <span class="st">"$done_"</span> -ge <span class="st">"$total"</span> ] &amp;&amp; exit 0 || sleep 10
+<span class="cm"># state check : cur != def -&gt; reboot, def == snap =&gt; verify</span>
+[[ $cur != $def ]] &amp;&amp; [[ $free -ge 3 ]] &amp;&amp; echo <span class="st">"ok -&gt; apply"</span></pre></figure>
+  <h3>Why these settings</h3>
+  <p><code>concurrency: 1</code> on etcd and control plane nodes keeps quorum : only one member is down at a time. Workers go two by two. The 15-minute timeout leaves room for PodDisruptionBudgets, and SL Micro 6.1 → 6.2 replaces nodes instead.</p>
+</article>
+<aside class="side">
+  <div><span class="mk">Key figure</span><b>15</b><p class="mk">minutes per rollout on the demo cluster</p></div>
+  <div><span class="mk">Key figure</span><b>038</b><p class="mk">posts in the range since 2020</p></div>
+</aside>
+</section>
+
+<section class="glyphs" aria-label="Glyph comparison">
+  <div><span class="mk">Text face · details</span><p class="g-t">Rag 1lI 0O fi ft st 6.2 Kube</p></div>
+  <div><span class="mk">Code face · ligatures</span><p class="g-c">-&gt; =&gt; != &gt;= &amp;&amp; || 0O1lI</p></div>
+</section>
+
+<section class="mini" aria-label="Cards">
+  <div class="pk" style="background:#0b5f7a;color:#fff"><div class="tl mk"><span>No. 037</span><span>Networking<br>Réseau</span></div><h3>Following a Packet Through OVN on KubeVirt</h3><div class="ms mk"><span>29.10.2026</span><span>9 min</span></div></div>
+  <div class="pk" style="background:#f2581d;color:#0f1115"><div class="tl mk"><span>No. 032</span><span>AI<br>Intelligence artificielle</span></div><h3>Blackwell GPUs for Local LLMs : RTX PRO 6000 vs RTX 5070 Ti</h3><div class="ms mk"><span>12.02.2026</span><span>11 min</span></div></div>
+  <div class="pk" style="background:#d4f04c;color:#0f1115"><div class="tl mk"><span>No. 028</span><span>Storage<br>Stockage</span></div><h3>PowerStore Metro + Dell CSI : What Matters for Kubernetes</h3><div class="ms mk"><span>01.10.2025</span><span>4 min</span></div></div>
+</section>
+
+<footer>Type specimen for la fabrique. All faces are free and open source, self-hosted here as in production. Text from the real SL Micro post; the last two code lines were added to show ligatures.</footer>
+</div>
+<script>
+{
+const T=[
+ {id:'inter',n:'Inter Tight',k:'Helvetica-like · current',v:{tf:"'Inter Tight'",tw:500,tt:'-0.045em',bt:'-0.003em',bs:'17px',sf:"'Inter Tight'",ss:'12px',st:'0.04em'},
+  say:'The safe Swiss choice. Neutral and very legible, and closest to Polestar\'s single-face idea. <b>Risk</b>: it is everywhere, so on its own it carries little identity.'},
+ {id:'geist',n:'Geist + Geist Mono',k:'Helvetica-like, mono strips',v:{tf:"'Geist'",tw:500,tt:'-0.04em',bt:'-0.005em',bs:'17px',sf:"'Geist Mono'",ss:'11.5px',st:'0.01em'},
+  say:'Swiss grotesk for reading, its mono sibling for numbers, dates and marking strips. <b>My pick if you stay sans</b>: the strips get a technical, label-maker feel and the posts still read easily.'},
+ {id:'rec',n:'Recursive',k:'One family, sans + mono',v:{tf:"'Recursive'",tvs:"'MONO' 0, 'CASL' 0",tw:600,tt:'-0.04em',bt:'0em',bs:'17px',sf:"'Recursive'",svs:"'MONO' 1, 'CASL' 0",ss:'11.5px',st:'0.02em'},
+  say:'One variable family that slides from sans to mono, and its code has real ligatures. It fits the "one typeface" rule best. <b>Bridge option</b>: one family covers headings, text, strips and code.'},
+ {id:'plex',n:'IBM Plex Mono',k:'Monospace everywhere',v:{tf:"'IBM Plex Mono'",tw:500,tt:'-0.035em',bt:'-0.01em',bs:'16px',sf:"'IBM Plex Mono'",ss:'11.5px',st:'0.01em'},
+  say:'An engineering notebook, and continuous with the terminal direction. <b>Risk</b>: a 10-minute read in mono is tiring, and titles run about 20% longer.'},
+ {id:'martian',n:'Martian Mono',k:'Monospace, wide and graphic',v:{tf:"'Martian Mono'",tvs:"'wdth' 87.5",tw:500,tt:'-0.05em',bt:'-0.02em',bs:'15px',sf:"'Martian Mono'",svs:"'wdth' 100",ss:'11px',st:'0em'},
+  say:'The most distinctive: wide, geometric, poster-like. Big titles look great. <b>Risk</b>: body text has to drop to 15 px, and long paragraphs turn grey.'},
+ {id:'casual',n:'Recursive Casual',k:'Mono with personality',v:{tf:"'Recursive'",tvs:"'MONO' 1, 'CASL' 1",tw:600,tt:'-0.05em',bt:'-0.01em',bs:'16px',sf:"'Recursive'",svs:"'MONO' 1, 'CASL' 1",ss:'11.5px',st:'0em'},
+  say:'Brush-like casual mono, warm and playful. <b>Off-brief</b> for the Stockholm restraint. Included so you can see the far end.'}];
+const C=[
+ {id:'jb',n:'JetBrains Mono',v:{cf:"'JetBrains Mono'",cvs:'normal'},lig:true},
+ {id:'fira',n:'Fira Code',v:{cf:"'Fira Code'",cvs:'normal'},lig:true},
+ {id:'rec',n:'Recursive Mono',v:{cf:"'Recursive'",cvs:"'MONO' 1, 'CASL' 0"},lig:true},
+ {id:'geistm',n:'Geist Mono',v:{cf:"'Geist Mono'",cvs:'normal'},lig:false},
+ {id:'plexm',n:'IBM Plex Mono',v:{cf:"'IBM Plex Mono'",cvs:'normal'},lig:false}];
+const root=document.documentElement.style;
+let t='geist',c='jb',lig=true;
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const D={tvs:'normal',svs:'normal'};
+const render=()=>{
+  const tt=T.find(x=>x.id===t),cc=C.find(x=>x.id===c);
+  Object.entries({...D,...tt.v}).forEach(([k,v])=>root.setProperty('--'+k,v));
+  Object.entries(cc.v).forEach(([k,v])=>root.setProperty('--'+k,v));
+  root.setProperty('--lig',lig?'normal':'none');
+  document.querySelectorAll('pre,code,.g-c').forEach(e=>e.style.fontFeatureSettings=lig?(c==='rec'?'"dlig" 1, "calt" 1':'"calt" 1, "liga" 1'):'"calt" 0, "liga" 0, "dlig" 0');
+  document.getElementById('rt').innerHTML='<span>Text face</span>'+T.map(x=>`<button class="opt" data-t="${x.id}" aria-pressed="${x.id===t}" style="font-family:${esc(x.v.tf)},sans-serif;font-variation-settings:${esc(x.v.tvs||'normal')}">${esc(x.n)}<small>${esc(x.k)}</small></button>`).join('');
+  document.getElementById('rc').innerHTML='<span>Code face</span>'+C.map(x=>`<button class="opt" data-c="${x.id}" aria-pressed="${x.id===c}" style="font-family:${esc(x.v.cf)},monospace;font-variation-settings:${esc(x.v.cvs)}">${esc(x.n)}<small>${x.lig?'has ligatures':'no ligatures'}</small></button>`).join('');
+  const l=document.getElementById('lig');l.textContent=lig?'On':'Off';l.setAttribute('aria-pressed',lig);
+  document.getElementById('verdict').innerHTML=tt.say+(cc.lig?'':' <span style="color:var(--mute)">This code face has no programming ligatures, so the toggle does nothing.</span>');
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-c],#lig');if(!b)return;if(b.dataset.t){t=b.dataset.t;if(t==='rec'||t==='casual')c='rec'}else if(b.dataset.c)c=b.dataset.c;else lig=!lig;render()});
+const h=location.hash.slice(1);if(T.some(x=>x.id===h)){t=h;if(h==='rec'||h==='casual')c='rec'}
+render();
+}
+</script>
+</body>
+</html>

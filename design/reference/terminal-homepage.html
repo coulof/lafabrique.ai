@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lafabrique.ai terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a workshop terminal, dry and playful, never cute
+   IDEA: the homepage is a shell session in gonzo's workshop; the blog is a filesystem
+   PICTURE: the live terminal itself, full width, open mid-session
+   COLOUR and TYPE: graphite ground, warm grey ink, one weekly accent (the old rotation survives only here); JetBrains Mono + IBM Plex Sans for prose
+   LAYOUT: thin status bar, terminal, suggestion chips pinned under the prompt, plain-link fallback below */
+:root{color-scheme:dark;--bg:#0e1013;--pane:#14171c;--line:#252a32;--ink:#d7d4cc;--dim:#8a8f98;--faint:#5c626c;--acc:#7ee787;--blue:#79c0ff;--warn:#f2cc60;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--mono);overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px max(3vw,14px);border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.brand{color:var(--ink);font-weight:700;font-size:15px}.brand b{color:var(--acc)}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.bar nav button{all:unset;cursor:pointer;color:var(--dim);padding:6px 0}.bar nav button:hover,.bar nav button:focus-visible{color:var(--ink);outline:none;text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,36px) max(3vw,12px) 40px}
+.term{background:var(--pane);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--faint)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#2c313a;display:block}.tbar span{margin-left:8px}
+#out{padding:16px 18px 4px;min-height:52vh;max-height:68vh;overflow-y:auto;scroll-behavior:smooth;overflow-wrap:anywhere}
+.l{white-space:pre-wrap;margin:0}
+.p{color:var(--acc)}.pa{color:var(--blue)}.d{color:var(--dim)}.f{color:var(--faint)}.w{color:var(--warn)}.a{color:var(--acc)}
+.cmd{color:#fff}
+.k{all:unset;cursor:pointer;color:var(--blue)}.k:hover,.k:focus-visible{text-decoration:underline;outline:none}
+.tag{all:unset;cursor:pointer;color:var(--warn)}.tag:hover,.tag:focus-visible{text-decoration:underline;outline:none}
+.row{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:0 14px;padding:1px 0}
+.row .t{color:var(--ink)}.row .t button{all:unset;cursor:pointer}.row .t button:hover,.row .t button:focus-visible{color:#fff;text-decoration:underline;outline:none}
+.row small{display:block;font-size:12px}.row small .tag{color:var(--faint)}.row small .tag:hover{color:var(--warn)}
+.post{border-left:2px solid var(--acc);padding:4px 0 6px 14px;margin:8px 0 10px}
+.post h2{font:500 21px/1.3 var(--sans);color:#fff;margin:4px 0 6px;text-wrap:balance}
+.post p{font:16px/1.6 var(--sans);color:var(--ink);margin:6px 0 10px;max-width:68ch}
+.open{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:6px 12px;border-radius:6px;font-size:13px}.open:hover{background:var(--acc);color:#0e1013;text-decoration:none}
+.logo{color:var(--acc);font-weight:700;line-height:1.15;margin:0 0 6px;font-size:clamp(9px,1.6vw,14px);white-space:pre;overflow:hidden}
+form{display:flex;align-items:center;gap:8px;padding:6px 18px 12px;flex-wrap:wrap}
+.ps{white-space:nowrap}
+.inw{position:relative;flex:1 1 220px}
+#ghost,#in{font:16px/1.6 var(--mono);padding:0;margin:0;border:0;width:100%;letter-spacing:0}
+#ghost{position:absolute;inset:0;color:var(--faint);pointer-events:none;white-space:pre;overflow:hidden}
+#in{position:relative;background:transparent;color:#fff;outline:none;caret-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 14px;border-top:1px solid var(--line);align-items:center}
+.chips em{font-style:normal;font-size:12px;color:var(--faint);margin-right:4px}
+.chip{all:unset;cursor:pointer;font:13px/1 var(--mono);color:var(--ink);background:#1b1f26;border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:16px}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);color:#fff;outline:none}
+.chip kbd{font:inherit;color:var(--acc)}
+.keys{font-size:12px;color:var(--faint);margin:12px 4px 0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.keys kbd{font:inherit;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.plain{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.plain h3{font:500 15px var(--mono);color:var(--dim);margin:0 0 10px}
+.plain ol{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:28px}
+.plain li{break-inside:avoid;padding:4px 0;font:15px/1.45 var(--sans)}.plain li time{font:12px var(--mono);color:var(--faint);display:block}
+.note{font:12px var(--mono);color:var(--faint);margin-top:18px}
+@media(max-width:600px){#out{min-height:46vh;max-height:60vh;padding:12px}.row{grid-template-columns:minmax(0,1fr)}.row .d{font-size:12px}form,.chips{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){#out{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">la fabrique<b>.</b>ai</span>
+  <nav aria-label="Quick commands">
+    <button data-run="ls">blog</button><button data-run="tags">tags</button><button data-run="tools">tools</button><button data-run="whoami">about</button><button data-run="help">help</button>
+  </nav>
+</header>
+<main>
+  <section class="term" aria-label="Interactive terminal">
+    <div class="tbar"><i></i><i></i><i></i><span>gonzo@lafabrique: ~/blog</span></div>
+    <div id="out" role="log" aria-live="polite"></div>
+    <form id="f" autocomplete="off">
+      <label class="ps" for="in"><span class="p">gonzo@lafabrique</span><span class="d">:</span><span class="pa" id="cwd">~/blog</span><span class="d">$</span></label>
+      <div class="inw"><div id="ghost" aria-hidden="true"></div><input id="in" spellcheck="false" autocapitalize="off" aria-describedby="sugg"></div>
+    </form>
+    <div class="chips" id="sugg" aria-label="Suggested commands"></div>
+  </section>
+  <div class="keys"><span><kbd>Tab</kbd> or <kbd>→</kbd> accept suggestion</span><span><kbd>↑</kbd><kbd>↓</kbd> history</span><span><kbd>/</kbd> focus prompt</span><span><kbd>Ctrl</kbd>+<kbd>L</kbd> clear</span></div>
+  <section class="plain" aria-labelledby="ph">
+    <h3 id="ph">$ ls --plain   # same posts, ordinary links</h3>
+    <ol id="plainlist"></ol>
+  </section>
+  <p class="note">Prototype. Posts and links are the real ones from coulof/lafabrique.ai. The accent color still rotates weekly.</p>
+</main>
+<script>
+{
+const POSTS=[{"d": "2026-11-09", "s": "sle-micro-lifecycle-rancher", "t": "Patching and Upgrading SL Micro from Rancher", "c": ["Kubernetes", "SUSE", "Linux"], "x": "Two OS lifecycles for SUSE Linux Micro nodes under K3s : weekly in-place patches with Fleet and the System Upgrade Controller, and distribution bumps by replaci", "u": "https://lafabrique.ai/blog/patching-and-upgrading-sl-micro-from-rancher/"}, {"d": "2026-10-29", "s": "following-a-packet-through-ovn", "t": "Following a Packet Through OVN on KubeVirt", "c": ["Kubernetes", "Networking", "Harvester"], "x": "OVN is the open source SDN behind OpenStack and KubeVirt. Why its packet paths are hard to follow, the read-only tool I built to see them, and a Kube-OVN NAT ga", "u": "https://lafabrique.ai/blog/following-a-packet-through-ovn-on-kubevirt/"}, {"d": "2026-04-17", "s": "bgp-kube-ovn-harvester", "t": "Kube-OVN BGP Speaker on Harvester", "c": ["Kubernetes", "Networking", "Harvester"], "x": "", "u": "https://lafabrique.ai/blog/kube-ovn-bgp-speaker-on-harvester/"}, {"d": "2026-04-16", "s": "sles-micro-hyper-v", "t": "Installing SUSE Linux Micro on Hyper-V", "c": ["Linux", "SUSE", "Virtualization"], "x": "", "u": "https://lafabrique.ai/blog/installing-suse-linux-micro-on-hyper-v/"}, {"d": "2026-03-26", "s": "egress-ip-harvester", "t": "Per-Namespace Egress IPs on Harvester", "c": ["Kubernetes", "Networking", "Harvester"], "x": "", "u": "https://lafabrique.ai/blog/per-namespace-egress-ips-on-harvester/"}, {"d": "2026-02-17", "s": "building-with-ai-field-report", "t": "My AI Coworker Ships Fast, Breaks Things, and Never Takes a Coffee Break", "c": ["AI"], "x": "Three projects, ten days, one AI agent. A field report on what works, what breaks, and why it's still the best colleague I've had in a decade.", "u": "https://lafabrique.ai/blog/my-ai-coworker-ships-fast-breaks-things-and-never-takes-a-coffee-break/"}, {"d": "2026-02-12", "s": "blackwell-gpu-benchmarks", "t": "Blackwell GPUs for Local LLMs : RTX PRO 6000 vs RTX 5070 Ti - The Benchmark Nobody Asked For", "c": ["AI"], "x": "Eight LLM models, two Blackwell GPUs, two backends, two operating systems. The $950 card punches way above its weight.", "u": "https://lafabrique.ai/blog/blackwell-gpus-for-local-llms-rtx-pro-6000-vs-rtx-5070-ti-the-benchmark-nobody-asked-for/"}, {"d": "2026-01-30", "s": "devstral2", "t": "Devstral 2 and `vibe`: Hidden Gems of AI Coding Agents", "c": ["AI", "Development", "Tools"], "x": "", "u": "https://lafabrique.ai/blog/devstral-2-and-vibe-hidden-gems-of-ai-coding-agents/"}, {"d": "2026-01-22", "s": "welcome", "t": "Welcome to LaFabrique.AI", "c": ["Announcements"], "x": "", "u": "https://lafabrique.ai/blog/welcome-to-lafabriqueai/"}, {"d": "2025-11-19", "s": "csi-powerflex-multi-network-openshift", "t": "CSI for PowerFlex on OpenShift with Multiple Networks", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/csi-for-powerflex-on-openshift-with-multiple-networks/"}, {"d": "2025-10-01", "s": "powerstore-metro-kubernetes", "t": "PowerStore Metro + Dell CSI: What Matters for Kubernetes", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/powerstore-metro-dell-csi-what-matters-for-kubernetes/"}, {"d": "2025-09-30", "s": "powerscale-multi-tenancy-kubernetes", "t": "Enable Storage Multi-tenancy on Kubernetes with PowerScale", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/enable-storage-multi-tenancy-on-kubernetes-with-powerscale/"}, {"d": "2025-02-26", "s": "harvester-dell-storage", "t": "Use Harvester with Dell Storage", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/use-harvester-with-dell-storage/"}, {"d": "2025-01-12", "s": "disaster-recovery-vms-on-kubernetes", "t": "🌩️🛟 Disaster Recovery for VMs on Kubernetes", "c": ["Kubernetes", "Disaster Recovery"], "x": "", "u": "https://lafabrique.ai/blog/disaster-recovery-for-vms-on-kubernetes/"}, {"d": "2024-11-21", "s": "kubernetes-csi-hardening", "t": "🔒🧰 Hardening Kubernetes CSI Drivers: Reducing `CAP_SYS_ADMIN` Without Breaking Storage", "c": ["Kubernetes", "Linux"], "x": "", "u": "https://lafabrique.ai/blog/hardening-kubernetes-csi-drivers-reducing-cap_sys_admin-without-breaking-storage/"}, {"d": "2024-09-19", "s": "csm-deployment-best-practices", "t": "Best Practices for Deployment and Life Cycle Management of Dell CSM Modules", "c": ["Kubernetes", "DevOps"], "x": "", "u": "https://lafabrique.ai/blog/best-practices-for-deployment-and-life-cycle-management-of-dell-csm-modules/"}, {"d": "2024-04-29", "s": "powerscale-csi-network-design", "t": "Network Design for PowerScale CSI", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/network-design-for-powerscale-csi/"}, {"d": "2024-04-29", "s": "custom-dell-csi-driver", "t": "How to Build a Custom Dell CSI Driver", "c": ["Kubernetes", "Development"], "x": "", "u": "https://lafabrique.ai/blog/how-to-build-a-custom-dell-csi-driver/"}, {"d": "2024-04-16", "s": "kustomize-and-helm-better-together", "t": "Helm and Kustomize better together", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/helm-and-kustomize-better-together/"}, {"d": "2023-12-12", "s": "kubernetes-node-non-graceful-shutdown", "t": "Kubernetes Node Non-Graceful Shutdown and Remediation: Insights from Dell Technologies", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/kubernetes-node-non-graceful-shutdown-and-remediation-insights-from-dell-technologies/"}, {"d": "2023-10-02", "s": "kubernetes-z-powermax", "t": "Kubernetes on Z with PowerMax: Modern Software Running on Mainframe", "c": ["Kubernetes", "Storage"], "x": "", "u": "https://lafabrique.ai/blog/kubernetes-on-z-with-powermax-modern-software-running-on-mainframe/"}, {"d": "2023-03-03", "s": "delve-with-csi-and-kubernetes", "t": "Use go debugger's `delve` with Kubernetes", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/use-go-debuggers-delve-with-kubernetes/"}, {"d": "2022-11-04", "s": "velero-powerscale-s3", "t": "Velero backup to PowerScale S3 Bucket", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/velero-backup-to-powerscale-s3-bucket/"}, {"d": "2022-07-10", "s": "azure-arc-csm", "t": "Dell Container Storage Module - A GitOps-ready platform!", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/dell-container-storage-module-a-gitops-ready-platform/"}, {"d": "2022-03-23", "s": "custom-driver-build", "t": "Build a custom Dell CSI Driver", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/build-a-custom-dell-csi-driver/"}, {"d": "2022-03-01", "s": "dell-csi-powerflex-performance", "t": "CSI PowerFlex performance", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/csi-powerflex-performance/"}, {"d": "2021-02-02", "s": "config_builder-kubectl-completion", "t": "Blazing fast kubectl completion", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/blazing-fast-kubectl-completion/"}, {"d": "2021-01-04", "s": "tanzu-vyos", "t": "Implement Tanzu on private networks with VyOS", "c": ["Linux", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/implement-tanzu-on-private-networks-with-vyos/"}, {"d": "2020-12-29", "s": "karavi-observability-cert-manager", "t": "Use cert-manager with Karavi Observability", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/use-cert-manager-with-karavi-observability/"}, {"d": "2020-12-20", "s": "webhook-cloudiq-slack", "t": "CloudIQ Webhook to Slack", "c": ["Dell"], "x": "", "u": "https://lafabrique.ai/blog/cloudiq-webhook-to-slack/"}, {"d": "2020-11-01", "s": "pv-static-provisioning", "t": "PersistentVolume static provisioning", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/persistentvolume-static-provisioning/"}, {"d": "2020-10-01", "s": "webhook-cloudiq-snow", "t": "CloudIQ Webhook to ServiceNow", "c": ["Dell"], "x": "", "u": "https://lafabrique.ai/blog/cloudiq-webhook-to-servicenow/"}, {"d": "2020-08-29", "s": "ansible-isilon", "t": "Home dir automation with Ansible PowerScale / Isilon", "c": ["Dell", "Ansible"], "x": "", "u": "https://lafabrique.ai/blog/home-dir-automation-with-ansible-powerscale-isilon/"}, {"d": "2020-07-14", "s": "k8s-selinux-mount-pv", "t": "K8s mount PV with SELinux", "c": ["Linux", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/k8s-mount-pv-with-selinux/"}, {"d": "2020-06-19", "s": "dell-csi-isilon-custom-envvars", "t": "Pod uses dynamic environment variable", "c": ["Kubernetes", "Dell"], "x": "", "u": "https://lafabrique.ai/blog/pod-uses-dynamic-environment-variable/"}, {"d": "2020-05-29", "s": "gitlab-powermax", "t": "Gitlab CI/CD with CSI PowerMax", "c": ["Dell", "Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/gitlab-cicd-with-csi-powermax/"}, {"d": "2020-05-28", "s": "configmap-and-secret", "t": "Merge ConfigMap and Secrets", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/merge-configmap-and-secrets/"}, {"d": "2020-05-27", "s": "kubernetes-event-monitoring", "t": "K8s events monitoring", "c": ["Kubernetes"], "x": "", "u": "https://lafabrique.ai/blog/k8s-events-monitoring/"}];
+const TOOLS=[
+ ['kvtop','htop-style TUI for KubeVirt / Harvester VMs','https://github.com/coulof/kvtop'],
+ ['kvtools','RVTools equivalent for KubeVirt','https://kvtools.lafabrique.ai/'],
+ ['kvovn-topo','read-only Kube-OVN / OVN topology explorer','https://lafabrique.ai/blog/following-a-packet-through-ovn-on-kubevirt/'],
+ ['chat-resume','chat with my resume (Mistral AI)','https://huggingface.co/spaces/bauagonzo/chat-my-resume'],
+ ['poll','real-time polling app','https://poll.lafabrique.ai'],
+ ['gia','psychometric test preparation','https://gia.lafabrique.ai/'],
+ ['pb','self-hosted pastebin','https://pb.lafabrique.ai']];
+const ACCENTS=[['green','#7ee787'],['amber','#ffa657'],['magenta','#f778ba'],['cyan','#56d4dd'],['violet','#bc8cff']];
+const $=s=>document.querySelector(s);
+const out=$('#out'),inp=$('#in'),ghost=$('#ghost'),sugg=$('#sugg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=p=>p.s;
+const tagsOf=()=>{const m={};POSTS.forEach(p=>p.c.forEach(c=>m[c]=(m[c]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const norm=s=>s.toLowerCase().replace(/\s+/g,'-');
+const find=q=>POSTS.find(p=>p.s===q)||POSTS.find(p=>p.s.startsWith(q));
+let hist=[],hi=0,last='';
+const week=Math.floor(Date.now()/6048e5)%ACCENTS.length;let acc=week;
+const setAcc=i=>{acc=i;document.documentElement.style.setProperty('--acc',ACCENTS[i][1])};
+setAcc(week);
+
+const print=h=>{out.insertAdjacentHTML('beforeend',h);out.scrollTop=out.scrollHeight};
+const line=(h,c='')=>print(`<p class="l ${c}">${h}</p>`);
+const K=(cmd,label)=>`<button class="k" data-run="${esc(cmd)}">${esc(label||cmd)}</button>`;
+const T=t=>`<button class="tag" data-run="ls -t ${esc(norm(t))}">#${esc(norm(t))}</button>`;
+const row=p=>`<div class="row"><span class="d">${esc(p.d)}</span><span class="t"><button data-run="cat ${esc(id(p))}">${esc(p.t)}</button><small>${p.c.map(T).join(' ')}</small></span></div>`;
+
+const C={
+ help:{d:'list commands',f(){
+  line('<span class="d">navigate the blog like a filesystem. everything below is clickable.</span>');
+  [['ls [-n N]','latest posts'],['ls -t <tag>','posts with a tag'],['tags','all tags'],['cat <post>','read a post summary'],['open <post>','go to the full post'],['grep <word>','search titles and summaries'],['tools','things I built'],['whoami','about me'],['theme','cycle the accent color'],['history','previous commands'],['clear','clear the screen']]
+   .forEach(([c,d])=>line(`  ${K(c.split(' ')[0]==='ls'&&c.includes('-t')?'tags':c.split(' ')[0],c.padEnd(14))}<span class="d">${d}</span>`));}},
+ ls:{d:'latest posts',f(a){
+  let list=POSTS,n=8,t=null;
+  for(let i=0;i<a.length;i++){if(a[i]==='-t'||a[i]==='--tag')t=a[++i];else if(a[i]==='-n')n=+a[++i]||8;else if(a[i]==='-a'||a[i]==='--all')n=1e9;else if(!a[i].startsWith('-'))t=a[i].replace(/^#|\/$/,'')}
+  if(t){list=POSTS.filter(p=>p.c.some(c=>norm(c)===norm(t)));if(!list.length)return line(`ls: no tag '${esc(t)}'. try ${K('tags')}`,'w');n=1e9}
+  line(`<span class="f">total ${list.length}${t?'  tag='+esc(norm(t)):''}</span>`);
+  print(list.slice(0,n).map(row).join(''));
+  if(list.length>n)line(`<span class="f">… ${list.length-n} more. </span>${K('ls -a','ls -a')}`);
+  last=t?'ls-tag':'ls';}},
+ tags:{d:'all tags',f(){print('<p class="l">'+tagsOf().map(([t,n])=>`${T(t)}<span class="f">(${n})</span>`).join('  ')+'</p>');last='tags'}},
+ cat:{d:'post summary',f(a){
+  if(!a[0])return line(`cat: which post? try ${K('cat '+POSTS[0].s)}`,'w');
+  const p=find(a[0]);if(!p)return line(`cat: ${esc(a[0])}: no such post. try ${K('grep '+a[0])}`,'w');
+  print(`<article class="post"><span class="f">${esc(p.d)} · ${p.c.map(T).join(' ')}</span><h2>${esc(p.t)}</h2><p>${p.x?esc(p.x)+(p.x.length>=160?'…':''):'<span class="f">no summary in front matter.</span>'}</p><a class="open" href="${esc(p.u)}" target="_blank" rel="noopener">open ${esc(p.s)} ↗</a></article>`);
+  last='cat:'+p.s;}},
+ open:{d:'open post',f(a){const p=a[0]&&find(a[0]);if(!p)return line('open: which post?','w');
+  line(`opening <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.u)}</a>`);try{window.open(p.u,'_blank')}catch(e){}}},
+ grep:{d:'search',f(a){const q=a.join(' ').toLowerCase();if(!q)return line('grep: what?','w');
+  const r=POSTS.filter(p=>(p.t+' '+p.x+' '+p.c.join(' ')).toLowerCase().includes(q));
+  line(`<span class="f">${r.length} match${r.length===1?'':'es'} for '${esc(q)}'</span>`);print(r.map(row).join(''));last='grep';}},
+ tools:{d:'things I built',f(){TOOLS.forEach(([n,d,u])=>line(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.padEnd(12))}</a><span class="d">${esc(d)}</span>`));last='tools'}},
+ whoami:{d:'about',f(){
+  line('<span class="cmd">Florian Coulombel</span> <span class="d">· GonZo · Lille, France</span>');
+  line('<span class="d">Lead Architect, SUSE Consulting EMEA. Previously Dell.</span>');
+  line('<span class="d">Kubernetes, KubeVirt / Harvester, storage, OVN networking, air-gapped platforms, and the AI running on them.</span>');
+  line(`<a href="https://github.com/coulof" target="_blank" rel="noopener">github.com/coulof</a>  ${K('tools')}  ${K('ls')}`);last='whoami';}},
+ theme:{d:'accent',f(){setAcc((acc+1)%ACCENTS.length);line(`accent → <span class="a">${ACCENTS[acc][0]}</span> <span class="f">(this week: ${ACCENTS[week][0]})</span>`)}},
+ history:{d:'history',f(){hist.forEach((h,i)=>line(`<span class="f">${String(i+1).padStart(4)}</span>  ${K(h)}`))}},
+ clear:{d:'clear',f(){out.innerHTML=''}},
+ cd:{d:'',f(a){const t=(a[0]||'').replace(/\/$/,'');if(!t||t==='~'||t==='blog'||t==='..')return C.ls.f([]);if(C[t])return C[t].f([]);C.ls.f(['-t',t])}},
+ sudo:{d:'',f(){line('gonzo is not in the sudoers file. This incident will be reported to the SUSE support team.','w')}},
+ exit:{d:'',f(){line('there is no exit, only the plain list below ↓','d');$('#ph').scrollIntoView({behavior:'smooth'})}}
+};
+C.man=C.help;C['?']=C.help;C.search=C.grep;C.less=C.cat;C.blog=C.ls;C.about=C.whoami;
+
+const run=(raw,echo=true)=>{
+  const s=raw.trim();if(echo)line(`<span class="p">gonzo@lafabrique</span><span class="d">:</span><span class="pa">~/blog</span><span class="d">$</span> <span class="cmd">${esc(s)}</span>`);
+  if(!s){suggest();return}
+  hist.push(s);hi=hist.length;
+  const [c,...a]=s.split(/\s+/);
+  if(C[c])C[c].f(a);
+  else{const p=find(c);if(p)C.cat.f([c]);else line(`${esc(c)}: command not found. try ${K('help')} or ${K('grep '+c)}`,'w')}
+  suggest();
+};
+
+const completions=v=>{
+  const parts=v.split(/\s+/),cmd=parts[0];
+  if(parts.length===1)return Object.keys(C).filter(k=>C[k].d&&k.startsWith(cmd)&&k!==cmd);
+  const arg=parts.slice(1).join(' ');
+  if(['cat','open','less'].includes(cmd))return POSTS.map(p=>p.s).filter(s=>s.startsWith(arg)).map(s=>cmd+' '+s);
+  if(cmd==='ls'&&parts[1]==='-t')return tagsOf().map(([t])=>norm(t)).filter(t=>t.startsWith(parts[2]||'')).map(t=>'ls -t '+t);
+  if(cmd==='cd')return tagsOf().map(([t])=>norm(t)+'/').filter(t=>t.startsWith(arg)).map(t=>'cd '+t);
+  return[];
+};
+const updGhost=()=>{const v=inp.value;const c=v?completions(v)[0]:'';ghost.textContent=c&&c.startsWith(v)?c:'';};
+const suggest=()=>{
+  let s=[];const top=POSTS[0].s;
+  if(last.startsWith('cat:')){const sl=last.slice(4),p=POSTS.find(x=>x.s===sl),i=POSTS.indexOf(p);s=['open '+sl,p.c[0]?'ls -t '+norm(p.c[0]):'tags',POSTS[i+1]?'cat '+POSTS[i+1].s:'ls','ls']}
+  else if(last==='ls'||last==='grep'||last==='ls-tag')s=['cat '+top,'tags','grep harvester','ls -t ai'];
+  else if(last==='tags')s=['ls -t kubernetes','ls -t networking','ls -t ai','ls -t harvester'];
+  else if(last==='tools'||last==='whoami')s=['ls','tools','whoami','grep ovn'];
+  else s=['ls','cat '+top,'tags','tools','whoami'];
+  sugg.innerHTML='<em>try</em>'+[...new Set(s)].slice(0,5).map(c=>`<button class="chip" data-run="${esc(c)}"><kbd>$</kbd> ${esc(c)}</button>`).join('');
+};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b)return;e.preventDefault();run(b.dataset.run);inp.focus({preventScroll:true})});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value;inp.value='';ghost.textContent='';run(v)});
+inp.addEventListener('input',updGhost);
+inp.addEventListener('keydown',e=>{
+  if((e.key==='Tab'||(e.key==='ArrowRight'&&inp.selectionStart===inp.value.length))&&ghost.textContent){e.preventDefault();inp.value=ghost.textContent;updGhost();return}
+  if(e.key==='Tab'){e.preventDefault();const c=completions(inp.value);if(c.length>1)line(c.slice(0,12).map(x=>K(x,x.split(' ').pop())).join('  '),'');return}
+  if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);inp.value=hist[hi];updGhost()}
+  if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';updGhost()}
+  if(e.key==='l'&&e.ctrlKey){e.preventDefault();out.innerHTML=''}
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+
+$('#plainlist').innerHTML=POSTS.map(p=>`<li><time>${esc(p.d)}</time><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a></li>`).join('');
+
+print(`<pre class="logo">█   ▄▀█ █▀▀ ▄▀█ █▄▄ █▀█ █ █▀█ █ █ █▀▀   ▄▀█ █
+█▄▄ █▀█ █▀  █▀█ █▄█ █▀▄ █ ▀▀█ █▄█ ██▄ ▄ █▀█ █</pre>`);
+line(`<span class="d">notes from the workshop: kubernetes, virtualization, networking, and the ai running on it.</span>`);
+line(`<span class="f">${POSTS.length} posts since ${POSTS[POSTS.length-1].d.slice(0,4)} · accent of the week: </span><span class="a">${ACCENTS[week][0]}</span><span class="f"> · type </span>${K('help')}<span class="f"> or pick a suggestion below</span>`);
+line('');
+run('ls -n 5');
+out.scrollTop=0;
+}
+</script>
+</body>
+</html>

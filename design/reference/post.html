@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patching and Upgrading SL Micro from Rancher · la fabrique</title>
+<style>
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+/* VOICE: a product spec sheet you read end to end; calm, exact, no decoration
+   IDEA: the post is the package opened; its family colour band is the lid, the article is the leaflet inside
+   PICTURE: the Linux-green band with pictogram and title, then the intro film full width
+   COLOUR and TYPE: plain white, Linux green #30ba78 as the only colour; Geist for text, Geist Mono for marking strips and code
+   LAYOUT: 12 columns; sticky rail with contents and spec on the left, text column of 68ch, code and figures wider */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101214);--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--rule:light-dark(#101214,#eef0f3);--hair:light-dark(#dfe1e5,#2a2e33);--card:light-dark(#f2f3f5,#1a1d21);--fld:#30ba78;--on:#0f1115;--tint:light-dark(#e3f6ec,#12301f);--f:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.62 var(--f);letter-spacing:-0.003em;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.mk{font-family:'Geist Mono',monospace;font-weight:400;font-size:12px;letter-spacing:0.01em;line-height:1.35}
+header.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:22px 0 14px;border-bottom:1.5px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-0.035em;text-decoration:none}
+.logo svg{width:26px;height:26px}
+header.top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+header.top nav a{text-decoration:none;padding:6px 0}header.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.band{background:var(--fld);color:var(--on);border-radius:3px;margin:18px 0 0;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;min-height:min(62vh,560px)}
+.band .tl{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.band .no{font-size:14px;letter-spacing:0.06em}
+.band .pic{grid-column:1/span 3;align-self:center}
+.band .pic svg{width:clamp(90px,12vw,170px);height:auto;display:block}
+.band h1{grid-column:1/span 9;align-self:end;font-weight:500;font-size:clamp(38px,5.6vw,76px);line-height:1;letter-spacing:-0.045em;margin:0;text-wrap:balance}
+.band .lede{grid-column:1/span 7;margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;opacity:.88}
+.band .ms{grid-column:1/-1;display:flex;flex-wrap:wrap;border-top:1px solid currentColor;padding-top:8px}
+.band .ms div{padding-right:18px;margin-right:18px;border-right:1px solid color-mix(in srgb,currentColor 35%,transparent)}.band .ms div:last-child{border:0}
+.band .ms span{display:block;opacity:.7}
+.hero{margin:16px 0 0;border-radius:3px;overflow:hidden;background:#0d2a22}
+.hero video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
+.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:40px 0 64px}
+.rail{grid-column:1/span 3}
+.rail .stick{position:sticky;top:20px;display:flex;flex-direction:column;gap:26px}
+.rail h2{font:inherit;font-size:12px;letter-spacing:0.04em;margin:0 0 6px;color:var(--mute);border-top:1px solid var(--rule);padding-top:8px}
+.toc{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:grid;grid-template-columns:2em minmax(0,1fr);text-decoration:none;font-size:14px;line-height:1.35;padding:6px 0;color:var(--mute);border-left:3px solid transparent;padding-left:8px;margin-left:-11px}
+.toc a::before{content:counter(t,decimal-leading-zero);font-size:12px;padding-top:1px}
+.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-left-color:var(--fld)}
+.spec dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:14px}
+.spec dt{color:var(--mute);font-size:12px;letter-spacing:.04em;padding-top:2px}.spec dd{margin:0}
+.spec a{text-decoration-color:var(--fld);text-underline-offset:3px;text-decoration-thickness:2px}
+
+article{grid-column:4/span 9}
+article>*{max-width:68ch}
+article>figure,article>.calls,article>table,article>.tw{max-width:none}
+article h2{font-weight:500;font-size:clamp(28px,2.6vw,36px);line-height:1.08;letter-spacing:-0.035em;margin:64px 0 16px;padding-top:12px;border-top:1.5px solid var(--rule);text-wrap:balance}
+article h3{font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-0.02em;margin:40px 0 8px}
+article p{margin:0 0 18px}
+article a{text-decoration-color:var(--fld);text-decoration-thickness:2px;text-underline-offset:3px}
+article a:hover{background:var(--tint)}
+article a[target=_blank]::after{content:'\2197';font-size:.75em;margin-left:2px;color:var(--mute)}
+article strong{font-weight:500;background:var(--tint);padding:0 .2em;border-radius:2px}
+article ul,article ol{padding:0;margin:0 0 22px;list-style:none}
+article li{position:relative;padding-left:26px;margin:0 0 10px}
+article ul>li::before{content:'';position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--fld)}
+article ol{counter-reset:o}article ol>li{counter-increment:o}
+article ol>li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.28em;font-size:12px;letter-spacing:.04em;color:var(--mute)}
+code{font:400 .84em/1.5 var(--mono);background:var(--card);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 8px}
+.calls div{border-top:1px solid var(--rule);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.calls b{font-weight:500;font-size:clamp(48px,5vw,72px);line-height:.95;letter-spacing:-0.06em}
+.calls span{color:var(--mute);max-width:22ch}
+
+.tw{overflow-x:auto;margin:8px 0 28px}
+article table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+article th{font-weight:500;font-size:12px;letter-spacing:.04em;text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:bottom}
+article td{padding:10px 14px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+article td:first-child{color:var(--mute);font-size:13px;letter-spacing:.02em;white-space:nowrap}
+
+.code{margin:10px 0 28px;background:var(--card);border-radius:3px;overflow:hidden}
+.code figcaption{display:flex;gap:14px;align-items:center;padding:8px 12px 8px 16px;border-bottom:1px solid var(--hair);color:var(--mute)}
+.code figcaption span:first-child{color:var(--ink)}
+.copy{all:unset;cursor:pointer;margin-left:auto;font:inherit;padding:6px 10px;border-radius:3px;color:var(--ink)}
+.copy:hover,.copy:focus-visible{background:var(--bg);outline:none}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:400 13.5px/1.62 var(--mono);tab-size:2}
+.code code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.c,.c1,.ch,.cm,.cs{color:var(--mute);font-style:normal}
+.s,.s1,.s2,.sd,.se,.sh,.si,.sx,.l.s{color:light-dark(#0b5f7a,#7cc4dd)}
+.nt,.k,.kd,.nb,.nv,.vg{color:var(--ink);font-weight:500}
+.m,.mi,.mf,.l.m{color:light-dark(#0b5f7a,#7cc4dd)}
+.gi{background:var(--tint);display:inline-block;width:100%}.gd{background:light-dark(#fde8e0,#3a1a10);display:inline-block;width:100%}.gu,.gh{color:var(--mute)}
+.o,.p{color:var(--mute)}
+
+.note{margin:14px 0 28px;padding:14px 18px 6px;background:var(--tint);border-top:3px solid var(--fld);border-radius:0 0 3px 3px}
+.note-k{margin:0 0 2px;color:var(--mute)}.note-t{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+
+figure.img,figure.vid{margin:14px 0 32px}
+figure.img img,figure.vid video{display:block;width:100%;height:auto;border-radius:3px;background:var(--card)}
+figure.vid video{aspect-ratio:16/9}
+figure.img figcaption,figure.vid figcaption{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding-top:8px;margin-top:10px;border-top:1px solid var(--hair);color:var(--mute);max-width:80ch}
+figure figcaption span{color:var(--ink)}
+
+.more{border-top:1.5px solid var(--rule);padding:14px 0 60px}
+.more h2{font-weight:500;font-size:28px;letter-spacing:-0.035em;margin:0 0 18px}
+.more .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pk{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:16px;border-radius:3px;background:var(--pf);color:var(--po);text-decoration:none}
+.pk .tl{display:flex;justify-content:space-between}.pk h3{font-weight:500;font-size:22px;letter-spacing:-.025em;line-height:1.12;margin:24px 0 14px}
+.pk .ms{border-top:1px solid currentColor;padding-top:7px;display:flex;gap:24px}
+footer{border-top:1.5px solid var(--rule);padding:14px 0 40px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media(max-width:1000px){.rail{grid-column:1/-1}.rail .stick{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}article{grid-column:1/-1}}
+@media(max-width:640px){body{font-size:16px}.band{min-height:0}.band h1,.band .lede{grid-column:1/-1}.band .pic{grid-column:1/-1}.calls{grid-template-columns:1fr}.calls b{font-size:52px}figure.img figcaption,figure.vid figcaption{grid-template-columns:1fr;gap:2px}.code pre{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h5v17h17v5H2z" fill="currentColor"/><path d="M11 2h13v13z" fill="currentColor" opacity=".35"/></svg>la fabrique</a>
+  <nav aria-label="Main"><a href="range.html">Range</a><a href="https://lafabrique.ai/blog/" target="_blank" rel="noopener">Index</a><a href="https://kvtools.lafabrique.ai/" target="_blank" rel="noopener">Tools</a></nav>
+</header>
+
+<section class="band" aria-label="Post">
+  <div class="tl"><span class="no">No. 038</span><span class="mk" style="text-align:right">Linux<br>Système</span></div>
+  <div class="pic"><svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true"><path d="M10 16l20 20-20 20" fill="none" stroke="currentColor" stroke-width="6"/><rect x="36" y="50" width="28" height="6"/></svg></div>
+  <h1>Patching and Upgrading SL Micro from Rancher</h1>
+  <p class="lede">Two OS lifecycles for SUSE Linux Micro nodes under K3s : weekly in-place patches with Fleet and the System Upgrade Controller, and distribution bumps by replacing nodes from a Rancher machine pool.</p>
+  <div class="ms mk"><div><span>Date</span>09.11.2026</div><div><span>Read</span>10 min</div><div><span>Family</span>Linux / Système</div><div><span>Tags</span>Kubernetes, SUSE, Linux</div></div>
+</section>
+
+<div class="hero"><video autoplay loop muted playsinline preload="auto" poster="assets/intro-poster.jpg" aria-label="SL Micro lifecycle with Rancher, intro animation"><source src="assets/sl-micro-intro-1080p.mp4" type="video/mp4"></video></div>
+
+<div class="layout">
+  <aside class="rail">
+    <div class="stick">
+      <nav aria-label="Contents"><h2>Contents</h2><ol class="toc"><li><a href="#two-kinds-of-os-change">Two kinds of OS change</a></li><li><a href="#the-weekly-patch-fleet-and-the-system-upgrade-controller">The weekly patch : Fleet and the System Upgrade Controller</a></li><li><a href="#the-distribution-bump-replace-the-nodes">The distribution bump : replace the nodes</a></li><li><a href="#trade-offs-and-whats-left">Trade-offs and what&#x27;s left</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+      <div class="spec"><h2>Spec</h2><dl>
+        <dt>Cluster</dt><dd>3 SL Micro 6.1 nodes, K3s</dd>
+        <dt>Platform</dt><dd>SUSE Virtualization, Rancher</dd>
+        <dt>Tools</dt><dd>Fleet, System Upgrade Controller</dd>
+        <dt>Source</dt><dd><a href="https://github.com/coulof/sle-micro-os-lifecycle" target="_blank" rel="noopener">sle-micro-os-lifecycle</a></dd>
+      </dl></div>
+    </div>
+  </aside>
+  <article>
+<p>When you upgrade OpenShift, the operating system comes along. CoreOS and the cluster move together, node by node.</p>
+<p>The Rancher ecosystem, including <a href="https://docs.k3s.io/" target="_blank">K3s</a> and <a href="https://docs.rke2.io/" target="_blank">RKE2</a>, leaves the choice and management of the OS completely open.</p>
+<p>My recommendation is to use an immutable distribution. In my customer projects, that is most of the time <a href="https://documentation.suse.com/sle-micro/" target="_blank">SL Micro</a>.</p>
+<p>The lifecycle is therefore split in two : Kubernetes upgrades on one side, OS upgrades underneath on the other. Rancher gives all the tools to manage both from a single stack.</p>
+<p>I drive SL Micro's lifecycle from Rancher, the same way we drive Kubernetes. Everything runs on a live cluster while an application keeps answering.</p>
+
+
+<div class="calls">
+ <div><b>1</b><span class="mk">line of Git starts a weekly patch</span></div>
+ <div><b>3</b><span class="mk">nodes, upgraded strictly one at a time</span></div>
+ <div><b>15</b><span class="mk">minutes per rollout on the demo cluster</span></div>
+</div>
+<h2 id="two-kinds-of-os-change">Two kinds of OS change</h2>
+<ul>
+<li><strong>The weekly patch.</strong> We stay on the same VM. <code>transactional-update</code> builds a new btrfs snapshot in the background. The node is drained, reboots into the snapshot, and comes back. If anything goes wrong, we boot the previous snapshot.</li>
+<li><strong>The distribution bump</strong>, once a year, for example SL Micro 6.1 to 6.2. Here SUSE recommends a fresh install. On SUSE Virtualization (Harvester), a fresh install is cheap : point the machine pool at the new image and let Rancher replace the nodes.</li>
+</ul>
+<p>Both end with every node on the same version, and both start from Rancher.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Weekly patch</th>
+<th>Distribution bump</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trigger</td>
+<td>Git commit (Plan version)</td>
+<td>Machine pool image (UI or Terraform)</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td><code>transactional-update</code>, btrfs snapshot</td>
+<td>New VM from the new image</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>Same VM, drain, reboot, uncordon</td>
+<td>New VM joins, old VM removed</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Boot the previous snapshot</td>
+<td>Pool back to the previous image</td>
+</tr>
+</tbody>
+</table>
+<p>The demo cluster has three SL Micro 6.1 nodes on SUSE Virtualization, running K3s and managed by Rancher. Each node holds every role (control plane, etcd, worker), so they upgrade strictly one at a time. A small heartbeat page queries the cluster every second through a single floating IP and shows which pod and node answered.</p>
+<h2 id="the-weekly-patch-fleet-and-the-system-upgrade-controller">The weekly patch : Fleet and the System Upgrade Controller</h2>
+<h3 id="stop-nodes-from-patching-themselves">Stop nodes from patching themselves</h3>
+<p>By default, SL Micro patches and reboots itself on a timer. On a cluster node, that reboot happens without a drain. The machine pool's <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/cloud-init/harvester-machine-pool-userdata.yaml" target="_blank">cloud-init</a> registers the node with SCC, then turns self-patching off, so the cluster is the only owner of the OS lifecycle :</p>
+<figure class="code"><figcaption class="mk"><span>YAML</span><span>6 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="c1">#cloud-config</span>
+<span class="nt">runcmd</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">transactional-update --non-interactive register -r "&lt;REGISTRATION_CODE&gt;" -e "&lt;EMAIL&gt;"</span><span class="w">   </span><span class="c1"># inject from a secret-backed template, never commit it</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">systemctl disable --now transactional-update.timer || true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">systemctl disable --now rebootmgr.service || true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">systemctl enable health-checker.service || true</span>
+</code></pre></figure>
+<h3 id="three-ordered-plans">Three ordered Plans</h3>
+<p>The <a href="https://github.com/rancher/system-upgrade-controller" target="_blank">System Upgrade Controller</a> (SUC) ships with Rancher-provisioned clusters. It runs <code>Plan</code> objects : cordon, drain, run a job on the node, uncordon.</p>
+<p>I use three Plans, applied in order : etcd nodes, then control plane, then workers. Their node selectors don't overlap, so each node belongs to exactly one Plan. Here is the etcd one from <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/plans.yaml" target="_blank"><code>plans.yaml</code></a>, trimmed :</p>
+<figure class="code"><figcaption class="mk"><span>YAML</span><span>21 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">upgrade.cattle.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plan</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">os-patch-etcd</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"0000.00-0"</span><span class="w">          </span><span class="c1"># set by the overlay, bump it = new rollout</span>
+<span class="w">  </span><span class="nt">concurrency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">nodeSelector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">matchExpressions</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="nv">node-role.kubernetes.io/etcd</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">In</span><span class="p p-Indicator">,</span><span class="nt"> values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"true"</span><span class="p p-Indicator">]}</span>
+<span class="w">  </span><span class="nt">cordon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">drain</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">force</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">ignoreDaemonSets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">deleteEmptydirData</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">900s</span>
+<span class="w">  </span><span class="nt">upgrade</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.suse.com/bci/bci-micro:15.7</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/bin/sh"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-c"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">args</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exec chroot /host /bin/sh /var/lib/os-upgrade/bin/upgrade.sh</span>
+</code></pre></figure>
+<p>Why these settings :</p>
+<ul>
+<li><code>concurrency: 1</code> on etcd and control plane nodes keeps quorum : only one member is down at a time. Workers go two by two.</li>
+<li><code>tolerations: Exists</code> lets the job run on control plane nodes despite their taints.</li>
+<li><code>drain.force</code> and <code>deleteEmptydirData</code> avoid a drain stuck on a bare pod or an <code>emptyDir</code>. The 15-minute timeout leaves room for PodDisruptionBudgets.</li>
+</ul>
+<p>In the demo, all three nodes run etcd, so only <code>os-patch-etcd</code> matches anything. The other two Plans select zero nodes and pass through.</p>
+<h3 id="ordering-plans-with-a-label">Ordering Plans with a label</h3>
+<p>SUC can't run one Plan after another. When a node finishes a Plan, SUC labels it <code>plan.upgrade.cattle.io/&lt;plan&gt;=&lt;hash&gt;</code>, where the hash is the Plan's <code>status.latestHash</code>. I use that label to order the Plans.</p>
+<p>The <code>prepare</code> step of <code>os-patch-cp</code> and <code>os-patch-workers</code> runs <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/scripts/wait-plan.sh" target="_blank"><code>wait-plan.sh</code></a>. It counts the nodes of the previous group, counts those carrying the current hash label, and loops until both numbers match :</p>
+<figure class="code"><figcaption class="mk"><span>Shell</span><span>4 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="nv">hash</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NS</span><span class="s2">"</span><span class="w"> </span>get<span class="w"> </span>plan<span class="w"> </span><span class="s2">"</span><span class="nv">$PLAN</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.latestHash}'</span><span class="k">)</span>
+<span class="nv">total</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$SELECTOR</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="nv">done_</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$SELECTOR</span><span class="s2">,plan.upgrade.cattle.io/</span><span class="nv">$PLAN</span><span class="s2">=</span><span class="nv">$hash</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$done_</span><span class="s2">"</span><span class="w"> </span>-ge<span class="w"> </span><span class="s2">"</span><span class="nv">$total</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+</code></pre></figure>
+<p><code>prepare</code> runs before cordon and drain, so a waiting node keeps serving. The Plan passes its arguments, for example <code>os-patch-etcd node-role.kubernetes.io/etcd=true</code>.</p>
+<h3 id="scripts-without-a-custom-image">Scripts without a custom image</h3>
+<p>I didn't want to build and maintain an image for three shell scripts. The scripts live as plain files in <a href="https://github.com/coulof/sle-micro-os-lifecycle/tree/main/fleet/base/scripts" target="_blank"><code>fleet/base/scripts/</code></a>, and <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/kustomization.yaml" target="_blank"><code>kustomization.yaml</code></a> generates the <code>os-scripts</code> ConfigMap from them.</p>
+<p>A Plan can't mount a ConfigMap though. So kustomize <code>replacements</code> copy each script body into an env value of the Plan :</p>
+<figure class="code"><figcaption class="mk"><span>YAML</span><span>8 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="nt">configMapGenerator</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">os-scripts</span>
+<span class="w">    </span><span class="nt">files</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">scripts/upgrade.sh</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">scripts/wait-plan.sh</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">scripts/inventory.sh</span><span class="p p-Indicator">]</span>
+<span class="nt">replacements</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="nv">ConfigMap</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">os-scripts</span><span class="p p-Indicator">,</span><span class="nt"> fieldPath</span><span class="p">:</span><span class="w"> </span><span class="nv">data.upgrade\.sh</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">targets</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">select</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="nv">Plan</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">fieldPaths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">spec.upgrade.envs.</span><span class="p p-Indicator">[</span><span class="nv">name=UPGRADE_SCRIPT</span><span class="p p-Indicator">]</span><span class="nv">.value</span><span class="p p-Indicator">]</span>
+</code></pre></figure>
+<aside class="note"><p class="mk note-k">Note</p><p class="note-t">Pulling from the SUSE Application Collection</p>
+<p>The <code>kubectl</code> image comes from the <a href="https://apps.rancher.io/" target="_blank">SUSE Application Collection</a>, which needs credentials. Both ServiceAccounts pull it with the <code>dp-apps-rancher-io</code> registry secret (<a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/secrets/dp-apps-rancher-io.example.yaml" target="_blank">example</a>). Keep the real one out of Git.</p>
+</aside>
+<p>The upgrade container is a stock <code>bci-micro:15.7</code>. It only needs <code>sh</code>, <code>mkdir</code> and <code>chroot</code> : it writes <code>$UPGRADE_SCRIPT</code> to <code>/host/var/lib/os-upgrade/bin/upgrade.sh</code>, then <code>chroot /host</code> runs it with the node's own tools (<code>transactional-update</code>, <code>btrfs</code>, <code>SUSEConnect</code>).</p>
+<p>Because the script text is part of the Plan spec, editing a script changes the Plan hash. SUC then cordons and drains every node again, even with the same release ID. <code>upgrade.sh</code> finds its state file and only verifies, but you still pay a drain per node.</p>
+<h3 id="one-line-to-start-a-rollout">One line to start a rollout</h3>
+<p><a href="https://fleet.rancher.io/" target="_blank">Fleet</a> delivers the Plans from Rancher to downstream clusters. A Rancher cluster label, <code>os-lifecycle/wave=canary</code> or <code>prod</code>, picks the overlay in <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/fleet.yaml" target="_blank"><code>fleet.yaml</code></a>. Each <a href="https://github.com/coulof/sle-micro-os-lifecycle/tree/main/fleet/overlays" target="_blank">overlay</a> only sets <code>spec.version</code>, the release ID.</p>
+<p>Starting the weekly patch is a one-line Git commit :</p>
+<figure class="code"><figcaption class="mk"><span>Diff</span><span>4 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="w"> </span>      - op: replace
+<span class="w"> </span>        path: /spec/version
+<span class="gd">-        value: "2026.45-1"</span>
+<span class="gi">+        value: "2026.45-2"</span>
+</code></pre></figure>
+<p>Canary clusters get it first. When they converge, I set the same value in the prod overlay.</p>
+<h3 id="what-runs-on-the-node">What runs on the node</h3>
+<p>SUC passes the Plan's <code>spec.version</code> to the job as <code>SYSTEM_UPGRADE_PLAN_LATEST_VERSION</code>, and <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/scripts/upgrade.sh" target="_blank"><code>upgrade.sh</code></a> uses it as the release ID. The script must be idempotent, because SUC re-runs the job after every reboot and on every retry.</p>
+<p>On a new release, it goes through four steps :</p>
+<ol>
+<li><strong>Preflight</strong> : the node must be registered with SCC and have at least 3 GiB free on btrfs. Otherwise it fails before touching anything.</li>
+<li><strong>Apply</strong> : <code>transactional-update --non-interactive up</code> writes a new snapshot and sets it as the default for the next boot. It doesn't touch the running system. With <code>MODE=patch</code>, it only installs security patches.</li>
+<li><strong>Record</strong> : the script saves <code>&lt;release&gt; &lt;snapshot id&gt;</code> in <code>/var/lib/os-upgrade/state</code>. If no new snapshot was created, there was nothing to install : it verifies and exits 0, without a reboot.</li>
+<li><strong>Reboot</strong> : it schedules the reboot 10 seconds later with <code>systemd-run</code>, then sleeps. The reboot kills the pod, the job counts as failed, and Kubernetes retries it once the node is back.</li>
+</ol>
+<p>On the second run, the script compares three btrfs subvolume IDs : the booted one, the default one, and the one it recorded.</p>
+<figure class="code"><figcaption class="mk"><span>Shell</span><span>12 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>st_rel<span class="w"> </span>st_snap<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$STATE</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$st_rel</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RELEASE</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$cur</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$st_snap</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>verify<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>log<span class="w"> </span><span class="s2">"release </span><span class="nv">$RELEASE</span><span class="s2"> active"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$def</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$st_snap</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>reboot_host<span class="w">                                   </span><span class="c1"># applied, not yet booted</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span>log<span class="w"> </span><span class="s2">"ERROR: booted </span><span class="nv">$cur</span><span class="s2">, expected </span><span class="nv">$st_snap</span><span class="s2"> (rolled back by health-checker?). Node stays cordoned."</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+</code></pre></figure>
+<ul>
+<li><strong>Booted the recorded snapshot</strong> : <code>verify</code> waits for the <code>k3s</code> (or <code>rke2</code>) service and checks <code>health-checker</code>. Exit 0, SUC uncordons the node and moves on.</li>
+<li><strong>Recorded snapshot is the default but not booted</strong> : the reboot didn't happen yet, so it reboots again.</li>
+<li><strong>Neither</strong> : <code>health-checker</code> rolled the node back to its previous snapshot. The job fails, the node stays cordoned on the old snapshot, and the rollout stops there. With <code>concurrency: 1</code>, the other nodes are untouched.</li>
+</ul>
+<p>The weekly patch on the demo cluster, 15 minutes squeezed into one (waiting phases at ×50) :</p>
+<figure class="vid"><video poster="assets/patch-poster.jpg" controls muted playsinline preload="metadata" aria-label="Weekly patch of SL Micro from Rancher, time-lapse">
+  <source src="assets/sle-micro-patch-1080p.mp4" type="video/mp4">
+</video><figcaption class="mk"><span>Film 1</span>Weekly patch of SL Micro from Rancher, time-lapse</figcaption></figure>
+
+<figure class="img"><img src="assets/patch-frame.jpg" alt="Rancher machine pool, the heartbeat page and the node watcher during the weekly patch. One node is cordoned and applying, one is done on kernel .40, one waits."><figcaption class="mk"><span>Fig. 1</span>Rancher machine pool, the heartbeat page and the node watcher during the weekly patch. One node is cordoned and applying, one is done on kernel .40, one waits.</figcaption></figure>
+<p>In the clip, each node goes <code>Ready,Cordoned</code>, then comes back with a new kernel (<code>6.12.0-160000.5</code> to <code>.40</code>) and a new boot ID. Right after the reboot, the Plan shows <code>FAILED</code> for a few seconds : that is the job killed by the reboot, before SUC retries it and the verify step passes.</p>
+<h3 id="seeing-drift-the-os-inventory-daemonset">Seeing drift : the os-inventory DaemonSet</h3>
+<p>SUC labels record which Plan ran on a node, and nothing about its packages. Someone can still run <code>transactional-update</code> by hand, or a node can come back from a rollback.</p>
+<p>The <code>os-inventory</code> DaemonSet (<a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/inventory.yaml" target="_blank"><code>inventory.yaml</code></a>) reads the host directly. It mounts <code>/</code> read-only, and runs as root with <code>SYS_CHROOT</code> only, so it can call the node's own <code>rpm</code>. Every 10 minutes, <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/fleet/base/scripts/inventory.sh" target="_blank"><code>inventory.sh</code></a> labels its node :</p>
+<figure class="code"><figcaption class="mk"><span>Shell</span><span>6 lines</span><button class="copy" type="button">Copy</button></figcaption><pre><code><span class="nv">ver</span><span class="o">=</span><span class="k">$(</span>.<span class="w"> </span>/host/etc/os-release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">VERSION_ID</span><span class="k">:-</span><span class="nv">unknown</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span>
+<span class="nv">fp</span><span class="o">=</span><span class="k">$(</span>chroot<span class="w"> </span>/host<span class="w"> </span>rpm<span class="w"> </span>-qa<span class="w"> </span>--qf<span class="w"> </span><span class="s1">'%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-16<span class="k">)</span>
+<span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>/host/var/lib/os-upgrade/state<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>rel<span class="w"> </span>_<span class="w"> </span>&lt;<span class="w"> </span>/host/var/lib/os-upgrade/state
+
+kubectl<span class="w"> </span>label<span class="w"> </span>node<span class="w"> </span><span class="s2">"</span><span class="nv">$NODE_NAME</span><span class="s2">"</span><span class="w"> </span>--overwrite<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$PREFIX</span><span class="s2">/os-version=</span><span class="nv">$ver</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX</span><span class="s2">/rpm-fp=</span><span class="nv">$fp</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX</span><span class="s2">/os-release=</span><span class="nv">$rel</span><span class="s2">"</span>
+</code></pre></figure>
+<ul>
+<li><code>os-version</code> : <code>VERSION_ID</code> from <code>/etc/os-release</code>, for example <code>6.1</code>.</li>
+<li><code>rpm-fp</code> : the first 16 characters of a SHA-256 over the sorted package list. Two nodes with the same fingerprint run the same packages.</li>
+<li><code>os-release</code> : the last release ID <code>upgrade.sh</code> recorded, or <code>none</code>.</li>
+</ul>
+<p>One command then shows the whole cluster :</p>
+<figure class="code"><figcaption class="mk"><span>Shell</span><span>1 line</span><button class="copy" type="button">Copy</button></figcaption><pre><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-L<span class="w"> </span>os-lifecycle/os-version,os-lifecycle/rpm-fp,os-lifecycle/os-release
+</code></pre></figure>
+<h2 id="the-distribution-bump-replace-the-nodes">The distribution bump : replace the nodes</h2>
+<p>For SL Micro 6.1 to 6.2, I don't migrate in place. In Rancher, under <strong>Cluster Management</strong>, I edit the <a href="https://docs.harvesterhci.io/v1.9/rancher/node/k3s-cluster#create-k3s-kubernetes-cluster" target="_blank">machine pool</a>, switch the image to the SL Micro 6.2 one, and save. The same change could be a Terraform diff.</p>
+<p>Rancher then rolls the pool :</p>
+<ol>
+<li>It creates a new VM from the 6.2 image, which joins the cluster.</li>
+<li>It drains one of the old 6.1 nodes and deletes it. The heartbeat pods reschedule onto the new node.</li>
+<li>It repeats until all three nodes are replaced.</li>
+</ol>
+<p>Every node IP changes, but users hit a stable MetalLB VIP, so it doesn't matter. Rollback is the same move backwards : point the pool at the previous image.</p>
+<p>The 6.1 to 6.2 bump on the demo cluster, 15 minutes squeezed into one (waiting phases at ×40) :</p>
+<figure class="vid"><video poster="assets/bump-poster.jpg" controls muted playsinline preload="metadata" aria-label="SL Micro 6.1 to 6.2 distribution bump from Rancher, time-lapse">
+  <source src="assets/sle-micro-bump-1080p.mp4" type="video/mp4">
+</video><figcaption class="mk"><span>Film 2</span>SL Micro 6.1 to 6.2 distribution bump from Rancher, time-lapse</figcaption></figure>
+
+<p>In the clip, the new nodes show up as "SUSE Linux Enterprise Server 16.0" : SL Micro 6.2 is built on the SLES 16 code base, and that is the OS name Kubernetes reports for those nodes.</p>
+<h2 id="trade-offs-and-whats-left">Trade-offs and what's left</h2>
+<p>This is a prototype. Its limits :</p>
+<ul>
+<li><strong>Patches are not atomic across the cluster.</strong> Each node converges on its own, and a mirror can publish new packages mid-rollout. The <code>rpm-fp</code> label is how you notice.</li>
+<li><strong>Kubernetes upgrades should wait for the OS.</strong> A small <a href="https://github.com/coulof/sle-micro-os-lifecycle/blob/main/tools/gate.sh" target="_blank"><code>gate.sh</code></a> script passes only when every Plan is done, all nodes share the same <code>rpm-fp</code>, and none is cordoned. Only then does it set the new <code>kubernetesVersion</code> on the Rancher cluster.</li>
+<li><strong>Two triggers for two lifecycles.</strong> The patch lives in Git, the bump lives in the machine pool. The next step is one release definition for both.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>On SL Micro, patches stay in place through snapshots, and distribution bumps replace the nodes. With <a href="https://fleet.rancher.io/" target="_blank">Fleet</a>, the <a href="https://documentation.suse.com/suse-edge/3.7/html/edge/components-system-upgrade-controller.html" target="_blank">System Upgrade Controller</a> and a machine pool, Rancher starts both, and a rollback stops the rollout on the failing node.</p>
+<p>The Plans, scripts and cloud-init are in the <a href="https://github.com/coulof/sle-micro-os-lifecycle" target="_blank">sle-micro-os-lifecycle repository</a>. To go further :</p>
+<ul>
+<li><a href="https://docs.k3s.io/upgrades/automated" target="_blank">K3s automated upgrades with SUC</a></li>
+<li><a href="https://documentation.suse.com/sle-micro/" target="_blank">SUSE Linux Micro documentation</a></li>
+<li><a href="https://lafabrique.ai/blog/installing-suse-linux-micro-on-hyper-v/">Installing SUSE Linux Micro on Hyper-V</a>, if you want to try SL Micro on your laptop first</li>
+</ul>
+  </article>
+</div>
+
+<section class="more" aria-labelledby="more-h"><h2 id="more-h">Next in the range</h2><div class="grid" id="next"></div></section>
+
+<footer class="mk"><span>la fabrique · lafabrique.ai · coulof</span><span>Prototype rendering of the real post. Fig. 1 and the three key figures were added to show those components.</span></footer>
+</div>
+<script>
+{
+const NEXT=[{"no": "037", "t": "Following a Packet Through OVN on KubeVirt", "d": "2026-10-29", "m": 9, "u": "https://lafabrique.ai/blog/following-a-packet-through-ovn-on-kubevirt/", "c": ["Kubernetes", "Networking", "Harvester"]}, {"no": "036", "t": "Kube-OVN BGP Speaker on Harvester", "d": "2026-04-17", "m": 5, "u": "https://lafabrique.ai/blog/kube-ovn-bgp-speaker-on-harvester/", "c": ["Kubernetes", "Networking", "Harvester"]}];
+const FAM=[['AI','#f2581d','#0f1115'],['Networking','#0b5f7a','#ffffff'],['Harvester','#2c46d1','#ffffff'],['Storage','#d4f04c','#0f1115'],['Dell','#d4f04c','#0f1115'],['Linux','#30ba78','#0f1115']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const famOf=p=>FAM.find(f=>p.c.includes(f[0]))||['Kubernetes','#1c1f24','#ffffff'];
+document.getElementById('next').innerHTML=NEXT.map(p=>{const f=famOf(p);return `<a class="pk" style="--pf:${f[1]};--po:${f[2]}" href="${esc(p.u)}" target="_blank" rel="noopener"><div class="tl mk"><span>No. ${esc(p.no)}</span><span>${esc(f[0]==='Harvester'?'Virtualization':f[0])}</span></div><h3>${esc(p.t)}</h3><div class="ms mk"><span>${esc(p.d.split('-').reverse().join('.'))}</span><span>${esc(p.m)} min</span></div></a>`}).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.code').querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+
+const links=[...document.querySelectorAll('.toc a')];
+const heads=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'0px 0px -70% 0px'});
+heads.forEach(h=>spy.observe(h));
+document.querySelectorAll('article table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.before(w);w.append(t)});
+}
+</script>
+</body>
+</html>

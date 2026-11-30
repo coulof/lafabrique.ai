@@ -1,10 +1,12 @@
 version: '3'
 
 vars:
+  # Pinned toolchain. Bump deliberately, then run `task build` and the QA checklist.
+  HUGO_VERSION: 0.170.1      # Hugo extended (Homebrew's formula is extended)
+  PAGEFIND_VERSION: 1.6.0
+  NODE_VERSION: 26           # any 26.x; wrangler and pagefind run through npx
   VENV: .venv
   PYTHON: "{{.VENV}}/bin/python"
-  PIP: "{{.VENV}}/bin/pip"
-  MKDOCS: "{{.VENV}}/bin/mkdocs"
   PROJECT_NAME: lafabrique-ai
 
 tasks:
@@ -14,76 +16,73 @@ tasks:
       - task --list
 
   setup:
-    desc: Create virtual environment and install dependencies
+    desc: Check Hugo version and create the Python venv used by the diagram generator
     cmds:
+      - |
+        v=$(hugo version | sed -E 's/^hugo v([0-9.]+).*/\1/')
+        [ "$v" = "{{.HUGO_VERSION}}" ] || echo "warning: Hugo $v installed, pinned version is {{.HUGO_VERSION}}"
       - python3 -m venv {{.VENV}}
-      - "{{.PIP}} install --upgrade pip"
-      - "{{.PIP}} install mkdocs-material mkdocs-glightbox"
+      - "{{.VENV}}/bin/pip install --quiet pyyaml"
     status:
-      - test -d {{.VENV}}
-      - test -f {{.VENV}}/bin/mkdocs
-
-  build:
-    desc: Build the static site
-    deps: [setup]
-    cmds:
-      - "{{.MKDOCS}} build"
-    sources:
-      - docs/**/*
-      - mkdocs.yml
-      - overrides/**/*
-    generates:
-      - site/**/*
+      - test -x {{.VENV}}/bin/python
+      - "{{.PYTHON}} -c 'import yaml'"
 
   serve:
-    desc: Start local development server
+    desc: Start the local development server (search needs `task build` first)
+    deps: [diagrams]
+    cmds:
+      - hugo server -D --bind 0.0.0.0
+
+  diagrams:
+    desc: Regenerate every content/**/*.diagram.yaml into assets/diagrams/*.svg
     deps: [setup]
     cmds:
-      - "{{.MKDOCS}} serve -a 0.0.0.0:8000"
+      - mkdir -p assets/diagrams
+      - |
+        for f in $(find content -name '*.diagram.yaml'); do
+          n=$(basename "$f" .diagram.yaml)
+          {{.PYTHON}} tools/lfdiagram.py "$f" > "assets/diagrams/$n.svg"
+          echo "assets/diagrams/$n.svg"
+        done
 
-  stop:
-    desc: Stop running mkdocs server
+  convert:
+    desc: Re-run the MkDocs to Hugo post converter (overwrites content/blog from docs/blog/posts)
     cmds:
-      - pkill -f "mkdocs serve" || true
+      - python3 -I tools/mkdocs2hugo.py
 
-  restart:
-    desc: Stop, build, and serve
+  build:
+    desc: Production build with search index into public/
     cmds:
-      - task: stop
-      - task: build
-      - task: serve
+      - task: diagrams
+      - rm -rf public
+      - hugo --minify
+      - npx --yes pagefind@{{.PAGEFIND_VERSION}} --site public
 
   clean:
     desc: Remove build artifacts
     cmds:
-      - rm -rf site/
+      - rm -rf public resources/_gen
 
-  # Cloudflare deployment tasks (using npx)
+  # Cloudflare Pages. Deploys are manual: the project is not connected to GitHub.
   cf:login:
     desc: Login to Cloudflare
     cmds:
       - npx wrangler login
 
   cf:deploy:
-    desc: Deploy to Cloudflare Pages
+    desc: Deploy a PREVIEW to Cloudflare Pages (not production)
     deps: [build]
     cmds:
-      - npx wrangler pages deploy site --project-name={{.PROJECT_NAME}}
+      - npx wrangler pages deploy public/ --project-name={{.PROJECT_NAME}}
 
   cf:deploy:prod:
-    desc: Deploy to Cloudflare Pages (production)
+    desc: Deploy to PRODUCTION (--branch=main). Only after the author approves cutover.
     deps: [build]
+    prompt: This publishes lafabrique.ai. Continue?
     cmds:
-      - npx wrangler pages deploy site --project-name={{.PROJECT_NAME}} --branch=main
+      - npx wrangler pages deploy public/ --project-name={{.PROJECT_NAME}} --branch=main
 
   cf:create:
     desc: Create Cloudflare Pages project (run once)
     cmds:
       - npx wrangler pages project create {{.PROJECT_NAME}} --production-branch=main
-
-  # Full deployment pipeline
-  deploy:
-    desc: Build and deploy to Cloudflare Pages
-    cmds:
-      - task: build
-      - task: cf:deploy:prod

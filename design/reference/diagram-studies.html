@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>la fabrique diagram studies</title>
+<style>
+/* VOICE: a specimen sheet of four diagram treatments, exact and quiet
+   IDEA: one Kube-OVN decision tree drawn four ways inside the range identity
+   PICTURE: each study is the picture; no chrome around them beyond a marking strip
+   COLOUR and TYPE: plain white, ink, outcome fields in petrol, Linux green and cobalt; Geist and Geist Mono
+   LAYOUT: one column of studies, each with a label strip, the drawing, and a two-line verdict */
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33);--card:light-dark(#f2f3f5,#1a1d21);
+ --eg:#0b5f7a;--ovn:#30ba78;--nat:#2c46d1;--on-eg:#fff;--on-ovn:#0f1115;--on-nat:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.mk{font:400 12px/1.35 'Geist Mono',monospace;letter-spacing:.01em}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 14px;border-bottom:1.5px solid var(--ink)}
+.logo{font-size:22px;font-weight:500;letter-spacing:-.035em;display:flex;gap:10px;align-items:center}
+h1{font-weight:500;font-size:clamp(32px,4.4vw,52px);line-height:1.04;letter-spacing:-.04em;margin:40px 0 12px;max-width:20ch}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 10px}
+.study{border-top:1.5px solid var(--ink);margin-top:56px;padding-top:10px}
+.study>.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.study h2{font-weight:500;font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:0}
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0}
+.verdict div{border-top:1px solid var(--hair);padding-top:8px;font-size:15px;color:var(--mute)}
+.verdict b{display:block;font:400 12px 'Geist Mono',monospace;color:var(--ink);margin-bottom:2px}
+.fig{margin:22px 0 0;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:720px}.fig svg.lf-diagram{max-width:900px;margin:0 auto}
+svg text{font-family:Geist,Helvetica,sans-serif;fill:var(--ink)}
+svg .m{font-family:'Geist Mono',monospace}
+svg .mu{fill:var(--mute)}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg .bg{fill:var(--bg)}
+svg .cd{fill:var(--card)}
+
+/* A: identification key */
+.key{list-style:none;margin:22px 0 0;padding:0}
+.key li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,15em) minmax(0,15em);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);transition:opacity .2s}
+.key li:first-child{border-top:1px solid var(--ink)}
+.key .n{font:500 28px/1 Geist;letter-spacing:-.05em}
+.key .q{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+.key .q small{display:block;font:400 12px 'Geist Mono',monospace;color:var(--mute);margin-top:4px}
+.ans{all:unset;cursor:pointer;display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:2px;border:1px solid var(--hair)}
+.ans:hover,.ans:focus-visible{border-color:var(--ink);outline:none}
+.ans .y{font:400 12px 'Geist Mono',monospace;color:var(--mute)}
+.ans .to{font:400 13px 'Geist Mono',monospace}
+.ans.out{border:0;background:var(--f);color:var(--o)}.ans.out .y{color:inherit;opacity:.7}
+.ans.out .to{letter-spacing:.06em}
+.key.walk li{opacity:.28}.key.walk li.on{opacity:1}
+.ans[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.ans.out[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--bg)}
+.res{margin:14px 0 0;min-height:1.6em}
+.res button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+
+/* D: outcomes as packages */
+.range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 0}
+.pk{background:var(--f);color:var(--o);border-radius:3px;padding:16px;display:flex;flex-direction:column;min-height:330px}
+.pk .tl{display:flex;justify-content:space-between}
+.pk h3{font:500 30px/1 Geist;letter-spacing:-.04em;margin:auto 0 4px}
+.pk .sub{opacity:.75;margin:0 0 14px}
+.pk .when{border-top:1px solid currentColor;padding-top:7px}
+.pk .when p{margin:0 0 8px;font:400 12px/1.4 'Geist Mono',monospace}
+.pk .when p span{opacity:.7;display:block}
+.pk .or{opacity:.7;font:400 12px 'Geist Mono',monospace;margin:0 0 8px}
+@media(max-width:760px){.key li{grid-template-columns:2.4em minmax(0,1fr)}.key .ans{grid-column:2}.range{grid-template-columns:1fr}.pk{min-height:260px}.verdict{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.key li{transition:none}}
+footer{border-top:1.5px solid var(--ink);margin-top:64px;padding:14px 0 40px;color:var(--mute)}
+</style></head><body><div class="wrap">
+<header><span class="logo"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path d="M2 2h5v17h17v5H2z" fill="currentColor"/><path d="M11 2h13v13z" fill="currentColor" opacity=".35"/></svg>la fabrique</span><span class="mk" style="color:var(--mute)">Diagram studies · Kube-OVN gateways</span></header>
+<h1>Which gateway for a Kube-OVN VPC, drawn four ways</h1>
+<p class="lede">Same four questions and three outcomes as your Excalidraw tree. Outcomes always keep one colour each: <span class="mk" style="background:var(--eg);color:#fff;padding:1px 6px">EGRESS GATEWAY</span> <span class="mk" style="background:var(--ovn);color:#0f1115;padding:1px 6px">OVN GATEWAY</span> <span class="mk" style="background:var(--nat);color:#fff;padding:1px 6px">NAT GATEWAY</span></p>
+
+<!-- C: standard boxes -->
+<section class="study" aria-labelledby="hc">
+<div class="top"><h2 id="hc">A · Colour blocks, no borders</h2><span class="mk" style="color:var(--mute)">SVG · generated from 20 lines of YAML</span></div>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 6 880 505" class="lf-diagram" role="img">
+  <title>Kube-OVN, which gateway for a VPC</title>
+  <style>
+    .lf-diagram{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lf-diagram text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-diagram .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-diagram .edge{fill:none;stroke:var(--ink,#101214);stroke-width:1.5}
+    .lf-diagram .label rect{fill:var(--bg,#ffffff)} .lf-diagram .label text{fill:var(--mute,#5f646c)}
+    .lf-diagram .q rect{fill:var(--card,#f2f3f5)}
+  </style>
+  <defs><marker id="lf-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink,#101214)"/></marker></defs>
+  <!-- edges: edit the d attribute to reroute; labels sit on the line -->
+  <g id="edge-inbound-ecmp">
+    <path class="edge" d="M480.0 85.5 L480.0 125.0 L210.0 125.0 L210.0 164.5" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="292.2" y="115.0" width="105.6" height="20"/><text class="m" x="345.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="central">no · outbound</text></g>
+  </g>
+  <g id="edge-inbound-qos">
+    <path class="edge" d="M480.0 85.5 L480.0 125.0 L750.0 125.0 L750.0 164.5" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="562.2" y="115.0" width="105.6" height="20"/><text class="m" x="615.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="central">yes · inbound</text></g>
+  </g>
+  <g id="edge-ecmp-egress">
+    <path class="edge" d="M130.0 235.5 L130.0 436.1" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="113.2" y="325.8" width="33.6" height="20"/><text class="m" x="130.0" y="335.8" font-size="12" text-anchor="middle" dominant-baseline="central">yes</text></g>
+  </g>
+  <g id="edge-ecmp-vlan">
+    <path class="edge" d="M290.0 235.5 L290.0 335.0 L342.7 335.0" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="276.8" y="275.2" width="26.4" height="20"/><text class="m" x="290.0" y="285.2" font-size="12" text-anchor="middle" dominant-baseline="central">no</text></g>
+  </g>
+  <g id="edge-qos-nat">
+    <path class="edge" d="M830.0 235.5 L830.0 436.1" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="813.2" y="325.8" width="33.6" height="20"/><text class="m" x="830.0" y="335.8" font-size="12" text-anchor="middle" dominant-baseline="central">yes</text></g>
+  </g>
+  <g id="edge-qos-vlan">
+    <path class="edge" d="M670.0 235.5 L670.0 335.0 L617.3 335.0" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="656.8" y="275.2" width="26.4" height="20"/><text class="m" x="670.0" y="285.2" font-size="12" text-anchor="middle" dominant-baseline="central">no</text></g>
+  </g>
+  <g id="edge-vlan-ovn">
+    <path class="edge" d="M480.0 370.5 L480.0 436.1" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="463.2" y="393.3" width="33.6" height="20"/><text class="m" x="480.0" y="403.3" font-size="12" text-anchor="middle" dominant-baseline="central">yes</text></g>
+  </g>
+  <g id="edge-vlan-nat">
+    <path class="edge" d="M570.0 370.5 L570.0 412.0 L770.0 412.0 L770.0 436.1" marker-end="url(#lf-ah)"/>
+    <g class="label"><rect x="656.8" y="402.0" width="26.4" height="20"/><text class="m" x="670.0" y="412.0" font-size="12" text-anchor="middle" dominant-baseline="central">no</text></g>
+  </g>
+  <!-- nodes: move a block by changing its rect x/y and the text x/y together -->
+  <g id="node-inbound" class="q">
+    <rect x="342.7" y="14.5" width="274.6" height="71.0" rx="2"/>
+    <text x="480.0" y="40.5" font-size="15" text-anchor="middle" dominant-baseline="central" font-weight="500">Need inbound access?</text>
+    <text class="m" x="480.0" y="61.8" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--mute,#5f646c)">EIP · FIP · DNAT</text>
+  </g>
+  <g id="node-ecmp" class="q">
+    <rect x="72.7" y="164.5" width="274.6" height="71.0" rx="2"/>
+    <text x="210.0" y="190.2" font-size="15" text-anchor="middle" dominant-baseline="central">Need ECMP across several</text>
+    <text x="210.0" y="209.8" font-size="15" text-anchor="middle" dominant-baseline="central">gateway instances?</text>
+  </g>
+  <g id="node-qos" class="q">
+    <rect x="612.7" y="164.5" width="274.6" height="71.0" rx="2"/>
+    <text x="750.0" y="190.2" font-size="15" text-anchor="middle" dominant-baseline="central">Per-EIP QoS, Service takeover</text>
+    <text x="750.0" y="209.8" font-size="15" text-anchor="middle" dominant-baseline="central">or shared DNAT?</text>
+  </g>
+  <g id="node-vlan" class="q">
+    <rect x="342.7" y="299.5" width="274.6" height="71.0" rx="2"/>
+    <text x="480.0" y="325.2" font-size="15" text-anchor="middle" dominant-baseline="central">VLAN provider network</text>
+    <text x="480.0" y="344.8" font-size="15" text-anchor="middle" dominant-baseline="central">available on the nodes?</text>
+  </g>
+  <g id="node-egress" class="o">
+    <rect x="47.9" y="436.1" width="164.1" height="67.9" rx="2" fill="#0b5f7a"/>
+    <text class="m" x="130.0" y="470.0" font-size="13" text-anchor="middle" dominant-baseline="central" letter-spacing="0.06em" style="fill:#ffffff">EGRESS GATEWAY</text>
+  </g>
+  <g id="node-ovn" class="o">
+    <rect x="397.9" y="436.1" width="164.1" height="67.9" rx="2" fill="#30ba78"/>
+    <text class="m" x="480.0" y="460.5" font-size="13" text-anchor="middle" dominant-baseline="central" letter-spacing="0.06em" style="fill:#0f1115">OVN GATEWAY</text>
+    <text class="m" x="480.0" y="480.4" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115;opacity:.75">OVN NAT rules</text>
+  </g>
+  <g id="node-nat" class="o">
+    <rect x="747.9" y="436.1" width="164.1" height="67.9" rx="2" fill="#2c46d1"/>
+    <text class="m" x="830.0" y="470.0" font-size="13" text-anchor="middle" dominant-baseline="central" letter-spacing="0.06em" style="fill:#ffffff">NAT GATEWAY</text>
+  </g>
+</svg>
+</div>
+<div class="verdict"><div><b>Works</b>No borders anywhere: questions are grey blocks, outcomes are colour blocks, all sized from their longest line and with every word centred both ways. Blocks of one kind share one size, so the grid reads as a system.</div><div><b>Edit</b>Change the YAML and regenerate, or open the SVG by hand: each block and each arrow is its own named group, with plain coordinates.</div></div>
+</section>
+
+<!-- B: transit lines -->
+<section class="study" aria-labelledby="hb">
+<div class="top"><h2 id="hb">B · No boxes, transit lines</h2><span class="mk" style="color:var(--mute)">SVG · questions are stations</span></div>
+<div class="fig"><svg viewBox="0 0 960 480" role="img" aria-labelledby="tb"><title id="tb">Decision tree drawn as transit lines: each question is a station, each outcome a terminus coloured by gateway</title>
+<g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt">
+ <path d="M80 240H160L280 120H320" stroke="var(--ink)"/>
+ <path d="M160 240L280 360H320" stroke="var(--ink)"/>
+ <path d="M320 120H440L560 240H600" stroke="var(--ink)"/>
+ <path d="M320 360H440L560 240" stroke="var(--ink)"/>
+ <path d="M320 120L380 60H780" stroke="var(--eg)"/>
+ <path d="M320 360L380 420H780" stroke="var(--nat)"/>
+ <path d="M600 240H780" stroke="var(--ovn)"/>
+ <path d="M600 240L780 420" stroke="var(--nat)"/>
+</g>
+<g stroke="var(--ink)" stroke-width="3" fill="var(--bg)">
+ <circle cx="80" cy="240" r="11"/><circle cx="320" cy="120" r="11"/><circle cx="320" cy="360" r="11"/><circle cx="600" cy="240" r="11"/>
+</g>
+<g font-size="15">
+ <text x="58" y="196" font-weight="500">Need inbound</text><text x="58" y="214" font-weight="500">access?</text>
+ <text x="282" y="158">ECMP across several</text><text x="282" y="176">gateway instances?</text>
+ <text x="282" y="304">Per-EIP QoS, Service</text><text x="282" y="322">takeover or shared DNAT?</text>
+ <text x="572" y="196">VLAN provider network</text><text x="572" y="214">on the nodes?</text>
+</g>
+<g class="m mu" font-size="12">
+ <rect class="bg" x="166" y="170" width="108" height="20"/><text x="220" y="184" text-anchor="middle">no · outbound</text><rect class="bg" x="166" y="290" width="108" height="20"/><text x="220" y="304" text-anchor="middle">yes · inbound</text>
+ <rect class="bg" x="333" y="80" width="34" height="20"/><text x="350" y="94" text-anchor="middle">yes</text><rect class="bg" x="383" y="110" width="27" height="20"/><text x="396" y="124" text-anchor="middle">no</text><rect class="bg" x="333" y="380" width="34" height="20"/><text x="350" y="394" text-anchor="middle">yes</text><rect class="bg" x="383" y="350" width="27" height="20"/><text x="396" y="364" text-anchor="middle">no</text>
+ <rect class="bg" x="673" y="230" width="34" height="20"/><text x="690" y="244" text-anchor="middle">yes</text><rect class="bg" x="677" y="320" width="27" height="20"/><text x="690" y="334" text-anchor="middle">no</text>
+</g>
+<g class="m" font-size="13" letter-spacing=".06em">
+ <rect x="780" y="38" width="160" height="44" rx="2" fill="var(--eg)"/><text x="794" y="65" style="fill:#fff">EGRESS GATEWAY</text>
+ <rect x="780" y="218" width="160" height="44" rx="2" fill="var(--ovn)"/><text x="794" y="245" style="fill:#0f1115">OVN GATEWAY</text>
+ <rect x="780" y="398" width="160" height="44" rx="2" fill="var(--nat)"/><text x="794" y="425" style="fill:#fff">NAT GATEWAY</text>
+</g>
+</svg></div>
+<div class="verdict"><div><b>Works</b>The most graphic and the most "la fabrique". Lines take the colour of where they end, so you can trace any path to its gateway at a glance. Fits networking posts: it already looks like traffic.</div><div><b>Watch</b>Two lines reach NAT and two converge before the VLAN station; readable, but every new question means redrawing the grid. Beyond about six questions, a transit map becomes hard to lay out by hand.</div></div>
+</section>
+
+<!-- A: identification key -->
+<section class="study" aria-labelledby="ha">
+<div class="top"><h2 id="ha">C · No drawing, an identification key</h2><span class="mk" style="color:var(--mute)">HTML · click an answer to walk it</span></div>
+<ol class="key" id="key">
+ <li data-n="1"><span class="n">01</span><span class="q">Need inbound access?<small>EIP · FIP · DNAT</small></span>
+  <button class="ans" data-go="3"><span class="y">yes</span><span class="to">go to 03</span></button><button class="ans" data-go="2"><span class="y">no</span><span class="to">go to 02</span></button></li>
+ <li data-n="2"><span class="n">02</span><span class="q">Need ECMP across several gateway instances?</span>
+  <button class="ans out" data-go="eg" style="--f:var(--eg);--o:#fff"><span class="y">yes</span><span class="to">EGRESS GATEWAY</span></button><button class="ans" data-go="4"><span class="y">no</span><span class="to">go to 04</span></button></li>
+ <li data-n="3"><span class="n">03</span><span class="q">Per-EIP QoS, Service takeover or shared DNAT?</span>
+  <button class="ans out" data-go="nat" style="--f:var(--nat);--o:#fff"><span class="y">yes</span><span class="to">NAT GATEWAY</span></button><button class="ans" data-go="4"><span class="y">no</span><span class="to">go to 04</span></button></li>
+ <li data-n="4"><span class="n">04</span><span class="q">VLAN provider network available on the nodes?</span>
+  <button class="ans out" data-go="ovn" style="--f:var(--ovn);--o:#0f1115"><span class="y">yes</span><span class="to">OVN GATEWAY</span></button><button class="ans out" data-go="nat" style="--f:var(--nat);--o:#fff"><span class="y">no</span><span class="to">NAT GATEWAY</span></button></li>
+</ol>
+<p class="res mk" id="res" aria-live="polite">Start at 01.</p>
+<div class="verdict"><div><b>Works</b>Pure typography, like a botanist's key or a spec table. Reads perfectly on a phone, needs no drawing tool, is searchable and copyable, and works as Markdown. Interactive in the browser, still complete in print.</div><div><b>Watch</b>You lose the overview: the shape of the tree is gone. Best for decisions people act on, not for explaining architecture.</div></div>
+</section>
+
+<!-- D: outcome packages -->
+<section class="study" aria-labelledby="hd">
+<div class="top"><h2 id="hd">D · Outcomes as products</h2><span class="mk" style="color:var(--mute)">HTML · the range, applied to an answer</span></div>
+<div class="range">
+ <div class="pk" style="--f:var(--eg);--o:#fff"><div class="tl mk"><span>Gateway 01</span><span>Outbound</span></div><h3>Egress gateway</h3><p class="sub mk">ECMP over several instances</p>
+  <div class="when"><p><span>Inbound access</span>no</p><p><span>ECMP across instances</span>yes</p></div></div>
+ <div class="pk" style="--f:var(--ovn);--o:#0f1115"><div class="tl mk"><span>Gateway 02</span><span>VLAN</span></div><h3>OVN gateway</h3><p class="sub mk">OVN NAT rules</p>
+  <div class="when"><p><span>VLAN provider network</span>yes</p><p class="or">and either</p><p><span>Outbound only</span>no ECMP needed</p><p><span>Inbound</span>no QoS, takeover or shared DNAT</p></div></div>
+ <div class="pk" style="--f:var(--nat);--o:#fff"><div class="tl mk"><span>Gateway 03</span><span>Inbound</span></div><h3>NAT gateway</h3><p class="sub mk">EIP, FIP, DNAT</p>
+  <div class="when"><p><span>Inbound</span>per-EIP QoS, Service takeover or shared DNAT</p><p class="or">or</p><p><span>VLAN provider network</span>not available</p></div></div>
+</div>
+<div class="verdict"><div><b>Works</b>Strongest link to the homepage: the answer looks like the shelf. Each card states when to pick it, which is what readers actually need.</div><div><b>Watch</b>Inverts the tree, so the OVN gateway conditions get wordy. Pair it with A or C rather than using it alone.</div></div>
+</section>
+
+<footer class="mk">Studies for la fabrique. All labels and conditions come from the Excalidraw tree; nothing was added.</footer>
+</div>
+<script>
+{
+const key=document.getElementById('key'),res=document.getElementById('res');
+const OUT={eg:'Egress gateway',ovn:'OVN gateway',nat:'NAT gateway'};
+const show=n=>{key.classList.add('walk');key.querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.dataset.n===n))};
+let path=['01'];
+key.addEventListener('click',e=>{
+  const b=e.target.closest('.ans');if(!b)return;
+  b.closest('li').querySelectorAll('.ans').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const g=b.dataset.go;
+  if(OUT[g]){key.classList.remove('walk');res.innerHTML='';res.append('Path '+path.join(' → ')+' → '+OUT[g]+'.');const r=document.createElement('button');r.textContent='Start again';r.onclick=()=>{path=['01'];key.querySelectorAll('.ans').forEach(x=>x.removeAttribute('aria-pressed'));show('1');res.textContent='Start at 01.'};res.append(r);return}
+  path.push('0'+g);show(g);res.textContent='Path '+path.join(' → ');
+});
+}
+</script>
+</body></html>

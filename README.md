@@ -1,120 +1,117 @@
 # lafabrique.ai
 
-Personal tech blog and landing page. Built with MkDocs Material, deployed to Cloudflare Pages.
+Personal tech blog. Built with Hugo (custom theme, no third-party theme), searched with Pagefind, deployed to Cloudflare Pages.
 
 **Live**: https://lafabrique.ai
 
-## Quick Start
+The visual identity (a "product range": one colour field, pictogram and number per post) is specified in `design/VISUAL_IDENTITY.md`. That file is the source of truth for every template and style decision.
+
+## Quick start
 
 ```bash
-# Install task runner (if needed)
-# https://taskfile.dev/installation/
-
-# Setup venv + dependencies
-task setup
-
-# Local dev server (http://localhost:8000)
-task serve
-
-# Deploy to Cloudflare Pages
-task cf:deploy
+# Hugo extended (pinned in Taskfile.yml), Node (for npx), Python 3, https://taskfile.dev
+task setup       # checks the Hugo version, creates .venv with PyYAML (diagram generator)
+task serve       # http://localhost:1313, drafts included, no search
+task build       # diagrams + hugo --minify + Pagefind index into public/
+task cf:deploy   # PREVIEW deploy to Cloudflare Pages
 ```
+
+Search only exists in a built site: after `task build`, serve `public/` (for example `python3 -m http.server -d public`).
 
 ## Deployment
 
-**Platform**: Cloudflare Pages (project name: `lafabrique-ai`)
-**Method**: `task cf:deploy` (uses `npx wrangler pages deploy`)
-**Pipeline**: `mkdocs build` → `wrangler pages deploy site/`
+**Platform**: Cloudflare Pages, project `lafabrique-ai`. Deploys are manual (`wrangler`, no git integration).
 
 ```bash
-task cf:deploy        # Deploy (preview)
-task cf:deploy:prod   # Deploy to production (--branch=main)
-task deploy           # Build + deploy to production
+task cf:deploy        # preview deploy (branch other than main)
+task cf:deploy:prod   # production (--branch=main), asks for confirmation
 ```
 
-> **WARNING**: `mkdocs gh-deploy` pushes to the `gh-pages` branch on GitHub Pages.
-> This is NOT what serves lafabrique.ai. Always use `task cf:deploy`.
+Production cutover is the author's decision. `static/_redirects` carries the old Material archive and category URLs.
 
-## Project Structure
+## Structure
 
 ```
 .
-├── mkdocs.yml                    # Site config (nav, plugins, theme)
-├── Taskfile.yml                  # Build/deploy tasks
-├── overrides/
-│   ├── home.html                 # Landing page hero section
-│   └── main.html                 # Base template override
-├── docs/
-│   ├── index.md                  # Homepage content
-│   ├── resume.md                 # Resume page (not in nav)
-│   ├── blog/
-│   │   ├── index.md              # Blog index
-│   │   ├── .authors.yml          # Author definitions
-│   │   └── posts/                # Blog posts
-│   │       └── YYYY-MM-DD-slug.md
-│   ├── assets/
-│   │   ├── images/
-│   │   │   ├── banner/           # Hero banners (6 themes × 2 characters)
-│   │   │   ├── llm-bench-lab/    # Benchmark post images
-│   │   │   └── .../              # Per-post image directories
-│   │   └── theme-config.json     # Active theme + all theme definitions
-│   ├── stylesheets/
-│   │   └── extra.css             # Custom styles (hero, colors, responsive)
-│   └── javascripts/
-│       └── extra.js              # Theme rotation logic
+├── hugo.toml                  # site config: slug permalinks, goldmark unsafe, taxonomy
+├── Taskfile.yml               # setup, serve, diagrams, build, cf:deploy
+├── content/
+│   ├── _index.md              # home (layout: layouts/_default/home.html)
+│   ├── resume.md              # /resume/ (not in nav)
+│   ├── blog/                  # posts: YYYY-MM-DD-slug.md, URL is /blog/<slug>/
+│   │   └── *.diagram.yaml     # diagram specs, next to the post that uses them
+│   └── family/_content.gotmpl # generates /family/<key>/ pages from data/families.yaml
+├── data/
+│   ├── families.yaml          # the seven families: colours, labels, categories, pictograms
+│   └── keys/                  # identification keys for the key shortcode
+├── layouts/                   # theme: baseof, home, blog, family, partials, render hooks, shortcodes
+├── assets/                    # css/main.css, js/main.js, diagrams/*.svg (generated)
+├── static/                    # fonts, favicon, robots.txt, _redirects, assets/images/<post>/
 ├── tools/
-│   └── hero-gen/                 # Imagen 4 banner generator
-│       ├── generate_hero.py
-│       ├── weekly-refresh.sh     # Cron: generates 12 banners weekly
-│       └── prompts/
-└── .ai/                          # AI assistant guidelines
-    ├── CLAUDE.md
-    ├── BLOG_QUALITY_GUIDELINES.md
-    ├── BLOG_REVIEW_TEMPLATE.md
-    └── instructions.md
+│   ├── lfdiagram.py           # YAML spec to SVG (style A diagrams)
+│   ├── mkdocs2hugo.py         # one-shot MkDocs to Hugo post converter (see below)
+│   ├── url-parity.py          # live sitemap vs build comparison
+│   └── url-parity.txt         # last parity report
+├── design/                    # design handoff: identity spec, reference prototypes
+└── .ai/                       # AI assistant guidelines
 ```
 
-## Theme Rotation System
+## Writing a post
 
-The site rotates color themes on each page load:
+Create `content/blog/YYYY-MM-DD-slug.md`. The URL comes from `slug`, which is the title lowercased with spaces turned into hyphens (this is how the old Material site derived URLs; keep it for old posts, pick a clean slug for new ones).
 
-1. `extra.js` fetches `assets/theme-config.json` on load
-2. Picks a random color variant (3 per theme) different from last session
-3. Sets CSS variables (`--md-primary-fg-color`, `--md-accent-fg-color`)
-4. Shows the matching hero banner
-5. Updates site title with theme name + icon
-
-**Available themes**: Primary RGB, CMY, Dracula, Catppuccin, Nord, Warm, Cool, Legacy
-
-The active theme is set in `theme-config.json` and rotated weekly by a cron job (`tools/hero-gen/weekly-refresh.sh`).
-
-## Hero Banners
-
-Generated with Google Imagen 4. 6 color themes × 2 characters (man/woman) = 12 banners stored in `docs/assets/images/banner/`. Plus 3 legacy banners (blue, red, yellow).
-
-Weekly cron regenerates banners, commits, and deploys.
-
-## Blog Posts
-
-### Creating a new post
-
-Create `docs/blog/posts/YYYY-MM-DD-slug.md`:
-
-```markdown
+```yaml
 ---
-date: YYYY-MM-DD
-authors:
-  - coulof
-categories:
-  - AI          # AI, Development, Tools, Kubernetes, DevOps, Storage, etc.
-title: "Your Title Here"
-description: "Short description for SEO and social cards."
+date: 2026-12-01
+title: "Title that states what the post does"
+slug: "title-that-states-what-the-post-does"
+description: "One or two sentences. Used as the lede and for SEO."
+categories: [Kubernetes, Networking]
+authors: [coulof]
+# draft: true            # excluded from production builds
+# family: net            # optional override of the category mapping
+# callouts:              # optional, max 3, figures that appear in the text
+#   - {value: "3", label: "nodes, upgraded one at a time"}
+# spec:                  # optional rail card
+#   - {k: Cluster, v: "3 SL Micro 6.1 nodes, K3s"}
 ---
 
-# Your Title Here
+Intro paragraph(s).
 
-Content here. Use `<!-- more -->` for excerpt break.
+<!--more-->
+
+## First section
 ```
+
+Do not repeat the title as an H1: the template renders it. Use `<!--more-->` (exact form) to end the summary.
+
+### Family
+
+The family (colour, pictogram, label) comes from `categories`, first match in the order of `data/families.yaml`: AI, Networking, Virtualization (Harvester, Virtualization, Disaster Recovery), Storage (Storage, Dell), Linux (Linux, SUSE), Tools (Tools, Development, DevOps, Ansible, Announcements), then Kubernetes as default. Set `family:` to override.
+
+The post number (`No. 038`) is computed at build time by publication order among non-draft posts. It is never stored.
+
+### Markdown specifics
+
+| Need | Write |
+|---|---|
+| Note, tip, warning | GitHub alert: `> [!NOTE] Title` then `> body` |
+| Collapsible block | `{{< details title="..." >}}…{{< /details >}}` |
+| Figure with `Fig. N` caption | `![Caption text](/assets/images/<post>/file.png)` alone in its paragraph |
+| Video with `Film N` caption | `{{< video src="..." poster="..." caption="..." >}}` (`loop=true` for a short decorative loop) |
+| Diagram | `{{< diagram "name" "Caption" >}}`, spec in `content/blog/name.diagram.yaml` |
+| Decision key | `{{< key "name" >}}`, rows in `data/keys/name.yaml` |
+| Link to another post | `[text]({{< relref "YYYY-MM-DD-slug.md" >}})` |
+
+External links open in a new tab and get a `↗` marker automatically; do not add icons or `{target=...}`. Emoji are stripped from displayed titles only.
+
+### Diagrams
+
+Write `content/blog/<name>.diagram.yaml` (see `content/blog/kube-ovn-gateways.diagram.yaml`), run `task diagrams` (also part of `task build` and `task serve`), commit the generated `assets/diagrams/<name>.svg`.
+
+### Images
+
+Store in `static/assets/images/<post-directory>/` and reference as `/assets/images/<post-directory>/file.png`.
 
 ### Writing style
 
@@ -122,30 +119,15 @@ Content here. Use `<!-- more -->` for excerpt break.
 - No em dashes (use commas, colons, or split sentences)
 - French punctuation on French content (space before : ; ! ?)
 - Active voice, concise sentences
-- External links: use `:material-open-in-new:` icon (skip if brand icon already present)
 - See `.ai/BLOG_QUALITY_GUIDELINES.md` for full guidelines
 
-### Images
+## Migration from MkDocs
 
-Store in `docs/assets/images/<post-directory>/`. Reference with relative paths:
+The site moved from MkDocs Material (end of life 2026-11-05) to Hugo. `tools/mkdocs2hugo.py` converted the posts; it reads the old `docs/blog/posts/*.md`, which now only exist in git history (last commit with MkDocs sources: the one before "hugo: remove MkDocs sources"). To re-run it, check those files out into a scratch directory and pass `--src`/`--dst`.
 
-```markdown
-![Alt text](../../assets/images/my-post/image.png)
-```
+`tools/url-parity.txt` records that every live post URL exists in the Hugo build.
 
-## Navigation
-
-Defined in `mkdocs.yml`. Includes external links to companion services:
-
-| Entry | Target |
-|-------|--------|
-| Home | Landing page |
-| Blog | Blog index + archives + categories |
-| Chat my Resume | HuggingFace Space (Mistral AI) |
-| kvtools | kvtools.lafabrique.ai |
-| Live Poll | poll.lafabrique.ai |
-| GIA | gia.lafabrique.ai |
-| Pastebin | pb.lafabrique.ai |
+The old weekly hero-banner cron (`tools/hero-gen/weekly-refresh.sh`) is retired. **It must be disabled on the build machine (`bestcow`)**, otherwise it will keep generating banners and committing them.
 
 ## Infrastructure
 
@@ -155,9 +137,8 @@ Defined in `mkdocs.yml`. Includes external links to companion services:
 - **Source**: GitHub (coulof/lafabrique.ai)
 - **Build machine**: bestcow (openSUSE Leap)
 
-## Important Notes
+## Important notes
 
 - **No Git LFS.** Images are stored as regular files in git. Do not enable LFS.
 - **No auto-deploy.** Cloudflare Pages is not connected to GitHub. Deploys are manual via `task cf:deploy`.
-- **`mkdocs gh-deploy` is not the deploy command.** It pushes to GitHub Pages which is not the live site.
-- MkDocs 2.0 breaks compatibility with Material for MkDocs. Pinned to MkDocs 1.x. Hugo migration planned.
+- Toolchain is pinned in `Taskfile.yml` (Hugo extended, Pagefind, Node). Bump deliberately.
