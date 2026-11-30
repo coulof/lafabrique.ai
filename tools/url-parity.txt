@@ -1,0 +1,35 @@
+# URL parity, live sitemap (2026-11-30) vs Hugo build. Regenerate: python3 -I tools/url-parity.py <live sitemap> public/sitemap.xml
+live URLs: 69  new URLs: 65
+live posts: 38  missing in new build: 0
+other live URLs: 31  missing in new build (need _redirects): 28
+  NEEDS REDIRECT /blog/archive/2020/
+  NEEDS REDIRECT /blog/archive/2021/
+  NEEDS REDIRECT /blog/archive/2022/
+  NEEDS REDIRECT /blog/archive/2023/
+  NEEDS REDIRECT /blog/archive/2024/
+  NEEDS REDIRECT /blog/archive/2025/
+  NEEDS REDIRECT /blog/archive/2026/
+  NEEDS REDIRECT /blog/category/ai/
+  NEEDS REDIRECT /blog/category/announcements/
+  NEEDS REDIRECT /blog/category/ansible/
+  NEEDS REDIRECT /blog/category/dell/
+  NEEDS REDIRECT /blog/category/dell/page/2/
+  NEEDS REDIRECT /blog/category/development/
+  NEEDS REDIRECT /blog/category/devops/
+  NEEDS REDIRECT /blog/category/disaster-recovery/
+  NEEDS REDIRECT /blog/category/harvester/
+  NEEDS REDIRECT /blog/category/kubernetes/
+  NEEDS REDIRECT /blog/category/kubernetes/page/2/
+  NEEDS REDIRECT /blog/category/kubernetes/page/3/
+  NEEDS REDIRECT /blog/category/linux/
+  NEEDS REDIRECT /blog/category/networking/
+  NEEDS REDIRECT /blog/category/storage/
+  NEEDS REDIRECT /blog/category/suse/
+  NEEDS REDIRECT /blog/category/tools/
+  NEEDS REDIRECT /blog/category/virtualization/
+  NEEDS REDIRECT /blog/page/2/
+  NEEDS REDIRECT /blog/page/3/
+  NEEDS REDIRECT /blog/page/4/
+posts only in the new build: 0
+
+# Non-post URLs are handled by static/_redirects (all 28 checked against the rules).

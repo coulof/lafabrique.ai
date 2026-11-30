@@ -1,7 +1,7 @@
 ---
 date: 2026-02-12
 title: "Blackwell GPUs for Local LLMs : RTX PRO 6000 vs RTX 5070 Ti - The Benchmark Nobody Asked For"
-slug: "blackwell-gpus-for-local-llms-rtx-pro-6000-vs-rtx-5070-ti-the-benchmark-nobody-asked-for"
+slug: "blackwell-gpus-for-local-llms--rtx-pro-6000-vs-rtx-5070-ti---the-benchmark-nobody-asked-for"
 description: "Eight LLM models, two Blackwell GPUs, two backends, two operating systems. The $950 card punches way above its weight."
 categories:
   - "AI"

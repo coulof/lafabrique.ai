@@ -1,7 +1,7 @@
 ---
 date: 2022-07-10
 title: "Dell Container Storage Module - A GitOps-ready platform!"
-slug: "dell-container-storage-module-a-gitops-ready-platform"
+slug: "dell-container-storage-module---a-gitops-ready-platform"
 categories:
   - "Kubernetes"
   - "Dell"

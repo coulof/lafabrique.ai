@@ -1,7 +1,7 @@
 ---
 date: 2025-10-01
 title: "PowerStore Metro + Dell CSI: What Matters for Kubernetes"
-slug: "powerstore-metro-dell-csi-what-matters-for-kubernetes"
+slug: "powerstore-metro--dell-csi-what-matters-for-kubernetes"
 categories:
   - "Kubernetes"
   - "Storage"

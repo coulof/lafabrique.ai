@@ -34,10 +34,16 @@ IMG = '../../assets/images/'
 
 
 def slugify(value):
-    """Python-Markdown toc.slugify, as used by Material for post URLs."""
+    """Slug as Material for MkDocs produced it for post URLs on the live site.
+
+    NFKD, drop non-ASCII and non-word characters, lowercase, then every
+    whitespace character becomes one hyphen. Unlike Python-Markdown's
+    toc.slugify it does not strip or collapse, so "LLMs : RTX" gives
+    "llms--rtx" and a leading emoji leaves a leading hyphen. Verified
+    against the live sitemap (tools/url-parity.txt)."""
     value = unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode('ascii')
-    value = re.sub(r'[^\w\s-]', '', value).strip().lower()
-    return re.sub(r'[-\s]+', '-', value)
+    value = re.sub(r'[^\w\s-]', '', value).lower()
+    return re.sub(r'\s', '-', value)
 
 
 def unquote(v):
@@ -73,7 +79,7 @@ def parse_front_matter(text):
 
 def dump_front_matter(fm):
     out = ['---']
-    for k in ('date', 'title', 'slug', 'description', 'categories', 'authors', 'draft'):
+    for k in ('date', 'title', 'slug', 'url', 'description', 'categories', 'authors', 'draft'):
         if k not in fm:
             continue
         v = fm[k]
@@ -188,6 +194,10 @@ def convert(path, dst):
     if 'title' not in fm:
         raise ValueError('no title in front matter or H1')
     fm['slug'] = slugify(fm['title'])
+    if fm['slug'].startswith('-') or fm['slug'].endswith('-'):
+        # Hugo trims edge hyphens from :slug; `url` keeps the live URL intact.
+        fm['url'] = f"/blog/{fm['slug']}/"
+        issues.append(f"slug has an edge hyphen (emoji in title), url pinned to {fm['url']}")
 
     lines = body.split('\n')
     lines = convert_admonitions(lines, stats, issues)

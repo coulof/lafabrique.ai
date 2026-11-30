@@ -1,7 +1,8 @@
 ---
 date: 2025-01-12
 title: "🌩️🛟 Disaster Recovery for VMs on Kubernetes"
-slug: "disaster-recovery-for-vms-on-kubernetes"
+slug: "-disaster-recovery-for-vms-on-kubernetes"
+url: "/blog/-disaster-recovery-for-vms-on-kubernetes/"
 categories:
   - "Kubernetes"
   - "Disaster Recovery"

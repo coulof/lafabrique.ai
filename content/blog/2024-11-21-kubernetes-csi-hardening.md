@@ -1,7 +1,8 @@
 ---
 date: 2024-11-21
 title: "🔒🧰 Hardening Kubernetes CSI Drivers: Reducing `CAP_SYS_ADMIN` Without Breaking Storage"
-slug: "hardening-kubernetes-csi-drivers-reducing-cap_sys_admin-without-breaking-storage"
+slug: "-hardening-kubernetes-csi-drivers-reducing-cap_sys_admin-without-breaking-storage"
+url: "/blog/-hardening-kubernetes-csi-drivers-reducing-cap_sys_admin-without-breaking-storage/"
 categories:
   - "Kubernetes"
   - "Linux"

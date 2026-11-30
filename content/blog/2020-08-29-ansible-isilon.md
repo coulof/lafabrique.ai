@@ -1,7 +1,7 @@
 ---
 date: 2020-08-29
 title: "Home dir automation with Ansible PowerScale / Isilon"
-slug: "home-dir-automation-with-ansible-powerscale-isilon"
+slug: "home-dir-automation-with-ansible-powerscale--isilon"
 categories:
   - "Dell"
   - "Ansible"

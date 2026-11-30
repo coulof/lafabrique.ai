@@ -1,0 +1,38 @@
+# Cloudflare Pages redirects. First match wins.
+# Old Material blog archive and pagination have no equivalent: send to the index.
+/blog/archive/*  /blog/  301
+/blog/page/*     /blog/  301
+
+# Old category pages go to the family page that resolves the same category
+# (data/families.yaml). Pagination first, then the category itself.
+/blog/category/ai/page/*                 /family/ai/    301
+/blog/category/ai/                       /family/ai/    301
+/blog/category/networking/page/*         /family/net/   301
+/blog/category/networking/               /family/net/   301
+/blog/category/harvester/page/*          /family/virt/  301
+/blog/category/harvester/                /family/virt/  301
+/blog/category/virtualization/page/*     /family/virt/  301
+/blog/category/virtualization/           /family/virt/  301
+/blog/category/disaster-recovery/page/*  /family/virt/  301
+/blog/category/disaster-recovery/        /family/virt/  301
+/blog/category/storage/page/*            /family/sto/   301
+/blog/category/storage/                  /family/sto/   301
+/blog/category/dell/page/*               /family/sto/   301
+/blog/category/dell/                     /family/sto/   301
+/blog/category/linux/page/*              /family/os/    301
+/blog/category/linux/                    /family/os/    301
+/blog/category/suse/page/*               /family/os/    301
+/blog/category/suse/                     /family/os/    301
+/blog/category/tools/page/*              /family/tool/  301
+/blog/category/tools/                    /family/tool/  301
+/blog/category/development/page/*        /family/tool/  301
+/blog/category/development/              /family/tool/  301
+/blog/category/devops/page/*             /family/tool/  301
+/blog/category/devops/                   /family/tool/  301
+/blog/category/ansible/page/*            /family/tool/  301
+/blog/category/ansible/                  /family/tool/  301
+/blog/category/announcements/page/*      /family/tool/  301
+/blog/category/announcements/            /family/tool/  301
+/blog/category/kubernetes/page/*         /family/k8s/   301
+/blog/category/kubernetes/               /family/k8s/   301
+/blog/category/*                         /blog/         301
