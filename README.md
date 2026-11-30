@@ -44,7 +44,10 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 │   ├── families.yaml          # the seven families: colours, labels, categories, pictograms
 │   └── keys/                  # identification keys for the key shortcode
 ├── layouts/                   # theme: baseof, home, blog, family, partials, render hooks, shortcodes
-├── assets/                    # css/main.css, js/main.js, diagrams/*.svg (generated)
+├── assets/                    # css/main.css, js/main.js
+│   └── diagrams/
+│       ├── drawn/             # hand-made SVGs, maintained by hand
+│       └── generated/         # written by `task diagrams`, do not edit
 ├── static/                    # fonts, favicon, robots.txt, _redirects, assets/images/<post>/
 ├── tools/
 │   ├── lfdiagram.py           # YAML spec to SVG (style A diagrams)
@@ -52,6 +55,7 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 │   ├── url-parity.py          # live sitemap vs build comparison
 │   └── url-parity.txt         # last parity report
 ├── design/                    # design handoff: identity spec, reference prototypes
+│   └── diagram-sources/       # editable sources and superseded diagrams (not published)
 └── .ai/                       # AI assistant guidelines
 ```
 
@@ -109,7 +113,9 @@ External links open in a new tab and get a `↗` marker automatically; do not ad
 
 ### Diagrams
 
-Write `content/blog/<name>.diagram.yaml` (see `content/blog/kube-ovn-gateways.diagram.yaml`), run `task diagrams` (also part of `task build` and `task serve`), commit the generated `assets/diagrams/<name>.svg`.
+Write `content/blog/<name>.diagram.yaml` (see `content/blog/kube-ovn-gateways.diagram.yaml`), run `task diagrams` (also part of `task build` and `task serve`), commit the generated `assets/diagrams/generated/<name>.svg`.
+
+Hand-drawn diagrams (Excalidraw or by hand) go in `assets/diagrams/drawn/<name>.svg` and use the same `{{< diagram "name" "Caption" >}}` shortcode. Use CSS variables with hex fallbacks (see an existing file) so they follow dark mode. Names must be unique across `drawn/` and `generated/`. Keep editable sources and old versions in `design/diagram-sources/`, never in `static/`.
 
 ### Images
 
