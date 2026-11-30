@@ -7,6 +7,10 @@ categories:
   - "AI"
 authors:
   - "coulof"
+callouts:
+  - {value: "4 to 7x", label: "more tokens per dollar from the $950 card"}
+  - {value: "5 to 15%", label: "gap between Vulkan and CUDA on cold hardware"}
+  - {value: "96 GB", label: "of VRAM on the PRO 6000, the reason to buy it for 32B+ models"}
 ---
 
 # Blackwell GPUs for Local LLMs : RTX PRO 6000 vs RTX 5070 Ti

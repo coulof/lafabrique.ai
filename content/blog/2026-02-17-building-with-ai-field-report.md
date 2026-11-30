@@ -7,6 +7,10 @@ categories:
   - "AI"
 authors:
   - "coulof"
+callouts:
+  - {value: "3", label: "projects, three roles for the AI: assistant, builder, research partner"}
+  - {value: "9", label: "issues in the chatbot the AI built alone, found in a ten-minute audit"}
+  - {value: "13x", label: "performance drop from an overheated GPU that fooled the agent"}
 draft: false
 ---
 

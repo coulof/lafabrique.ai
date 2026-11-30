@@ -11,6 +11,10 @@ categories:
   - "Harvester"
 authors:
   - "coulof"
+callouts:
+  - {value: "1", label: "key runs ovn-trace or tcpdump on the node that hosts the object"}
+  - {value: "3", label: "tree views: VPCs, chassis, and workloads with their NICs"}
+  - {value: "4", label: "read-only MCP tools give an AI agent the same graph"}
 ---
 
 # Following a Packet Through OVN on KubeVirt, and Why I Built kvovn-topo
