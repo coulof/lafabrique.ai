@@ -9,6 +9,10 @@ categories:
   - "Linux"
 authors:
   - "coulof"
+callouts:
+  - {value: "1", label: "line of Git starts a weekly patch"}
+  - {value: "3", label: "nodes, upgraded strictly one at a time"}
+  - {value: "15", label: "minutes per rollout on the demo cluster"}
 ---
 
 When you upgrade OpenShift, the operating system comes along. CoreOS and the cluster move together, node by node.

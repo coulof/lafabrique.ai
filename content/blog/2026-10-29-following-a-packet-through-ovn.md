@@ -3,6 +3,8 @@ date: 2026-10-29
 title: "Following a Packet Through OVN on KubeVirt"
 slug: "following-a-packet-through-ovn-on-kubevirt"
 description: "OVN is the open source SDN behind OpenStack and KubeVirt. Why its packet paths are hard to follow, the read-only tool I built to see them, and a Kube-OVN NAT gateway misconfiguration it helped me solve."
+family: "net"
+subtopic: "Kube-OVN"
 categories:
   - "Kubernetes"
   - "Networking"
@@ -29,7 +31,7 @@ On a classic hypervisor, you `ping`, you `tcpdump` the bridge, you read the rout
 
 A packet dropped by a logical flow never reaches a virtual interface. There is nothing to capture. The VM's tap device stays silent, and `ip route` on the node tells you nothing about the VPC.
 
-![Kube-OVN topology : the default VPC router ovn-cluster with the join and ovn-default switches, a custom VPC router vpc-c with its subnet and the external switch, all compiled into br-int on each node and linked by a Geneve tunnel](/assets/images/kvovn-topo/kube-ovn-topology.png)
+{{< diagram "kube-ovn-topology" `Kube-OVN topology : the default VPC router ovn-cluster with the join and ovn-default switches, a custom VPC router vpc-c with its subnet and the external switch, all compiled into br-int on each node and linked by a Geneve tunnel` >}}
 *One logical topology for the whole cluster. The `join` switch connects the default VPC to every node through `ovn0`, and the `external` switch reaches the underlay through a localnet port. On the nodes, all of it is OpenFlow tables in `br-int`.*
 
 On classic Kubernetes, I reach for [netshoot](https://github.com/nicolaka/netshoot), a container packed with `tcpdump`, `dig`, `iperf` and friends. It is not enough here either : it sees one network namespace at a time, not the logical pipeline OVN runs between them.
@@ -111,7 +113,7 @@ The request goes in through `gw-in`. The reply from `vm-web` reaches the router 
 
 The router sends the reply along `0.0.0.0/0` to `gw-out`. `gw-out` has no conntrack entry for the flow and SNATs the reply to its own EIP. The client expected an answer from `gw-in`'s EIP, so it drops the packet. That is an asymmetric return.
 
-![Diagram of the asymmetric return : the request enters through gw-in and is DNATed to VM vm-web, the reply follows the 0.0.0.0/0 route out through gw-out](/assets/images/kvovn-topo/kube-ovn-asymmetric-nat.png)
+{{< diagram "kube-ovn-asymmetric-nat" `Diagram of the asymmetric return : the request enters through gw-in and is DNATed to VM vm-web, the reply follows the 0.0.0.0/0 route out through gw-out` >}}
 *Both gateways are half outside OVN's view. The router routes the reply by destination, and nothing pins it back to `gw-in`.*
 
 ### The fix

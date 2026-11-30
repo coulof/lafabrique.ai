@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 540" class="lf-diagram" role="img">
+  <title>Asymmetric gateway path: the request enters through gw-in (DNAT) and reaches vm-web through LR vpc-c; the reply follows the default route to gw-out (SNAT) and is dropped by the client. Fix: a src-ip route 10.30.0.10/32 to 10.30.0.253</title>
+  <style>
+    .lf-diagram{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21);--okt:light-dark(#e3f6ec,#12301f);--kot:light-dark(#fde8e0,#3a1a10);--nett:light-dark(#e2eef2,#10262e);--rt:light-dark(#d5e6ec,#173842);--onrt:var(--ink);--pod:light-dark(#d9dce1,#30353c);--onpod:var(--ink);--hlo:#f2581d;--onhlo:#0f1115;--hlp:#0b5f7a;--onhlp:#ffffff}
+    .lf-diagram text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-diagram .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-diagram .mu{fill:var(--mute,#5f646c)}
+    .lf-diagram .n{font-size:15px;font-weight:500;letter-spacing:-0.01em}
+    .lf-diagram .d{font-size:12px}
+    .lf-diagram .card{fill:var(--card,#f2f3f5)}
+    .lf-diagram .bg{fill:var(--bg,#ffffff)}
+    .lf-diagram .link{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+    .lf-diagram .pb{stroke:var(--mute,#5f646c);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+  </style>
+  <!-- OVN view: grey zone; the gateway pods straddle its edge -->
+  <g id="zone-ovn"><rect class="card" x="280" y="40" width="620" height="340" rx="3"/><text class="m d mu" x="296" y="62">what OVN sees · NB / SB</text></g>
+  <!-- traffic: drawn under the blocks -->
+  <g id="request" fill="none"><path d="M130 140H732" stroke="#30ba78" stroke-width="5"/><path d="M740 140l-14 -9v18z" fill="#30ba78"/><rect class="bg" x="362.9" y="129" width="94.3" height="22"/><text class="m d" x="410" y="140" text-anchor="middle" dominant-baseline="central" style="fill:#30ba78">1 · request</text></g>
+  <g id="reply" fill="none"><path d="M740 300H150" stroke="#f2581d" stroke-width="5"/><path d="M138 288l20 24M158 288l-20 24" stroke="#f2581d" stroke-width="4"/><rect class="bg" x="370.1" y="289" width="79.7" height="22"/><text class="m d" x="410" y="300" text-anchor="middle" dominant-baseline="central" style="fill:#f2581d">2 · reply</text></g>
+  <!-- blocks -->
+  <g id="client"><rect x="20" y="80" width="110" height="280" rx="2" class="card"/><text class="n" x="75.0" y="203.0" text-anchor="middle" dominant-baseline="central">client</text><text class="m d mu" x="75.0" y="221.5" text-anchor="middle" dominant-baseline="central">external</text><text class="m d mu" x="75.0" y="238.5" text-anchor="middle" dominant-baseline="central">network</text></g>
+  <g id="gw-in"><rect x="200" y="100" width="160" height="80" rx="2" fill="var(--pod,#1c1f24)"/><text class="n" x="280.0" y="123.0" text-anchor="middle" dominant-baseline="central" style="fill:var(--onpod,#ffffff)">gw-in pod</text><text class="m d" x="280.0" y="141.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onpod,#ffffff);opacity:.78">iptables DNAT :8080</text><text class="m d" x="280.0" y="158.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onpod,#ffffff);opacity:.78">LAN 10.30.0.253</text></g>
+  <g id="gw-out"><rect x="200" y="260" width="160" height="80" rx="2" fill="var(--hlo,#f2581d)"/><text class="n" x="280.0" y="283.0" text-anchor="middle" dominant-baseline="central" style="fill:var(--onhlo,#0f1115)">gw-out pod</text><text class="m d" x="280.0" y="301.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onhlo,#0f1115);opacity:.78">iptables SNAT</text><text class="m d" x="280.0" y="318.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onhlo,#0f1115);opacity:.78">LAN 10.30.0.254</text></g>
+  <g id="lr"><rect x="460" y="80" width="180" height="280" rx="2" fill="var(--rt,#0b5f7a)"/><text class="n" x="550.0" y="203.0" text-anchor="middle" dominant-baseline="central" style="fill:var(--onrt,#ffffff)">LR vpc-c</text><text class="m d" x="550.0" y="221.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onrt,#ffffff);opacity:.78">0.0.0.0/0 → 10.30.0.254</text><text class="m d" x="550.0" y="238.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--onrt,#ffffff);opacity:.78">no NAT rows</text></g>
+  <text class="m d mu" x="810" y="70" text-anchor="middle">LS vpc-c-net</text>
+  <g id="vm"><rect x="740" y="80" width="140" height="280" rx="2" class="bg"/><text class="n" x="810.0" y="211.5" text-anchor="middle" dominant-baseline="central">vm-web</text><text class="m d mu" x="810.0" y="230.0" text-anchor="middle" dominant-baseline="central">10.30.0.10</text></g>
+  <text class="m d" x="140" y="358" style="fill:#f2581d">dropped</text>
+  <!-- notes -->
+  <g id="problem"><rect x="20" y="410" width="430" height="110" fill="var(--kot,#fde8e0)"/><rect x="20" y="410" width="430" height="3" fill="#f2581d"/><text class="m d mu" x="36" y="434">why the reply is dropped</text><text class="" x="36" y="460" font-size="14">The reply follows 0.0.0.0/0 to gw-out.</text><text class="" x="36" y="481" font-size="14">gw-out has no conntrack entry and SNATs it</text><text class="" x="36" y="502" font-size="14">to the wrong source : the client drops it.</text></g>
+  <g id="fix"><rect x="470" y="410" width="430" height="110" fill="var(--okt,#e3f6ec)"/><rect x="470" y="410" width="430" height="3" fill="#30ba78"/><text class="m d mu" x="486" y="434">fix · one src-ip route</text><text class="m" x="486" y="460" font-size="14">10.30.0.10/32 → 10.30.0.253</text><text class="" x="486" y="481" font-size="14">pins replies to gw-in</text></g>
+</svg>

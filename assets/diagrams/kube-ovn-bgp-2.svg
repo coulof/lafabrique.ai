@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" class="lf-diagram" role="img">
+  <title>Autonomous system view: hv-01 (AS 65000) and router-01 (AS 65001) peer over eBGP, router-01 and router-02 (AS 65002) peer over eBGP, and the pod CIDR 10.54.0.0/16 travels from hv-01 to router-02 through router-01</title>
+  <style>
+    .lf-diagram{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21);--net:#0b5f7a;--os:#30ba78;--virt:#2c46d1}
+    .lf-diagram text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-diagram .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-diagram .mu{fill:var(--mute,#5f646c)}
+    .lf-diagram .n{font-size:16px;font-weight:500;letter-spacing:-0.01em}
+    .lf-diagram .d{font-size:12px}
+    .lf-diagram .card{fill:var(--card,#f2f3f5)}
+    .lf-diagram .bg{fill:var(--bg,#ffffff)}
+    .lf-diagram .hair{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+  </style>
+  <!-- eBGP sessions: plain ink lines between blocks -->
+  <g id="sessions"><path class="hair" d="M250.0 80H340.0M560.0 80H650.0"/><rect class="bg" x="273.4" y="69" width="43.2" height="22"/><text class="m d mu" x="295" y="80" text-anchor="middle" dominant-baseline="central">eBGP</text><rect class="bg" x="583.4" y="69" width="43.2" height="22"/><text class="m d mu" x="605" y="80" text-anchor="middle" dominant-baseline="central">eBGP</text></g>
+  <!-- route propagation: petrol transit line from hv-01 to router-02, through router-01 -->
+  <g id="propagation"><path d="M140 128.0V236H760V138.0" fill="none" stroke="var(--net,#0b5f7a)" stroke-width="5" stroke-linejoin="round"/><path d="M760 130.0l-9 14h18z" fill="var(--net,#0b5f7a)"/><path d="M450 128.0V236" fill="none" stroke="var(--net,#0b5f7a)" stroke-width="5"/><circle cx="450" cy="236" r="10" fill="var(--bg,#fff)" stroke="var(--ink,#101214)" stroke-width="3"/><circle cx="140" cy="236" r="0"/><rect class="bg" x="244.2" y="225" width="101.6" height="22"/><text class="m d" x="295" y="236" text-anchor="middle" dominant-baseline="central">10.54.0.0/16</text><rect class="bg" x="554.2" y="225" width="101.6" height="22"/><text class="m d" x="605" y="236" text-anchor="middle" dominant-baseline="central">10.54.0.0/16</text><text class="m d mu" x="450" y="270" text-anchor="middle">router-01 re-advertises the pod CIDR to router-02</text></g>
+  <!-- nodes: text is centred on the block; move rect and text together -->
+  <g id="node-hv01"><rect x="30.0" y="32.0" width="220" height="96" rx="2" fill="var(--os,#30ba78)"/><text class="n" x="140" y="62" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115">hv-01</text><text class="m" x="140" y="86" font-size="13" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115">AS 65000</text><text class="m d" x="140" y="106" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115;opacity:.72">172.16.1.100</text></g>
+  <g id="node-r01"><rect x="340.0" y="32.0" width="220" height="96" rx="2" fill="var(--card,#f2f3f5)"/><text class="n" x="450" y="62" text-anchor="middle" dominant-baseline="central">router-01</text><text class="m" x="450" y="86" font-size="13" text-anchor="middle" dominant-baseline="central">AS 65001</text><text class="m d" x="450" y="106" text-anchor="middle" dominant-baseline="central" class="mu">172.16.1.1</text></g>
+  <g id="node-r02"><rect x="650.0" y="32.0" width="220" height="96" rx="2" fill="var(--card,#f2f3f5)"/><text class="n" x="760" y="62" text-anchor="middle" dominant-baseline="central">router-02</text><text class="m" x="760" y="86" font-size="13" text-anchor="middle" dominant-baseline="central">AS 65002</text><text class="m d" x="760" y="106" text-anchor="middle" dominant-baseline="central" class="mu">172.16.1.2</text></g>
+</svg>

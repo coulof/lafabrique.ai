@@ -34,8 +34,7 @@ Three nodes span three autonomous systems, and `router-02` reaches Kube-OVN pref
 | `router-01` | VyOS, direct peer with `hv-01` and `router-02` | 65001 | 172.16.1.1 |
 | `router-02` | VyOS, learns Kube-OVN routes via `router-01` | 65002 | 172.16.1.2 |
 
-![Autonomous System level view showing router-01 AS 65001 and router-02 AS 65002 in an eBGP session, hv-01 Harvester AS 65000 peering with router-01, which then propagates the Kube-OVN routes transitively to router-02](/assets/images/bgp-harvester/kube-ovn-bgp-2.png)
-
+{{< diagram "kube-ovn-bgp-2" `Autonomous System level view showing router-01 AS 65001 and router-02 AS 65002 in an eBGP session, hv-01 Harvester AS 65000 peering with router-01, which then propagates the Kube-OVN routes transitively to router-02` >}}
 BGP peering runs over a dedicated `172.16.1.0/24` network (VLAN 100), isolated from the management network, mirroring a realistic production design. All configuration files and manifests are in [github.com/coulof/bgp-poc](https://github.com/coulof/bgp-poc).
 
 ## Enabling Kube-OVN BGP on Harvester
@@ -139,8 +138,7 @@ The DaemonSet also sets `--announce-cluster-ip=true`, which lets the speaker adv
 
 The diagram below traces a packet from a pod on `hv-01` all the way out to `router-02`, showing every hop where a BGP-learned route comes into play :
 
-![End-to-end packet flow from a pod on 10.54.0.2 through the OVN logical switch and router, out via bgp-br on 172.16.1.100, across the VLAN 100 trunk to router-01, then to router-02 via the eBGP-learned 10.54.0.0/16 prefix](/assets/images/bgp-harvester/kube-ovn-bgp-1.png)
-
+{{< diagram "kube-ovn-bgp-1" `End-to-end packet flow from a pod on 10.54.0.2 through the OVN logical switch and router, out via bgp-br on 172.16.1.100, across the VLAN 100 trunk to router-01, then to router-02 via the eBGP-learned 10.54.0.0/16 prefix` >}}
 ```bash
 # On hv-01 - confirm what the speaker is announcing (and receiving)
 kubectl -n kube-system exec -it \

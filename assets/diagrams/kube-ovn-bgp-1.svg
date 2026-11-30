@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1010" class="lf-diagram" role="img">
+  <title>End-to-end path from a VM at 10.54.0.2 on hv-01 through the OVN logical switch and router, bgp-br, bgp-bo and eth2 on VLAN 100, the BGP switch, router-01 and router-02, with the kube-ovn-speaker announcement of 10.54.0.0/16 following the same path</title>
+  <style>
+    .lf-diagram{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21);--net:#0b5f7a;--os:#30ba78;--virt:#2c46d1}
+    .lf-diagram text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-diagram .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-diagram .mu{fill:var(--mute,#5f646c)}
+    .lf-diagram .n{font-size:16px;font-weight:500;letter-spacing:-0.01em}
+    .lf-diagram .d{font-size:12px}
+    .lf-diagram .card{fill:var(--card,#f2f3f5)}
+    .lf-diagram .bg{fill:var(--bg,#ffffff)}
+    .lf-diagram .hair{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+  </style>
+  <!-- zones -->
+  <g id="zone-hv01"><rect class="card" x="20" y="28" width="860" height="462" rx="3"/><rect x="20" y="28" width="860" height="6" fill="var(--os,#30ba78)"/><text class="m d mu" x="180" y="56">hv-01 · SUSE Virtualization · AS 65000</text></g>
+  <g id="zone-vlan100"><path class="hair" d="M20 528H880"/><text class="m d mu" x="180" y="552">BGP peering network · 172.16.1.0/24 · VLAN 100</text></g>
+  <!-- lines: petrol = packet path, green = BGP announcement -->
+  <g id="lines" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M120 108V888" stroke="var(--net,#0b5f7a)"/><path d="M620 108V270Q620 290 600 290H166Q146 290 146 310V708" stroke="var(--os,#30ba78)"/><path d="M146 708V922" stroke="var(--os,#30ba78)"/></g>
+  <!-- announcement terminus: green square, same as the speaker -->
+  <g id="bgp-end"><rect x="134" y="916" width="24" height="24" rx="2" fill="var(--os,#30ba78)"/></g>
+  <!-- announcement source -->
+  <g id="speaker"><rect x="606" y="94" width="28" height="28" rx="2" fill="var(--os,#30ba78)"/><text class="n" x="652" y="100" dominant-baseline="central">kube-ovn-speaker</text><text class="m d mu" x="652" y="122" dominant-baseline="central">pod · BGP UPDATE 10.54.0.0/16</text><rect class="bg" x="551.0" y="209" width="138.1" height="22"/><text class="m d mu" x="620" y="220" text-anchor="middle" dominant-baseline="central">eBGP to router-01</text></g>
+  <!-- stations: label to the right of the line -->
+  <g id="st-vm"><rect x="107" y="95" width="26" height="26" rx="2" fill="var(--ink,#101214)"/><text class="n" x="164" y="99" dominant-baseline="central">VM</text><text class="m d mu" x="164" y="121" dominant-baseline="central">10.54.0.2</text></g>
+  <g id="st-ls"><circle cx="120" cy="178" r="11" fill="var(--bg,#fff)" stroke="var(--ink,#101214)" stroke-width="3"/><text class="n" x="164" y="178" dominant-baseline="central">OVN logical switch</text></g>
+  <g id="st-lr"><circle cx="120" cy="248" r="11" fill="var(--bg,#fff)" stroke="var(--ink,#101214)" stroke-width="3"/><text class="n" x="164" y="248" dominant-baseline="central">OVN logical router</text></g>
+  <g id="st-br"><circle cx="120" cy="328" r="7" fill="var(--ink,#101214)"/><text class="n" x="164" y="319" dominant-baseline="central">bgp-br</text><text class="m d mu" x="164" y="341" dominant-baseline="central">172.16.1.100/24</text></g>
+  <g id="st-bo"><circle cx="120" cy="388" r="7" fill="var(--ink,#101214)"/><text class="n" x="164" y="388" dominant-baseline="central">bgp-bo</text></g>
+  <g id="st-eth2"><circle cx="120" cy="448" r="7" fill="var(--ink,#101214)"/><text class="n" x="164" y="439" dominant-baseline="central">eth2</text><text class="m d mu" x="164" y="461" dominant-baseline="central">802.1Q · VLAN 100</text></g>
+  <g id="st-sw"><rect x="107" y="575" width="26" height="26" rx="2" fill="var(--ink,#101214)"/><text class="n" x="164" y="579" dominant-baseline="central">BGP-Switch</text><text class="m d mu" x="164" y="601" dominant-baseline="central">VLAN 100</text></g>
+  <g id="st-r01"><rect x="107" y="695" width="26" height="26" rx="2" fill="var(--ink,#101214)"/><text class="n" x="164" y="699" dominant-baseline="central">router-01</text><text class="m d mu" x="164" y="721" dominant-baseline="central">172.16.1.1 · AS 65001</text></g>
+  <g id="st-r02"><rect x="103" y="871" width="34" height="34" rx="2" fill="var(--net,#0b5f7a)"/><text class="n" x="164" y="879" dominant-baseline="central">router-02</text><text class="m d mu" x="164" y="901" dominant-baseline="central">172.16.1.2 · AS 65002</text></g>
+  <!-- forwarding tables, set like a marking strip -->
+  <g id="fib-r01"><path d="M470 678H880" stroke="var(--hair,#dfe1e5)" stroke-width="1" style="stroke:var(--mute,#5f646c);opacity:.35"/><text class="m d mu" x="470" y="694">FIB</text><text class="m d mu" x="600" y="694">next hop</text><text class="m d mu" x="740" y="694">learned</text><text class="m" font-size="13" x="470" y="716">172.16.1.0/24</text><text class="m" font-size="13" x="600" y="716">connected</text><text class="m d" x="740" y="716" style="fill:var(--mute,#5f646c)">direct</text><text class="m" font-size="13" x="470" y="740" font-weight="500">10.54.0.0/16</text><text class="m" font-size="13" x="600" y="740" font-weight="500">172.16.1.100</text><text class="m d" x="740" y="740" style="fill:var(--os,#30ba78)">BGP from hv-01</text></g>
+  <g id="fib-r02"><path d="M470 858H880" stroke="var(--hair,#dfe1e5)" stroke-width="1" style="stroke:var(--mute,#5f646c);opacity:.35"/><text class="m d mu" x="470" y="874">FIB</text><text class="m d mu" x="600" y="874">next hop</text><text class="m d mu" x="740" y="874">learned</text><text class="m" font-size="13" x="470" y="896" font-weight="500">10.54.0.0/16</text><text class="m" font-size="13" x="600" y="896" font-weight="500">172.16.1.1</text><text class="m d" x="740" y="896" style="fill:var(--os,#30ba78)">BGP from router-01</text><text class="m d" x="470" y="926" style="fill:var(--net,#0b5f7a)">destination reached</text></g>
+  <!-- legend -->
+  <g id="legend"><path d="M24 986h36" stroke="var(--net,#0b5f7a)" stroke-width="5"/><text class="m d mu" x="70" y="986" dominant-baseline="central">packet path</text><path d="M190 986h36" stroke="var(--os,#30ba78)" stroke-width="5"/><text class="m d mu" x="236" y="986" dominant-baseline="central">BGP announcement of 10.54.0.0/16</text></g>
+</svg>

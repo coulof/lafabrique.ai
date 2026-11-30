@@ -9,6 +9,10 @@ categories:
   - "Harvester"
 authors:
   - "coulof"
+callouts:
+  - {value: "3", label: "ways to connect a custom VPC to the external network"}
+  - {value: "10", label: "gateway replicas at most for the Egress Gateway"}
+  - {value: "3 s", label: "until BFD declares a peer down, with the defaults"}
 draft: true
 ---
 
@@ -62,7 +66,7 @@ TODO: Fig 1 (Excalidraw) : Pod -> OVN logical router -> (a) NAT Gateway pod, (b)
 
 ## Choosing
 
-TODO: Fig 2 (Excalidraw) : decision tree.
+{{< diagram "kube-ovn-vpc-gateway-tree" "Which Kube-OVN gateway fits a VPC" >}}
 
 * **FIP or DNAT, per-EIP QoS, or Service takeover :** NAT Gateway. It has the most features.
 * **FIP or DNAT without a gateway pod :** OVN Gateway. You need to be comfortable with OVN, and the external subnet must be a provider-network VLAN subnet.
