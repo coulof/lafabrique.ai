@@ -21,6 +21,7 @@ button,input{font:inherit;color:inherit}
 .masthead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;padding:22px 0 14px;border-bottom:1.5px solid var(--rule)}
 .logo{grid-column:span 4;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;letter-spacing:-0.035em;text-decoration:none}
 .logo svg{width:26px;height:26px;flex:none}
+.logo .ai{font-family:var(--mono);font-weight:400;letter-spacing:0;color:var(--mute);font-size:.62em;margin-left:.12em}
 .masthead nav{grid-column:span 5;display:flex;flex-wrap:wrap;gap:4px 22px}
 .masthead nav a{padding:6px 0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .masthead nav a:hover{text-decoration:underline;text-underline-offset:4px}

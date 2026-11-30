@@ -14,7 +14,7 @@ The blog is a **product range**, in the spirit of Stockholm Design Lab's work fo
 
 ## 2. Name and logo
 
-- Wordmark: `la fabrique`, lowercase, Geist 500, letter-spacing `-0.035em`. The domain `lafabrique.ai` appears only in the footer and metadata.
+- Wordmark: `la fabrique`, lowercase, Geist 500, letter-spacing `-0.035em`, followed by `.ai` in Geist Mono 400, `--mute`, 0.62em, no tracking (decided 2026-11-30, option A of the wordmark study). The accessible name and the page title use the plain domain `lafabrique.ai`.
 - Symbol: a **set square** (équerre). It doubles as the L of *la* and as a workshop tool.
 
 ```svg
@@ -22,7 +22,7 @@ The blog is a **product range**, in the spirit of Stockholm Design Lab's work fo
 ```
 
 - Favicon: the symbol alone, ink on white. Replace `favicon.svg` (the Material factory icon is retired).
-- Never: the old `LAFABRIQUE.AI` Goldman wordmark, theme names in the title ("Warm week"), emoji in the title.
+- Never: the old `LAFABRIQUE.AI` Goldman wordmark, `.ai` in colour or in a tag block, theme names in the title ("Warm week"), emoji in the title.
 
 ## 3. Colour
 

@@ -1,3 +1,3 @@
 ---
-title: "la fabrique"
+title: "lafabrique.ai"
 ---

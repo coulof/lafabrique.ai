@@ -1,6 +1,6 @@
 baseURL = "https://lafabrique.ai/"
 locale = "en-US"
-title = "la fabrique"
+title = "lafabrique.ai"
 enableEmoji = true
 enableRobotsTXT = false
 summaryLength = 0
