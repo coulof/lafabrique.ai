@@ -3,4 +3,4 @@
 {{- $no := partial "number.html" . -}}
 {{- $tag := .Params.subtopic | default "" -}}
 {{- range .Params.categories }}{{ if and (not $tag) (ne (lower .) (lower $fam.en)) }}{{ $tag = . }}{{ end }}{{ end -}}
-{{- return (dict "fam" $fam "no" $no "rot" (mod (int (strings.TrimLeft "0" $no)) 4) "tag" ($tag | default $fam.en) "title" (partial "title.html" .) "date" (.Date.Format "02.01.2006") "read" (printf "%d min" .ReadingTime)) -}}
+{{- return (dict "fam" $fam "no" $no "n" (int (strings.TrimLeft "0" $no)) "rot" (mod (int (strings.TrimLeft "0" $no)) 4) "tag" ($tag | default $fam.en) "title" (partial "title.html" .) "date" (.Date.Format "02.01.2006") "read" (printf "%d min" .ReadingTime)) -}}

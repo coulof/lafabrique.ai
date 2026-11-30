@@ -1,3 +1,20 @@
-{{- /* dict "fam" <family> "size" <px, optional> "rot" <0-3, optional> */ -}}
+{{- /* dict "fam" <family> "size" <px, optional> "rot" <0-3, optional> "n" <post number, optional>
+       Variation by post number, no new shapes: most pictograms rotate in 90 degree steps;
+       the AI grid cannot show a rotation, so its ring moves to another cell instead. */ -}}
 {{- $rot := mul (int (.rot | default 0)) 90 -}}
-<svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true" focusable="false"{{ with .size }} width="{{ . }}" height="{{ . }}"{{ end }}{{ if $rot }} style="transform:rotate({{ $rot }}deg)"{{ end }}>{{ .fam.pictogram | safeHTML }}</svg>
+{{- $inner := .fam.pictogram -}}
+{{- if and (eq .fam.key "ai") .n -}}
+  {{- $cell := mod .n 9 -}}
+  {{- $inner = "" -}}
+  {{- range $i := seq 0 8 -}}
+    {{- $cx := add 12 (mul 24 (mod $i 3)) -}}
+    {{- $cy := add 12 (mul 24 (div $i 3)) -}}
+    {{- if eq $i $cell -}}
+      {{- $inner = printf `%s<circle cx="%d" cy="%d" r="9" fill="none" stroke="currentColor" stroke-width="4"/>` $inner $cx $cy -}}
+    {{- else -}}
+      {{- $inner = printf `%s<circle cx="%d" cy="%d" r="5"/>` $inner $cx $cy -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $rot = 0 -}}
+{{- end -}}
+<svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true" focusable="false"{{ with .size }} width="{{ . }}" height="{{ . }}"{{ end }}{{ if $rot }} style="transform:rotate({{ $rot }}deg)"{{ end }}>{{ $inner | safeHTML }}</svg>
