@@ -15,7 +15,6 @@ callouts:
   - {value: "3", label: "ways to connect a custom VPC to the external network"}
   - {value: "0", label: "gateway pods in the data path with the OVN Gateway"}
   - {value: "3 s", label: "until BFD declares a peer down, with the defaults"}
-draft: true
 ---
 
 A Kube-OVN custom VPC can reach the external network in three ways :
@@ -91,10 +90,6 @@ A Kube-OVN custom VPC can reach the external network in three ways :
 ## The lab
 
 I ran the three modes side by side on a Harvester cluster, one tenant VPC each, with the manifests, the traps I hit and a failover test: [Three Kube-OVN gateways on a Harvester lab]({{< relref "2026-12-01-kube-ovn-gateways-harvester-lab.md" >}}).
-
-## Conclusion
-
-Start from what the VPC must offer. Inbound access or a floating IP points to the NAT Gateway, or to the OVN Gateway if you want no gateway pod. Outbound only, with a stable source address and several instances, points to the Egress Gateway. Read the limits above before you commit, then check the choice on a lab. The question I have not answered is how BGP changes this picture.
 
 ## Further reading
 

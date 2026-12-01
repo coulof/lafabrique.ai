@@ -15,7 +15,6 @@ callouts:
   - {value: "3.6 s", label: "of outage when the active egress gateway stops forwarding, BFD defaults"}
   - {value: "0", label: "NAT entries on the router for the NAT Gateway and Egress Gateway tenants"}
   - {value: "20 s", label: "for the NAT Gateway VM to give up on a resolver sitting on the transit subnet"}
-draft: true
 ---
 
 [Getting a Kube-OVN VPC out to the LAN]({{< relref "2026-11-27-kube-ovn-vpc-external-connectivity.md" >}}) compares the three ways to connect a custom VPC to the external network. This post builds all three on one Harvester cluster, side by side, then looks at what each one does to the packets.
