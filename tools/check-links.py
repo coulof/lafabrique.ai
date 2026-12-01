@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal link and anchor check for a built site. Usage: check-links.py [public]"""
+"""Internal link and anchor check for a built site (minified or not). Usage: check-links.py [public]"""
 import re, sys
 from html import unescape
 from pathlib import Path
@@ -19,7 +19,8 @@ def target(path):
 
 def ids(f):
     if f not in ids_cache:
-        ids_cache[f] = set(re.findall(r'\bid="([^"]+)"', f.read_text(encoding='utf-8', errors='ignore')))
+        txt = f.read_text(encoding='utf-8', errors='ignore')
+        ids_cache[f] = {a or b for a, b in re.findall(r'\bid=(?:"([^"]+)"|([^\s>"\']+))', txt)}
     return ids_cache[f]
 
 bad, n = [], 0
@@ -27,8 +28,9 @@ for page in root.rglob('*.html'):
     if 'pagefind' in page.parts: continue
     html = page.read_text(encoding='utf-8', errors='ignore')
     base = '/' + str(page.parent.relative_to(root)).replace('.', '') + '/'
-    for attr, val in re.findall(r'\b(href|src|poster)="([^"]*)"', html):
-        val = unescape(val)
+    # hugo --minify drops the quotes around most attribute values, so accept all three forms
+    for attr, v1, v2, v3 in re.findall(r'\b(href|src|poster)=(?:"([^"]*)"|\'([^\']*)\'|([^\s>"\']+))', html):
+        val = unescape(v1 or v2 or v3)
         if not val or val.startswith(('http:', 'https:', 'mailto:', 'data:', 'javascript:', '//')): continue
         u = urlparse(val)
         path = u.path
