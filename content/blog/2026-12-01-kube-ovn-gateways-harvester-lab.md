@@ -25,7 +25,7 @@ callouts:
 
 One Harvester 1.9 cluster, one shared transit network, three tenant VPCs, one pattern each. Each VPC has one VM and its own `/28`. The upstream firewall only knows the transit subnet, so it needs no route to the tenant subnets. It runs Kube-OVN v1.16.2 from the Harvester `kubeovn-operator` addon, on 4 nodes (3 control-plane and etcd, 1 worker).
 
-| | Mode | Subnet | External IP | VM |
+| Network | Mode | Subnet | External IP | VM |
 | --- | --- | --- | --- | --- |
 | Transit | shared | `10.144.124.0/27` | upstream firewall `.30` | n/a |
 | Tenant A | OVN Gateway | `192.168.56.32/28` | NAT IP `.16`, router port `.17` | `.34` |

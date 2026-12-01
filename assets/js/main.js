@@ -65,11 +65,19 @@
     };
     zoomables.forEach(el => {
       el.classList.add('zoomable');
-      el.setAttribute('tabindex', '0');
-      el.setAttribute('role', 'button');
-      if (!el.getAttribute('aria-label') && el.tagName === 'svg') el.setAttribute('aria-label', 'Enlarge diagram');
       el.addEventListener('click', () => open(el));
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+      if (el.tagName === 'svg') {
+        // a diagram holds its own text, so it cannot be labelled as a button: keyboard users get a real one,
+        // visible only while it has focus
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'zoombtn mk'; b.textContent = 'Enlarge diagram';
+        b.addEventListener('click', () => open(el));
+        el.closest('.dg').after(b);
+      } else {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+      }
     });
   }
 

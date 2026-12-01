@@ -54,7 +54,7 @@ A Kube-OVN custom VPC can reach the external network in three ways :
 
 ## Feature comparison
 
-| | NAT Gateway | OVN Gateway | Egress Gateway |
+| Feature | NAT Gateway | OVN Gateway | Egress Gateway |
 | --- | --- | --- | --- |
 | CRDs | `IptablesEIP`, `IptablesFIPRule`, `IptablesSnatRule`, `IptablesDnatRule` | `OvnEip`, `OvnFip`, `OvnSnatRule`, `OvnDnatRule` | `VpcEgressGateway` |
 | SNAT | Yes | Yes (subnet CIDR or single IP) | Yes |
