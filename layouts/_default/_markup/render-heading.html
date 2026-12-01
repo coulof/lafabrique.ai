@@ -1,1 +1,3 @@
-<h{{ .Level }} id="{{ partial "anchor.html" .Text }}">{{ .Text | safeHTML }}</h{{ .Level }}>
+{{- /* The page template renders the title as the only h1, so a level 1 heading in a post body (a few older posts start with their long original title) is demoted to h2. */ -}}
+{{- $l := .Level -}}{{ if eq $l 1 }}{{ $l = 2 }}{{ end -}}
+<h{{ $l }} id="{{ partial "anchor.html" .Text }}">{{ .Text | safeHTML }}</h{{ $l }}>

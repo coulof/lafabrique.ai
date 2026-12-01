@@ -2,9 +2,9 @@ version: '3'
 
 vars:
   # Pinned toolchain. Bump deliberately, then run `task build` and the QA checklist.
+  # Node: any current LTS; wrangler and pagefind run through npx.
   HUGO_VERSION: 0.170.1      # Hugo extended (Homebrew's formula is extended)
   PAGEFIND_VERSION: 1.6.0
-  NODE_VERSION: 26           # any 26.x; wrangler and pagefind run through npx
   VENV: .venv
   PYTHON: "{{.VENV}}/bin/python"
   PROJECT_NAME: lafabrique-ai
@@ -44,11 +44,6 @@ tasks:
           {{.PYTHON}} tools/lfdiagram.py "$f" > "assets/diagrams/generated/$n.svg"
           echo "assets/diagrams/generated/$n.svg"
         done
-
-  convert:
-    desc: Re-run the MkDocs to Hugo post converter (overwrites content/blog from docs/blog/posts)
-    cmds:
-      - python3 -I tools/mkdocs2hugo.py
 
   build:
     desc: Production build with search index into public/

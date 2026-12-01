@@ -1,5 +1,5 @@
 # Order equals resolution priority: first match wins. The last entry is the default.
-# Source of truth: handoff/VISUAL_IDENTITY.md section 3 and 7.
+# Source of truth: design/VISUAL_IDENTITY.md sections 3 (colour) and 7 (pictograms).
 - key: ai
   en: AI
   fr: Intelligence artificielle
