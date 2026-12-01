@@ -183,7 +183,7 @@ Pagefind index; results styled as index rows. `/` shortcut. A command-style inte
 | tool | `<path d="M8 8h12v44h44v12H8z"/><path d="M28 8l36 36H28z" opacity=".45"/>` |
 | k8s | `<rect x="8" y="8" width="24" height="24"/><rect x="40" y="8" width="24" height="24"/><rect x="8" y="40" width="24" height="24"/><rect x="40" y="40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="4"/>` |
 
-Known weakness: repeated identical pictograms on the shelf look flat. Allowed variation: rotate by 90° steps based on post number. Do not invent new shapes per post.
+Known weakness: repeated identical pictograms on the shelf look flat. Allowed variation: rotate by 90° steps based on post number. Do not invent new shapes per post. Pictograms that look the same when rotated vary differently: the AI ring moves to another cell of its grid (post number mod 9), and the virtualization square alternates between its base (outline, white centre, even numbers) and its inverse (solid, hollow centre, odd numbers). See `layouts/partials/pictogram.html`.
 
 ## 8. Diagrams
 

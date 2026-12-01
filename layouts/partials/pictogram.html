@@ -1,6 +1,7 @@
 {{- /* dict "fam" <family> "size" <px, optional> "rot" <0-3, optional> "n" <post number, optional>
        Variation by post number, no new shapes: most pictograms rotate in 90 degree steps;
-       the AI grid cannot show a rotation, so its ring moves to another cell instead. */ -}}
+       the AI grid and the virtualization square look the same when rotated, so the AI ring moves to
+       another cell and the virtualization square alternates between its base (white centre) and its inverse (blue centre). */ -}}
 {{- $rot := mul (int (.rot | default 0)) 90 -}}
 {{- $inner := .fam.pictogram -}}
 {{- if and (eq .fam.key "ai") .n -}}
@@ -15,6 +16,11 @@
       {{- $inner = printf `%s<circle cx="%d" cy="%d" r="5"/>` $inner $cx $cy -}}
     {{- end -}}
   {{- end -}}
+  {{- $rot = 0 -}}
+{{- end -}}
+{{- if and (eq .fam.key "virt") .n (eq (mod .n 2) 1) -}}
+  {{- /* inverse of the base: solid square with a hollow centre */ -}}
+  {{- $inner = `<path fill-rule="evenodd" d="M6 6h60v60H6zM20 20v32h32V20z"/>` -}}
   {{- $rot = 0 -}}
 {{- end -}}
 <svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true" focusable="false"{{ with .size }} width="{{ . }}" height="{{ . }}"{{ end }}{{ if $rot }} style="transform:rotate({{ $rot }}deg)"{{ end }}>{{ $inner | safeHTML }}</svg>
