@@ -1,43 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="lf-diagram lf-gw-tree" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" class="lf-diagram lf-gwt" role="img">
   <title>Which Kube-OVN gateway for a VPC. Need inbound access? No: need ECMP across several gateway instances? Yes: egress gateway; no: go to the VLAN question. Yes: per-EIP QoS, Service takeover or shared DNAT? Yes: NAT gateway; no: go to the VLAN question. VLAN provider network available on the nodes? Yes: OVN gateway; no: NAT gateway.</title>
   <style>
-    .lf-gw-tree{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214)}
-    .lf-gw-tree text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
-    .lf-gw-tree .m{font-family:"Geist Mono",ui-monospace,monospace}
-    .lf-gw-tree .mu{fill:var(--mute,#5f646c)}
-    .lf-gw-tree .n{font-size:15px;font-weight:500;letter-spacing:-0.01em}
-    .lf-gw-tree .d{font-size:12px}
-    .lf-gw-tree .bg{fill:var(--bg,#ffffff)}
+    .lf-gwt{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--eg:light-dark(#0b5f7a,#4fa9c4)}
+    .lf-gwt text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-gwt .lf-m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-gwt .lf-mu{fill:var(--mute,#5f646c)}
+    .lf-gwt .lf-n{font-size:15px;font-weight:500;letter-spacing:-0.01em}
+    .lf-gwt .lf-d{font-size:12px}
+    .lf-gwt .lf-bg{fill:var(--bg,#ffffff)}
+    /* motion: one route every 3 s on a 9 s loop */
+    .lf-gwt .lf-base{animation:lf-dim 9s linear infinite}
+    .lf-gwt .lf-route{opacity:0;animation:lf-route 9s linear infinite}
+    .lf-gwt .lf-dot{opacity:0;offset-rotate:0deg;animation:lf-dot 9s linear infinite}
+    .lf-gwt .lf-end{transform-box:fill-box;transform-origin:center;animation:lf-pulse 9s ease-out infinite}
+    .lf-gwt .lf-r1{animation-delay:-6s}
+    .lf-gwt .lf-r2{animation-delay:-3s}
+    @keyframes lf-dim{0%,100%{opacity:.3}}
+    @keyframes lf-route{0%{opacity:0}3%,30%{opacity:1}33%,100%{opacity:0}}
+    @keyframes lf-dot{0%,3%{opacity:0;offset-distance:0%}5%{opacity:1;offset-distance:0%}26%{opacity:1;offset-distance:100%}29%,100%{opacity:0;offset-distance:100%}}
+    @keyframes lf-pulse{0%,25%{transform:scale(1)}28%{transform:scale(1.3)}33%,100%{transform:scale(1)}}
+    .lf-gwt:hover .lf-base{animation:none;opacity:1}
+    .lf-gwt:hover .lf-route,.lf-gwt:hover .lf-dot{animation:none;opacity:0}
+    .lf-gwt:hover .lf-end{animation:none}
+    @media (prefers-reduced-motion:reduce){.lf-gwt *{animation:none!important}.lf-gwt .lf-base{opacity:1}.lf-gwt .lf-route,.lf-gwt .lf-dot{opacity:0}}
   </style>
-  <!-- lines: ink until the last decision, then the colour of the gateway they reach -->
-  <g id="lines" fill="none" stroke-width="5" stroke-linejoin="round">
-    <path d="M80 240H160L280 120H320" stroke="var(--ink,#101214)"/>
-    <path d="M160 240L280 360H320" stroke="var(--ink,#101214)"/>
-    <path d="M320 120H440L560 240H600" stroke="var(--ink,#101214)"/>
-    <path d="M320 360H440L560 240" stroke="var(--ink,#101214)"/>
-    <path d="M320 120L380 60H780" stroke="#0b5f7a"/>
-    <path d="M320 360L380 420H780" stroke="#2c46d1"/>
-    <path d="M600 240H780" stroke="#30ba78"/>
-    <path d="M600 240L780 420" stroke="#2c46d1"/>
-  </g>
-  <!-- questions: open stations, label beside -->
-  <g id="stations" stroke="var(--ink,#101214)" stroke-width="3" fill="var(--bg,#ffffff)">
-    <circle cx="80" cy="240" r="11"/><circle cx="320" cy="120" r="11"/><circle cx="320" cy="360" r="11"/><circle cx="600" cy="240" r="11"/>
-  </g>
-  <g id="questions">
-    <text class="n" x="58" y="190">Need inbound</text><text class="n" x="58" y="209">access?</text>
-    <text class="m d mu" x="58" y="282">EIP · FIP · DNAT</text>
-    <text class="n" x="282" y="160">ECMP across several</text><text class="n" x="282" y="179">gateway instances?</text>
-    <text class="n" x="282" y="301">Per-EIP QoS, Service</text><text class="n" x="282" y="320">takeover or shared DNAT?</text>
-    <text class="n" x="572" y="192">VLAN provider network</text><text class="n" x="572" y="211">on the nodes?</text>
-  </g>
-  <g id="answers">
-    <rect class="bg" x="166" y="169" width="109" height="22"/><text class="m d mu" x="220" y="180" text-anchor="middle" dominant-baseline="central">no · outbound</text><rect class="bg" x="166" y="289" width="109" height="22"/><text class="m d mu" x="220" y="300" text-anchor="middle" dominant-baseline="central">yes · inbound</text>
-    <rect class="bg" x="332" y="79" width="36" height="22"/><text class="m d mu" x="350" y="90" text-anchor="middle" dominant-baseline="central">yes</text><rect class="bg" x="382" y="109" width="29" height="22"/><text class="m d mu" x="396" y="120" text-anchor="middle" dominant-baseline="central">no</text><rect class="bg" x="332" y="379" width="36" height="22"/><text class="m d mu" x="350" y="390" text-anchor="middle" dominant-baseline="central">yes</text><rect class="bg" x="382" y="349" width="29" height="22"/><text class="m d mu" x="396" y="360" text-anchor="middle" dominant-baseline="central">no</text>
-    <rect class="bg" x="672" y="229" width="36" height="22"/><text class="m d mu" x="690" y="240" text-anchor="middle" dominant-baseline="central">yes</text><rect class="bg" x="676" y="319" width="29" height="22"/><text class="m d mu" x="690" y="330" text-anchor="middle" dominant-baseline="central">no</text>
-  </g>
-  <!-- termini: a larger square in the line colour, label to the right -->
-  <g id="egress-gateway"><rect x="763" y="43" width="34" height="34" rx="2" fill="#0b5f7a"/><text class="n" x="812" y="51" dominant-baseline="central">Egress gateway</text><text class="m d mu" x="812" y="73" dominant-baseline="central">outbound · ECMP</text></g>
-  <g id="ovn-gateway"><rect x="763" y="223" width="34" height="34" rx="2" fill="#30ba78"/><text class="n" x="812" y="231" dominant-baseline="central">OVN gateway</text><text class="m d mu" x="812" y="253" dominant-baseline="central">OVN NAT rules</text></g>
-  <g id="nat-gateway"><rect x="763" y="403" width="34" height="34" rx="2" fill="#2c46d1"/><text class="n" x="812" y="411" dominant-baseline="central">NAT gateway</text><text class="m d mu" x="812" y="433" dominant-baseline="central">EIP · FIP · DNAT</text></g>
+  <!-- base tree: ink until the last decision, then the gateway colour -->
+  <g class="lf-base" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M80 240H160L280 120H320" stroke="var(--ink,#101214)"/><path d="M160 240L280 360H320" stroke="var(--ink,#101214)"/><path d="M320 120H440L560 240H600" stroke="var(--ink,#101214)"/><path d="M320 360H440L560 240" stroke="var(--ink,#101214)"/><path d="M320 120L380 60H780" stroke="var(--eg,#0b5f7a)"/><path d="M320 360L380 420H780" stroke="#2c46d1"/><path d="M600 240H780" stroke="#30ba78"/><path d="M600 240L780 420" stroke="#2c46d1"/></g>
+  <!-- animated routes, drawn over the base, one at a time -->
+  <path class="lf-route lf-r0" d="M80 240H160L280 120H320L380 60H780" fill="none" stroke="var(--eg,#0b5f7a)" stroke-width="7" stroke-linejoin="round"/>
+  <path class="lf-route lf-r1" d="M80 240H160L280 120H440L560 240H780" fill="none" stroke="#30ba78" stroke-width="7" stroke-linejoin="round"/>
+  <path class="lf-route lf-r2" d="M80 240H160L280 360H320L380 420H780" fill="none" stroke="#2c46d1" stroke-width="7" stroke-linejoin="round"/>
+  <!-- answers -->
+  <g id="answers"><rect class="lf-bg" x="166" y="169" width="109" height="22"/><text class="lf-m lf-d lf-mu" x="220" y="180" text-anchor="middle" dominant-baseline="central">no · outbound</text><rect class="lf-bg" x="166" y="289" width="109" height="22"/><text class="lf-m lf-d lf-mu" x="220" y="300" text-anchor="middle" dominant-baseline="central">yes · inbound</text><rect class="lf-bg" x="332" y="79" width="36" height="22"/><text class="lf-m lf-d lf-mu" x="350" y="90" text-anchor="middle" dominant-baseline="central">yes</text><rect class="lf-bg" x="382" y="109" width="29" height="22"/><text class="lf-m lf-d lf-mu" x="396" y="120" text-anchor="middle" dominant-baseline="central">no</text><rect class="lf-bg" x="332" y="379" width="36" height="22"/><text class="lf-m lf-d lf-mu" x="350" y="390" text-anchor="middle" dominant-baseline="central">yes</text><rect class="lf-bg" x="382" y="349" width="29" height="22"/><text class="lf-m lf-d lf-mu" x="396" y="360" text-anchor="middle" dominant-baseline="central">no</text><rect class="lf-bg" x="672" y="229" width="36" height="22"/><text class="lf-m lf-d lf-mu" x="690" y="240" text-anchor="middle" dominant-baseline="central">yes</text><rect class="lf-bg" x="676" y="319" width="29" height="22"/><text class="lf-m lf-d lf-mu" x="690" y="330" text-anchor="middle" dominant-baseline="central">no</text></g>
+  <!-- questions: open stations -->
+  <g id="stations" stroke="var(--ink,#101214)" stroke-width="3" fill="var(--bg,#ffffff)"><circle cx="80" cy="240" r="11"/><circle cx="320" cy="120" r="11"/><circle cx="320" cy="360" r="11"/><circle cx="600" cy="240" r="11"/></g>
+  <g id="questions"><text class="lf-n" x="58" y="190">Need inbound</text><text class="lf-n" x="58" y="209">access?</text><text class="lf-m lf-d lf-mu" x="58" y="282">EIP · FIP · DNAT</text><text class="lf-n" x="282" y="160">ECMP across several</text><text class="lf-n" x="282" y="179">gateway instances?</text><text class="lf-n" x="282" y="301">Per-EIP QoS, Service</text><text class="lf-n" x="282" y="320">takeover or shared DNAT?</text><text class="lf-n" x="572" y="192">VLAN provider network</text><text class="lf-n" x="572" y="211">on the nodes?</text></g>
+  <!-- termini -->
+  <g id="egress-gateway"><rect class="lf-end lf-r0" x="763" y="43" width="34" height="34" rx="2" fill="var(--eg,#0b5f7a)"/><text class="lf-n" x="812" y="51" dominant-baseline="central">Egress gateway</text><text class="lf-m lf-d lf-mu" x="812" y="73" dominant-baseline="central">outbound · ECMP</text></g><g id="ovn-gateway"><rect class="lf-end lf-r1" x="763" y="223" width="34" height="34" rx="2" fill="#30ba78"/><text class="lf-n" x="812" y="231" dominant-baseline="central">OVN gateway</text><text class="lf-m lf-d lf-mu" x="812" y="253" dominant-baseline="central">OVN NAT rules</text></g><g id="nat-gateway"><rect class="lf-end lf-r2" x="763" y="403" width="34" height="34" rx="2" fill="#2c46d1"/><text class="lf-n" x="812" y="411" dominant-baseline="central">NAT gateway</text><text class="lf-m lf-d lf-mu" x="812" y="433" dominant-baseline="central">EIP · FIP · DNAT</text></g>
+  <!-- packets: one per route, moving along its path -->
+  <rect class="lf-dot lf-r0" x="-8" y="-8" width="16" height="16" rx="2" fill="var(--bg,#ffffff)" stroke="var(--eg,#0b5f7a)" stroke-width="4" style="offset-path:path('M80 240H160L280 120H320L380 60H780')"/>
+  <rect class="lf-dot lf-r1" x="-8" y="-8" width="16" height="16" rx="2" fill="var(--bg,#ffffff)" stroke="#30ba78" stroke-width="4" style="offset-path:path('M80 240H160L280 120H440L560 240H780')"/>
+  <rect class="lf-dot lf-r2" x="-8" y="-8" width="16" height="16" rx="2" fill="var(--bg,#ffffff)" stroke="#2c46d1" stroke-width="4" style="offset-path:path('M80 240H160L280 360H320L380 420H780')"/>
 </svg>

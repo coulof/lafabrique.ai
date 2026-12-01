@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" class="lf-diagram lf-rows" role="img">
-  <title>Three ways out of a Kube-OVN VPC, one line each from the OVN logical router to the external network: policy route to a NAT gateway pod (iptables or nftables) over macvlan; OVN NAT rules on a router port on the external subnet (gateway chassis with BFD failover, no extra pod) over the provider network; ECMP and BFD to 1 to N egress gateway pods doing SNAT only over the external subnet</title>
+  <title>Three ways out of a Kube-OVN VPC, one line each from the OVN logical router to the external network: policy route to a NAT gateway pod (iptables or nftables) over macvlan; OVN NAT rules on a router port on the external subnet (gateway chassis with BFD failover, no extra pod) over the provider network; ECMP and BFD to 1 to 10 egress gateway pods doing SNAT only over the external subnet</title>
   <style>
     .lf-rows{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21);--rt:light-dark(#d5e6ec,#173842)}
     .lf-rows text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
@@ -11,20 +11,34 @@
     .lf-rows .lf-bg{fill:var(--bg,#ffffff)}
     .lf-rows .lf-rt{fill:var(--rt,#d5e6ec)}
     .lf-rows .lf-hair{stroke:var(--ink,#101214);stroke-width:1}
+    /* motion: each way in turn, 9 s loop, one lane lit at a time */
+    .lf-rows .lf-lane{animation:lf-focus 9s linear infinite}
+    .lf-rows .lf-pkt{opacity:0;animation:lf-pkt 9s linear infinite}
+    .lf-rows .lf-podpkt{opacity:0;animation:lf-podpkt 3s linear infinite}
+    .lf-rows .lf-gwfill{fill:var(--bg,#ffffff);animation:lf-blink 9s linear infinite}
+    .lf-rows .lf-l1{animation-delay:-6s}
+    .lf-rows .lf-l2{animation-delay:-3s}
+    @keyframes lf-focus{0%,31%{opacity:1}35%,96%{opacity:.35}100%{opacity:1}}
+    @keyframes lf-pkt{0%,5%{opacity:0;transform:translateX(0)}7%{opacity:1;transform:translateX(0)}28%{opacity:1;transform:translateX(560px)}30%,100%{opacity:0;transform:translateX(560px)}}
+    @keyframes lf-podpkt{0%{opacity:1;transform:translateX(0)}16%{opacity:1;transform:translateX(52px)}18%,100%{opacity:0;transform:translateX(52px)}}
+    @keyframes lf-blink{0%,11%{fill:var(--bg,#ffffff)}12%,17%{fill:var(--c)}20%,100%{fill:var(--bg,#ffffff)}}
+    .lf-rows:hover .lf-lane{animation:none;opacity:1}
+    .lf-rows:hover .lf-pkt,.lf-rows:hover .lf-podpkt{animation:none;opacity:0}
+    .lf-rows:hover .lf-gwfill{animation:none}
+    @media (prefers-reduced-motion:reduce){.lf-rows *{animation:none!important}.lf-rows .lf-pkt,.lf-rows .lf-podpkt{opacity:0}.lf-rows .lf-gwfill{fill:var(--bg,#ffffff)}}
   </style>
   <!-- column heads, like a spec table -->
   <g id="heads"><text class="lf-m lf-d lf-mu" x="40" y="44" text-anchor="start">inside the VPC</text><text class="lf-m lf-d lf-mu" x="360" y="44" text-anchor="middle">steering</text><text class="lf-m lf-d lf-mu" x="470" y="44" text-anchor="start">gateway</text><text class="lf-m lf-d lf-mu" x="790" y="44" text-anchor="middle">uplink</text><text class="lf-m lf-d lf-mu" x="940" y="44" text-anchor="end">external network</text><path class="lf-hair" d="M20 58H940"/></g>
-  <!-- lines: one per way, from the router to the external network -->
-  <g id="lines" fill="none" stroke-width="5"><path d="M140 270H200" stroke="var(--ink,#101214)"/><path d="M300 130H880" stroke="#2c46d1"/><path d="M300 250H880" stroke="#30ba78"/><path d="M300 390H880" stroke="#0b5f7a"/></g>
-  <g id="steering"><rect class="lf-bg" x="308.2" y="119" width="103.6" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="130" text-anchor="middle" dominant-baseline="central">policy route</text><rect class="lf-bg" x="304.6" y="239" width="110.9" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="250" text-anchor="middle" dominant-baseline="central">OVN NAT rules</text><rect class="lf-bg" x="315.5" y="379" width="89.0" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="390" text-anchor="middle" dominant-baseline="central">ECMP + BFD</text></g>
-  <g id="uplinks"><rect class="lf-bg" x="756.5" y="119" width="67.1" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="130" text-anchor="middle" dominant-baseline="central">macvlan</text><rect class="lf-bg" x="723.6" y="239" width="132.8" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="250" text-anchor="middle" dominant-baseline="central">provider network</text><rect class="lf-bg" x="727.2" y="379" width="125.5" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="390" text-anchor="middle" dominant-baseline="central">external subnet</text></g>
-  <!-- pod and router -->
+  <!-- external network band (lanes end on it) -->
+  <rect class="lf-card" x="880" y="100" width="60" height="340" rx="2"/>
+  <!-- pod to router, with its packet -->
+  <path d="M140 270H200" stroke="var(--ink,#101214)" stroke-width="5"/>
   <g id="pod"><rect class="lf-card" x="40" y="240" width="100" height="60" rx="2"/><text class="lf-n" x="90" y="270" text-anchor="middle" dominant-baseline="central">Pod</text></g>
+  <rect class="lf-podpkt" x="140" y="264" width="12" height="12" rx="2" fill="var(--ink,#101214)"/>
+  <!-- one group per way: line, steering, gateway, uplink, terminus, packet -->
+  <g id="way-0" class="lf-lane lf-l0"><path d="M300 130H880" stroke="#2c46d1" stroke-width="5" fill="none"/><rect class="lf-bg" x="308.2" y="119" width="103.6" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="130" text-anchor="middle" dominant-baseline="central">policy route</text><rect class="lf-bg" x="756.5" y="119" width="67.1" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="130" text-anchor="middle" dominant-baseline="central">macvlan</text><rect class="lf-gwfill" x="470" y="118" width="24" height="24" rx="2" stroke="#2c46d1" stroke-width="4" style="--c:#2c46d1"/><text class="lf-n" x="510" y="110" dominant-baseline="central">NAT gateway pod</text><text class="lf-m lf-d lf-mu" x="510" y="152" dominant-baseline="central">iptables / nftables</text><rect x="885" y="115" width="30" height="30" rx="2" fill="#2c46d1"/><rect class="lf-pkt lf-l0" x="306" y="123" width="14" height="14" rx="2" fill="#2c46d1"/></g>
+  <g id="way-1" class="lf-lane lf-l1"><path d="M300 250H880" stroke="#30ba78" stroke-width="5" fill="none"/><rect class="lf-bg" x="304.6" y="239" width="110.9" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="250" text-anchor="middle" dominant-baseline="central">OVN NAT rules</text><rect class="lf-bg" x="723.6" y="239" width="132.8" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="250" text-anchor="middle" dominant-baseline="central">provider network</text><rect class="lf-gwfill" x="470" y="238" width="24" height="24" rx="2" stroke="#30ba78" stroke-width="4" style="--c:#30ba78"/><text class="lf-n" x="510" y="230" dominant-baseline="central">Router port on external subnet</text><text class="lf-m lf-d lf-mu" x="510" y="272" dominant-baseline="central">&lt;vpc&gt;-&lt;subnet&gt;</text><text class="lf-m lf-d lf-mu" x="510" y="289" dominant-baseline="central">gateway chassis + BFD failover</text><text class="lf-m lf-d lf-mu" x="510" y="306" dominant-baseline="central">no extra pod</text><rect x="885" y="235" width="30" height="30" rx="2" fill="#30ba78"/><rect class="lf-pkt lf-l1" x="306" y="243" width="14" height="14" rx="2" fill="#30ba78"/></g>
+  <g id="way-2" class="lf-lane lf-l2"><path d="M300 390H880" stroke="#0b5f7a" stroke-width="5" fill="none"/><rect class="lf-bg" x="315.5" y="379" width="89.0" height="22"/><text class="lf-m lf-d lf-mu" x="360" y="390" text-anchor="middle" dominant-baseline="central">ECMP + BFD</text><rect class="lf-bg" x="727.2" y="379" width="125.5" height="22"/><text class="lf-m lf-d lf-mu" x="790" y="390" text-anchor="middle" dominant-baseline="central">external subnet</text><rect class="lf-gwfill" x="470" y="378" width="24" height="24" rx="2" stroke="#0b5f7a" stroke-width="4" style="--c:#0b5f7a"/><text class="lf-n" x="510" y="370" dominant-baseline="central">Egress gateway pods</text><text class="lf-m lf-d lf-mu" x="510" y="412" dominant-baseline="central">replicas 1..10</text><text class="lf-m lf-d lf-mu" x="510" y="429" dominant-baseline="central">SNAT only</text><rect x="885" y="375" width="30" height="30" rx="2" fill="#0b5f7a"/><rect class="lf-pkt lf-l2" x="306" y="383" width="14" height="14" rx="2" fill="#0b5f7a"/></g>
+  <!-- router on top so lanes start from its edge -->
   <g id="router"><rect class="lf-rt" x="200" y="100" width="100" height="340" rx="2"/><text class="lf-n" x="250" y="260" text-anchor="middle" dominant-baseline="central">OVN</text><text class="lf-n" x="250" y="280" text-anchor="middle" dominant-baseline="central">logical router</text></g>
-  <!-- gateways: a station on each line, name and details beneath -->
-  <g id="gw-0"><rect x="470" y="118" width="24" height="24" rx="2" fill="var(--bg,#fff)" stroke="#2c46d1" stroke-width="4"/><text class="lf-n" x="510" y="110" dominant-baseline="central">NAT gateway pod</text><text class="lf-m lf-d lf-mu" x="510" y="152" dominant-baseline="central">iptables / nftables</text></g>
-  <g id="gw-1"><rect x="470" y="238" width="24" height="24" rx="2" fill="var(--bg,#fff)" stroke="#30ba78" stroke-width="4"/><text class="lf-n" x="510" y="230" dominant-baseline="central">Router port on external subnet</text><text class="lf-m lf-d lf-mu" x="510" y="272" dominant-baseline="central">&lt;vpc&gt;-&lt;subnet&gt;</text><text class="lf-m lf-d lf-mu" x="510" y="289" dominant-baseline="central">gateway chassis + BFD failover</text><text class="lf-m lf-d lf-mu" x="510" y="306" dominant-baseline="central">no extra pod</text></g>
-  <g id="gw-2"><rect x="470" y="378" width="24" height="24" rx="2" fill="var(--bg,#fff)" stroke="#0b5f7a" stroke-width="4"/><text class="lf-n" x="510" y="370" dominant-baseline="central">Egress gateway pods</text><text class="lf-m lf-d lf-mu" x="510" y="412" dominant-baseline="central">replicas 1..N</text><text class="lf-m lf-d lf-mu" x="510" y="429" dominant-baseline="central">SNAT only</text></g>
-  <!-- external network: one band, each line ends on it in its colour -->
-  <g id="external"><rect class="lf-card" x="880" y="100" width="60" height="340" rx="2"/><rect x="885" y="115" width="30" height="30" rx="2" fill="#2c46d1"/><rect x="885" y="235" width="30" height="30" rx="2" fill="#30ba78"/><rect x="885" y="375" width="30" height="30" rx="2" fill="#0b5f7a"/></g>
 </svg>
