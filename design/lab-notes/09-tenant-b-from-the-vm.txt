@@ -1,0 +1,19 @@
+# Tenant B, from inside vm-tenant-b (192.168.56.50), via a jump pod on the tenant subnet
+# (virtctl port-forward cannot reach the overlay address; tenant A and C guests drop ssh and ICMP, no console output)
+
+## Off-link destination 10.144.102.15 (curl :8080), capture in the NAT gateway pod, same SYN (seq 1731740295)
+# net1 (tenant side):
+  10:26:17.744784 IP 192.168.56.50.40640 > 10.144.102.15.8080: Flags [S], seq 1731740295, win 65280, options [mss 1360,sackOK,TS val 307412448 ecr 0,nop,wscale 8], length 0
+# net2 (transit side), after the iptables SNAT:
+  10:26:17.744803 IP 10.144.124.20.35735 > 10.144.102.15.8080: Flags [S], seq 1731740295, win 65280, options [mss 1360,sackOK,TS val 307412448 ecr 0,nop,wscale 8], length 0
+
+## Destination on the transit subnet itself (10.144.124.22, listener pod), capture on the listener
+10:28:59.518211 IP 192.168.56.50 > 10.144.124.22: ICMP echo request, id 23852, seq 1, length 64
+10:29:03.551706 IP 192.168.56.50.56018 > 10.144.124.22.8080: Flags [S], seq 293138470
+# source NOT translated: the router's connected route to the transit /27 (priority 222 in lr_in_ip_routing)
+# wins over the policySrc route (priority 5), so the NAT gateway is bypassed. ovn-trace confirms it.
+
+## Consequences
+ping 10.144.124.30 (firewall)  : 100% loss from the VM, 0% from the gateway pod
+ping 8.8.8.8                   : 0% loss through the NAT gateway
+getent hosts suse.com          : DNS FAIL after 20 s, DHCP hands out dns_server=10.144.124.30 (on the transit subnet)

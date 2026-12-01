@@ -98,7 +98,7 @@ A `ProviderNetwork` on the host NIC, an untagged `Vlan`, and a `Subnet` named `e
 apiVersion: kubeovn.io/v1
 kind: ProviderNetwork
 metadata:
-  name: pn-transit
+  name: external
 spec:
   defaultInterface: enp2s0           # Ensure this matches the physical/virtio NIC on your Harvester nodes
 
@@ -107,10 +107,10 @@ spec:
 apiVersion: kubeovn.io/v1
 kind: Vlan
 metadata:
-  name: vlan0-transit
+  name: vlan0-external
 spec:
   id: 0                              # 0 for untagged, or specify a VLAN ID
-  provider: pn-transit
+  provider: external
 
 ---
 # 3. Define the underlay transit Subnet
@@ -121,7 +121,7 @@ metadata:
 spec:
   protocol: IPv4
   provider: external.default.ovn
-  vlan: vlan0-transit
+  vlan: vlan0-external
   cidrBlock: 10.144.124.0/27         # Replace with your transit subnet CIDR
   gateway: 10.144.124.30             # Upstream firewall IP
   excludeIps:
@@ -390,9 +390,17 @@ spec:
   internalPort: "22"
 ```
 
-> [!WARNING] Two traps in this manifest
+> [!WARNING] Three traps in this manifest
 > * The NAT gateway pod takes `.18` on the external subnet, so the EIP must use another address (`.20` here).
 > * The `policySrc` route must be a `/32` for the VM, not the subnet `/28`. Kube-OVN already installs a `policySrc` route from the subnet CIDR to the subnet gateway, and a `/28` here fights with it : the next hop flips between `.49` and `.62`.
+> * **Destinations on the transit subnet bypass the gateway.** The router has a connected route to the transit CIDR that wins over the `policySrc` route, so the VM reaches `10.144.124.x` with its own address, untranslated. That includes the upstream firewall: from the VM, `ping 10.144.124.30` loses every packet, while `ping 8.8.8.8` works. The DHCP option `dns_server=10.144.124.30` above is therefore a trap for this tenant: name resolution timed out after 20 s. Hand this VM a resolver outside the transit subnet.
+
+From inside the VM, a capture in the gateway pod shows the translation. The same SYN enters on the tenant side from `192.168.56.50` and leaves on the transit side from the EIP:
+
+```text
+net1  192.168.56.50.40640 > 10.144.102.15.8080: Flags [S], seq 1731740295
+net2  10.144.124.20.35735 > 10.144.102.15.8080: Flags [S], seq 1731740295
+```
 
 ### Step 4 : Tenant C, VPC Egress Gateway
 
@@ -506,7 +514,7 @@ spec:
 >   ```
 >
 >   Kube-OVN renders the Deployment again after any change to the `VpcEgressGateway`, so apply the patch again after each change.
-> * **The router port needs a fixed address.** Without the `OvnEip` above it took `10.144.124.16`, which tenant A uses for its NAT IP.
+> * **Pin the router port address, or create the NAT IPs first.** Kube-OVN creates the router port's `OvnEip` itself and gives it the lowest free address of the transit subnet. On tenant C it took `10.144.124.16`, which tenant A uses for its NAT IP. Create the `lrp` `OvnEip` yourself to choose the address.
 > * **The gateway pod takes the first free address of the tenant subnet.** It got `192.168.56.66`, the static address of the VM, and the VM failed with `AddressConflict`. Start the VM first, or keep its address out of the way.
 
 #### What the outside sees
@@ -546,6 +554,20 @@ The router policy now has two next hops, tagged `bfd`, and a lower-priority `dro
 29090  ip4.src == $VEG.4352ff7237d4.ipv4  drop
 ```
 
+Each gateway pod has a BFD session with the router, `up` here:
+
+```bash
+kubectl ko nbctl --columns=dst_ip,status,min_rx,min_tx,detect_mult list bfd
+```
+
+```text
+dst_ip              : "192.168.56.71"
+status              : up
+min_rx              : 1000
+min_tx              : 1000
+detect_mult         : 3
+```
+
 Two details cost me time. Remove any `internalIPs` you pinned before: the controller refuses a list shorter than `replicas` (`internal IPs count 1 is less than replicas 2`). And apply the multus patch again, since the Deployment is rendered anew.
 
 #### Failover test
@@ -558,20 +580,6 @@ kubectl exec -n tenant-c <active-pod> -c bfdd -- sh -c \
 ```
 
 BFD marked the peer `down` about 2 s later. The ping lost **18 packets, 3.6 s of outage**, then the second gateway carried the flow. That matches `multiplier × minRX` with the defaults (3 × 1000 ms) plus the time to reprogram the route. Lower both values to shorten it.
-
-{{< details title="Verification commands" >}}
-
-```bash
-kubectl get veg -n tenant-c -o wide
-kubectl ko nbctl lr-nat-list vpc-tenant-a
-kubectl ko nbctl lr-lb-list vpc-tenant-a
-kubectl ko nbctl lr-route-list vpc-tenant-b
-kubectl ko nbctl lr-policy-list vpc-tenant-c
-kubectl exec -n kube-system vpc-nat-gw-gw-tenant-b-0 -- iptables-legacy -t nat -S
-kubectl exec -n tenant-c deploy/gw-tenant-c -c gateway -- iptables -t nat -S
-```
-
-{{< /details >}}
 
 ## Where the NAT lives
 
