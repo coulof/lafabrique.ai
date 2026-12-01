@@ -1,0 +1,24 @@
+$ kubectl get veg -n tenant-c -o wide
+NAME          VPC            REPLICAS   BFD ENABLED   EXTERNAL SUBNET   PHASE       READY   INTERNAL IPS                        EXTERNAL IPS                        WORKING NODES       AGE
+gw-tenant-c   vpc-tenant-c   2          true          external          Completed   true    ["192.168.56.71","192.168.56.70"]   ["10.144.124.19","10.144.124.22"]   ["hv-02","hv-04"]   18h
+
+$ kubectl ko nbctl lr-policy-list vpc-tenant-c
+Routing Policies
+     31000                        ip4.dst == 192.168.56.64/28           allow
+     29100                  ip4.src == $VEG.4352ff7237d4.ipv4         reroute             192.168.56.70, 192.168.56.71               bfd
+     29100                   ip4.src == $VEG.4352ff7237d4_ip4         reroute             192.168.56.70, 192.168.56.71               bfd
+     29090                  ip4.src == $VEG.4352ff7237d4.ipv4            drop
+     29090                   ip4.src == $VEG.4352ff7237d4_ip4            drop
+
+$ kubectl ko nbctl --columns=dst_ip,status,min_rx,min_tx,detect_mult list bfd
+dst_ip              : "192.168.56.71"
+status              : up
+min_rx              : 1000
+min_tx              : 1000
+detect_mult         : 3
+
+dst_ip              : "192.168.56.70"
+status              : up
+min_rx              : 1000
+min_tx              : 1000
+detect_mult         : 3

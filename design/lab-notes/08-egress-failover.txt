@@ -1,0 +1,20 @@
+# Tenant C, 2 replicas with BFD (defaults: minRX 1000, minTX 1000, multiplier 3)
+# probe pod 192.168.56.68 pings the upstream firewall 10.144.124.30 every 0.2 s for 50 s.
+# Failure injected in the active gateway pod (192.168.56.74):
+#   iptables -I FORWARD -j DROP ; iptables -I OUTPUT -p udp --dport 3784 -j DROP
+
+$ kubectl ko nbctl --columns=dst_ip,status list bfd     # 1 s after the injection
+192.168.56.71  up
+192.168.56.74  up
+$ ...                                                    # 2 s after
+192.168.56.71  up
+192.168.56.74  down
+
+--- 10.144.124.30 ping statistics ---
+250 packets transmitted, 232 received, 7.2% packet loss
+gap: seq 32 to 49 lost 18 (18 x 0.2 s = 3.6 s), 3.95 s between the two replies around the gap
+
+# Controls, 0 lost packets in 250 each:
+#  - kubectl delete pod (graceful) on the active and on the idle gateway pod
+#  - kubectl delete pod --grace-period=0 --force on the active pod
+# The controller removes the next hop when the pod disappears, so BFD is not exercised.

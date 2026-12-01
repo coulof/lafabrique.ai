@@ -396,7 +396,7 @@ spec:
 
 ### Step 4 : Tenant C, VPC Egress Gateway
 
-`VpcEgressGateway` with `internalSubnet`, `externalSubnet` and a `snat: true` policy. Kube-OVN creates the logical router policy itself. TODO: source IP seen from outside, then `replicas: 2` with BFD and a failover test.
+`VpcEgressGateway` with `internalSubnet`, `externalSubnet` and a `snat: true` policy. Kube-OVN creates the logical router policy itself.
 
 {{< diagram "kube-ovn-vpc-ns-egw" "Tenant C, VPC Egress Gateway: an automatic policy on the logical router reroutes outbound traffic to the gateway pods, which SNAT it. There is no inbound path" >}}
 
@@ -497,7 +497,7 @@ spec:
   #   enabled: true                  # Enable BFD probe (3 s with defaults, tune minRX/multiplier for under 1 s); requires vpc.spec.bfdPort
 ```
 
-> [!WARNING] Three traps with this setup
+> [!WARNING] Three gotchas with this setup
 > * **The gateway pod does not join the tenant subnet.** Its `eth0` stays on the pod network and the init container fails with `Nexthop has invalid gateway`. Annotate the Deployment so the tenant network becomes its default interface, as in [my egress IP post]({{< relref "2026-03-26-egress-ip-harvester.md" >}}) :
 >
 >   ```bash
@@ -508,6 +508,56 @@ spec:
 >   Kube-OVN renders the Deployment again after any change to the `VpcEgressGateway`, so apply the patch again after each change.
 > * **The router port needs a fixed address.** Without the `OvnEip` above it took `10.144.124.16`, which tenant A uses for its NAT IP.
 > * **The gateway pod takes the first free address of the tenant subnet.** It got `192.168.56.66`, the static address of the VM, and the VM failed with `AddressConflict`. Start the VM first, or keep its address out of the way.
+
+#### What the outside sees
+
+A listener on the transit subnet, at `10.144.124.22`, records the source of the packets that reach it. A pod on the tenant subnet (`192.168.56.68`) pings it and fetches a page:
+
+```text
+10.144.124.19 > 10.144.124.22: ICMP echo request, id 59196, seq 1, length 64
+10.144.124.19.23540 > 10.144.124.22.8080: Flags [S], seq 691758419, length 0
+```
+
+The source is the egress IP, `10.144.124.19`. The tenant address never leaves the gateway pod.
+
+#### Two replicas and BFD
+
+One pod is a single point of failure. Raise `replicas` to 2 and enable BFD, with one external IP per replica:
+
+```yaml
+# VPC
+bfdPort:
+  enabled: true
+  ip: 10.255.255.255             # any address outside the tenant subnet
+---
+# VpcEgressGateway
+replicas: 2
+externalIPs:
+- 10.144.124.19
+- 10.144.124.22
+bfd:
+  enabled: true
+```
+
+The router policy now has two next hops, tagged `bfd`, and a lower-priority `drop` policy for the same sources:
+
+```text
+29100  ip4.src == $VEG.4352ff7237d4.ipv4  reroute  192.168.56.70, 192.168.56.71  bfd
+29090  ip4.src == $VEG.4352ff7237d4.ipv4  drop
+```
+
+Two details cost me time. Remove any `internalIPs` you pinned before: the controller refuses a list shorter than `replicas` (`internal IPs count 1 is less than replicas 2`). And apply the multus patch again, since the Deployment is rendered anew.
+
+#### Failover test
+
+A pod pings the upstream firewall every 0.2 s while I break the active gateway. Deleting the pod proved nothing: graceful or forced, it lost **0 of 250** pings, because the controller removes the next hop as soon as the pod object disappears. BFD only matters when the pod stays but stops forwarding, so I dropped forwarding and the BFD hellos inside the pod:
+
+```bash
+kubectl exec -n tenant-c <active-pod> -c bfdd -- sh -c \
+  'iptables -I FORWARD -j DROP; iptables -I OUTPUT -p udp --dport 3784 -j DROP'
+```
+
+BFD marked the peer `down` about 2 s later. The ping lost **18 packets, 3.6 s of outage**, then the second gateway carried the flow. That matches `multiplier × minRX` with the defaults (3 × 1000 ms) plus the time to reprogram the route. Lower both values to shorten it.
 
 {{< details title="Verification commands" >}}
 
