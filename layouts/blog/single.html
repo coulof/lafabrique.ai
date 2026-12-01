@@ -20,7 +20,8 @@
 <section class="band" aria-label="Post" data-pagefind-ignore>
   <div class="tl"><span class="no">No. {{ $m.no }}</span><span class="fam mk">{{ $m.fam.en }}{{ if ne $m.fam.en $m.fam.fr }}<br>{{ $m.fam.fr }}{{ end }}</span></div>
   <div class="pic">{{ partial "pictogram.html" (dict "fam" $m.fam "rot" $m.rot "n" $m.n) }}</div>
-  <h1>{{ $m.title }}</h1>
+  {{- /* The old Material site gave the title the id of its slug, so links to /blog/x/#<title-slug> kept working; skip it when a heading in the body already has it. */ -}}
+  {{ $hid := partial "anchor.html" $m.title }}<h1{{ if not (.Fragments.Identifiers.Contains $hid) }} id="{{ $hid }}"{{ end }}>{{ $m.title }}</h1>
   {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
   {{ partial "strip.html" (dict "m" $m "page" .) }}
 </section>

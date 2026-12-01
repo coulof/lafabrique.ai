@@ -126,6 +126,8 @@ Hand-drawn diagrams (Excalidraw or by hand) go in `assets/diagrams/drawn/<name>.
 
 Store in `static/assets/images/<post-directory>/` and reference as `/assets/images/<post-directory>/file.png`.
 
+Some files there are referenced by no post on purpose: they keep URLs of the old MkDocs site working for links from other sites (for example `kvovn-topo/*.svg`, `bgp-harvester/*.png`, `favicon.*`). Do not delete them as orphans.
+
 ### Writing style
 
 - American English
