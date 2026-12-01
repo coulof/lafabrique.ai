@@ -4,7 +4,7 @@ title = "lafabrique.ai"
 enableEmoji = true
 enableRobotsTXT = false
 summaryLength = 0
-ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$']
+ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$', '\.ns\.yaml$']
 
 [params]
   description = "Kubernetes, storage, networking and AI, written up as products in a range."

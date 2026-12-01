@@ -1,0 +1,32 @@
+id: natgw
+file: kube-ovn-vpc-ns-natgw.svg
+title: "Kube-OVN VPC, tenant-b through a VPC NAT gateway pod. The pod vpc-nat-gw-gw-tenant-b-0 has net2 on the transit VLAN 10.144.124.0/27 with EIP 10.144.124.20, and net1 192.168.56.62 on subnet-tenant-b 192.168.56.48/28. Ingress SSH from the client 10.144.124.30 to 10.144.124.20:2222 is DNATed by iptables to vm-tenant-b 192.168.56.50:22. Egress from the VM follows a policySrc route on the logical router vpc-tenant-b to the pod, which SNATs it to 10.144.124.20."
+height: 880
+transit: "Transit VLAN · 10.144.124.0/27"
+vpc: {label: "VPC · vpc-tenant-b", height: 610}
+links: [[110, 150], [190, 282], [418, 470], [570, 620], [690, 740]]
+blocks:
+  - {id: client, y: 40, h: 70, fill: card, lines: [["Client / upstream firewall", n], ["10.144.124.30", m]]}
+  - {id: natgw, y: 300, h: 100, fill: "#2c46d1", on: "#ffffff", lines: [["VPC NAT Gateway pod", n], ["vpc-nat-gw-gw-tenant-b-0", m], ["iptables SNAT + DNAT", m]]}
+  - {id: net2, x: 360, w: 240, y: 282, h: 30, lines: [["net2 · EIP 10.144.124.20", m]]}
+  - {id: net1, x: 360, w: 240, y: 388, h: 30, lines: [["net1 · 192.168.56.62", m]]}
+  - {id: router, y: 470, h: 100, lines: [["Logical router", n], ["vpc-tenant-b", m], ["policySrc 192.168.56.50/32 → .62", m]]}
+  - {id: switch, y: 620, h: 70, lines: [["Logical switch · subnet-tenant-b", n], ["192.168.56.48/28 · gw .49", m]]}
+  - {id: vm, y: 740, h: 70, lines: [["vm-tenant-b", n], ["192.168.56.50", m]]}
+flows:
+  - id: ingress
+    side: left
+    color: "#30ba78"
+    end_y: 775
+    name: Ingress
+    sub: SSH
+    stations: [{y: 350, label: DNAT, kind: rewrite}]
+    headers: [{y: 212, text: "dst 10.144.124.20:2222"}, {y: 436, text: "dst 192.168.56.50:22", after: true}]
+  - id: egress
+    side: right
+    color: "#2c46d1"
+    end_y: 775
+    name: Egress
+    sub: VM-initiated
+    stations: [{y: 350, label: SNAT, kind: rewrite}, {y: 520, label: policySrc, sub: "next hop .62", kind: policy}]
+    headers: [{y: 436, text: "src 192.168.56.48/28"}, {y: 212, text: "src 10.144.124.20", after: true}]

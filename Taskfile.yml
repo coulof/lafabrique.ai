@@ -34,7 +34,7 @@ tasks:
       - hugo server -D --bind 0.0.0.0
 
   diagrams:
-    desc: Regenerate every content/**/*.diagram.yaml into assets/diagrams/generated/*.svg
+    desc: Regenerate content/**/*.diagram.yaml (lfdiagram) and *.ns.yaml (lfns) into assets/diagrams/generated/*.svg
     deps: [setup]
     cmds:
       - mkdir -p assets/diagrams/generated
@@ -43,6 +43,9 @@ tasks:
           n=$(basename "$f" .diagram.yaml)
           {{.PYTHON}} tools/lfdiagram.py "$f" > "assets/diagrams/generated/$n.svg"
           echo "assets/diagrams/generated/$n.svg"
+        done
+        for f in $(find content -name '*.ns.yaml'); do
+          {{.PYTHON}} tools/lfns.py "$f" --out assets/diagrams/generated
         done
 
   build:

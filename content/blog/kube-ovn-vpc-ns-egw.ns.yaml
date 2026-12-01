@@ -1,0 +1,31 @@
+id: egw
+file: kube-ovn-vpc-ns-egw.svg
+title: "Kube-OVN VPC, tenant-c through a VPC Egress Gateway. The Deployment gw-tenant-c runs one or more pods with ECMP, net1 on the transit VLAN 10.144.124.0/27 with 10.144.124.19 and eth0 on subnet-tenant-c 192.168.56.64/28. The logical router vpc-tenant-c reroutes traffic with ip4.src in 192.168.56.64/28 to the pods, which SNAT it to 10.144.124.19. Inbound DNAT is not supported."
+height: 880
+transit: "Transit VLAN · 10.144.124.0/27"
+vpc: {label: "VPC · vpc-tenant-c", height: 610}
+links: [[110, 150], [190, 282], [418, 470], [570, 620], [690, 740]]
+blocks:
+  - {id: client, y: 40, h: 70, fill: card, lines: [["Client / upstream firewall", n], ["10.144.124.30", m]]}
+  - {id: egw, y: 300, h: 100, fill: "#0b5f7a", on: "#ffffff", lines: [["VPC Egress Gateway pods", n], ["Deployment gw-tenant-c", m], ["ECMP · replicas 1..N · SNAT only", m]]}
+  - {id: net1, x: 360, w: 240, y: 282, h: 30, lines: [["net1 · external 10.144.124.19", m]]}
+  - {id: eth0, x: 360, w: 240, y: 388, h: 30, lines: [["eth0 · internal subnet", m]]}
+  - {id: router, y: 470, h: 100, lines: [["Logical router", n], ["vpc-tenant-c", m], ["policy reroute to the gateway pods", m]]}
+  - {id: switch, y: 620, h: 70, lines: [["Logical switch · subnet-tenant-c", n], ["192.168.56.64/28 · gw .65", m]]}
+  - {id: vm, y: 740, h: 70, lines: [["vm-tenant-c", n], ["192.168.56.66", m]]}
+flows:
+  - id: ingress
+    side: left
+    disabled: true
+    end_y: 775
+    name: Ingress
+    sub: not supported
+    stations: [{y: 350, label: no DNAT, sub: outbound only, kind: none}]
+  - id: egress
+    side: right
+    color: "#2c46d1"
+    end_y: 775
+    name: Egress
+    sub: VM-initiated
+    stations: [{y: 350, label: SNAT, kind: rewrite}, {y: 520, label: lr-policy, sub: "ip4.src == subnet", kind: policy}]
+    headers: [{y: 436, text: "src 192.168.56.64/28"}, {y: 212, text: "src 10.144.124.19", after: true}]

@@ -38,7 +38,7 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 ├── content/
 │   ├── _index.md              # home (layout: layouts/_default/home.html)
 │   ├── blog/                  # posts: YYYY-MM-DD-slug.md, URL is /blog/<slug>/
-│   │   └── *.diagram.yaml     # diagram specs, next to the post that uses them
+│   │   └── *.diagram.yaml, *.ns.yaml   # diagram specs, next to the post that uses them
 │   └── family/_content.gotmpl # generates /family/<key>/ pages from data/families.yaml
 ├── data/
 │   ├── families.yaml          # the seven families: colours, labels, categories, pictograms
@@ -51,6 +51,7 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 ├── static/                    # fonts, favicon, robots.txt, _redirects, assets/images/<post>/
 ├── tools/
 │   ├── lfdiagram.py           # YAML spec to SVG (style A diagrams)
+│   ├── lfns.py                # YAML spec to animated north/south flow SVG (one tenant, one figure)
 │   ├── mkdocs2hugo.py         # one-shot MkDocs to Hugo post converter (see below)
 │   ├── check-links.py         # internal links and anchors of a built site
 │   ├── url-parity.py          # live sitemap vs build comparison
@@ -116,6 +117,8 @@ External links open in a new tab and get a `↗` marker automatically; do not ad
 ### Diagrams
 
 Write `content/blog/<name>.diagram.yaml` (see `content/blog/kube-ovn-gateways.diagram.yaml`), run `task diagrams` (also part of `task build` and `task serve`), commit the generated `assets/diagrams/generated/<name>.svg`.
+
+North/south flow figures (a client, a gateway, a router, a VM, with the packet rewritten on the way) use `tools/lfns.py` instead: write `content/blog/<name>.ns.yaml` (see `kube-ovn-vpc-ns-nat.ns.yaml`; `file:` names the output) and run `task diagrams`.
 
 Hand-drawn diagrams (Excalidraw or by hand) go in `assets/diagrams/drawn/<name>.svg` and use the same `{{< diagram "name" "Caption" >}}` shortcode. Use CSS variables with hex fallbacks (see an existing file) so they follow dark mode. Names must be unique across `drawn/` and `generated/`. Keep editable sources and old versions in `design/diagram-sources/`, never in `static/`.
 

@@ -1,0 +1,30 @@
+id: nsnat
+file: kube-ovn-vpc-ns-nat.svg
+title: "Kube-OVN VPC, tenant-a north/south NAT. NAT IP 10.144.124.16 on logical router vpc-tenant-a (LRP 10.144.124.17) on transit VLAN 10.144.124.0/27. Ingress SSH from the client 10.144.124.30 to 10.144.124.16:2222 is DNATed to vm-tenant-a 192.168.56.34:22. Egress from subnet-tenant-a 192.168.56.32/28 is SNATed to 10.144.124.16."
+height: 720
+transit: "Transit VLAN · 10.144.124.0/27"
+vpc: {label: "VPC · vpc-tenant-a", height: 460}
+links: [[110, 150], [190, 268], [410, 460], [530, 580]]
+blocks:
+  - {id: client, y: 40, h: 70, fill: card, lines: [["Client / upstream firewall", n], ["10.144.124.30", m]]}
+  - {id: router, y: 282, h: 128, fill: "#30ba78", on: "#ffffff", lines: [["Logical router", n], ["vpc-tenant-a", m], ["NAT IP 10.144.124.16", m]]}
+  - {id: lrp, x: 380, w: 200, y: 264, h: 30, lines: [["LRP · 10.144.124.17", m]]}
+  - {id: switch, y: 460, h: 70, lines: [["Logical switch · subnet-tenant-a", n], ["192.168.56.32/28 · gw .33", m]]}
+  - {id: vm, y: 580, h: 70, lines: [["vm-tenant-a", n], ["192.168.56.34", m]]}
+flows:
+  - id: ingress
+    side: left
+    color: "#30ba78"
+    end_y: 615
+    name: Ingress
+    sub: SSH
+    stations: [{y: 346, label: DNAT, kind: rewrite}]
+    headers: [{y: 212, text: "dst 10.144.124.16:2222"}, {y: 436, text: "dst 192.168.56.34:22", after: true}]
+  - id: egress
+    side: right
+    color: "#2c46d1"
+    end_y: 615
+    name: Egress
+    sub: VM-initiated
+    stations: [{y: 346, label: SNAT, kind: rewrite}]
+    headers: [{y: 436, text: "src 192.168.56.32/28"}, {y: 212, text: "src 10.144.124.16", after: true}]
