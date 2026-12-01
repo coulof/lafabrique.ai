@@ -84,9 +84,8 @@ Variants :
 
 ### Links
 - HTTPS only, descriptive link text (no "click here")
-- External links : `{target="_blank"}`
-- Brand icon after the link when one exists (`:simple-github:`, `:simple-dell:`, `:simple-suse:`, `:simple-redhat:`, `:simple-youtube:`). When a brand icon is used, drop `:material-open-in-new:`. Use `:material-open-in-new:` only for generic externals
-- Internal links use relative paths to the `.md` file
+- External links open in a new tab and get a `↗` marker automatically (link render hook). Do not add `{target="_blank"}` or icons
+- Internal links use `{{< relref "YYYY-MM-DD-slug.md" >}}`
 - Check for broken links regularly
 
 ## SEO & Readability

@@ -1,3 +1,5 @@
+> **Done (2026-11).** The migration is complete and the MkDocs sources are removed. Kept for history; the current rules are in `README.md`, `.ai/CLAUDE.md` and `design/VISUAL_IDENTITY.md`.
+
 # Brief: migrate lafabrique.ai from MkDocs Material to Hugo
 
 You are migrating the personal blog at https://lafabrique.ai (repo `coulof/lafabrique.ai`) from MkDocs Material to Hugo, and applying a new visual identity at the same time.

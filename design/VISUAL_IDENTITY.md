@@ -126,6 +126,8 @@ Order is fixed everywhere: **No. · Family (EN / FR) · Date · Read · Tags**.
 - Date: `DD.MM.YYYY`.
 - Read: Hugo `.ReadingTime` + ` min`.
 
+The Tag is the sub-topic when a post sets `subtopic:` (for example Kube-OVN), otherwise the first category that is not the family. `data/subtopics.yaml` can also file a sub-topic under a second family, so the post is listed and counted under both topics.
+
 ### Package (post card)
 Solid family field, family text colour. Top row: number left, family EN/FR right (Geist Mono). Pictogram in the middle. Title at the bottom, then the marking strip on a `currentColor` rule (Date, Read, Tag). Min height 360px; the featured card spans 6 columns × 2 rows.
 
@@ -164,7 +166,7 @@ Family tint background, 3px family-colour top rule, label (`Note`, `Warning`) in
 No vertical rules, no zebra. Header in Geist Mono 12px over a 1px ink rule; rows on hairlines. First column in `--mute`.
 
 ### Figures and video
-Full article width, 3px corners. Caption below on a hairline: `Fig. N` / `Film N` (Geist Mono) then the caption text in `--mute`. Video uses a poster frame; `controls` unless it is a short looping intro.
+Full article width, 3px corners. Caption below on a hairline: `Fig. N` / `Film N` (Geist Mono) then the caption text in `--mute`. Video uses a poster frame; `controls` unless it is a short looping intro. Numbers are CSS counters over the page (`Fig.` for images and diagrams, `Film` for videos), so figures count in reading order. Images and inlined diagrams open in a lightbox (native `<dialog>`: click or Enter to open, Esc to close); an image wrapped in a link is left alone.
 
 ### Search (Find)
 Pagefind index; results styled as index rows. `/` shortcut. A command-style interface (see `reference/terminal-homepage.html`) is a possible later enhancement, not part of the migration.

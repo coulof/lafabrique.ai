@@ -1,3 +1,5 @@
+> **Historical.** Scan of the MkDocs-era `docs/assets/images` (2026-11-30). Images now live in `static/assets/images/`, diagrams in `assets/diagrams/`.
+
 # Diagram inventory — docs/assets/images
 
 Scanned 2026-11-30 on `main` (commit 55149b3). 158 files: 129 PNG, 11 MP4, 8 GIF, 4 SVG, 2 JPG, 1 WebM, 1 PDF, 1 `.excalidraw`.

@@ -52,10 +52,12 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 ├── tools/
 │   ├── lfdiagram.py           # YAML spec to SVG (style A diagrams)
 │   ├── mkdocs2hugo.py         # one-shot MkDocs to Hugo post converter (see below)
+│   ├── check-links.py         # internal links and anchors of a built site
 │   ├── url-parity.py          # live sitemap vs build comparison
 │   └── url-parity.txt         # last parity report
-├── design/                    # design handoff: identity spec, reference prototypes
-│   └── diagram-sources/       # editable sources and superseded diagrams (not published)
+├── design/                    # identity spec, reference prototypes (never published)
+│   ├── diagram-sources/       # editable sources and superseded diagrams
+│   └── lab-notes/             # raw lab output behind the Kube-OVN posts
 └── .ai/                       # AI assistant guidelines
 ```
 

@@ -1,11 +1,12 @@
-# lafabrique.ai — handoff package
+# lafabrique.ai: design
 
-- `MIGRATION.md` — brief for the agent running the MkDocs → Hugo migration.
-- `VISUAL_IDENTITY.md` — design spec for the new site (source of truth).
-- `DIAGRAM_INVENTORY.md` — which diagrams have sources, which are PNG only, and orphaned images.
-- `reference/` — approved prototypes; open the .html files in a browser.
-  - `range.html` homepage · `post.html` full post · `diagram-studies.html` diagram styles · `type-specimen.html` type choice · `terminal-homepage.html` later idea, out of scope.
-  - `post.html` expects the SL Micro videos in `reference/assets/`; copy them from `docs/assets/images/suc-sle-micro/` to see them play.
-- `tools/` — `lfdiagram.py` (diagram generator) + `kubeovn-gateways.yaml` example, `convert_post_prototype.py` (one-post converter used for the prototype), `excalidraw2svg.py` (first converter, superseded by lfdiagram).
+- `VISUAL_IDENTITY.md`: design spec of the site. Source of truth for every template and style decision.
+- `MIGRATION.md`: brief of the MkDocs to Hugo migration (done, kept for history).
+- `DIAGRAM_INVENTORY.md`: scan of the old image tree (historical).
+- `reference/`: approved prototypes; open the `.html` files in a browser.
+  - `range.html` homepage, `post.html` full post, `diagram-studies.html` diagram styles, `type-specimen.html` type choice, `terminal-homepage.html` a later idea, out of scope.
+  - `post.html` expects the SL Micro videos in `reference/assets/`; they are not in the repo anymore (see git history of `docs/assets/images/suc-sle-micro/`).
+- `diagram-sources/`: editable sources and superseded diagrams, not published.
+- `lab-notes/`: raw output and notes from the Kube-OVN lab behind the two Kube-OVN VPC posts.
 
-Suggested place in the repo: `design/` (outside Hugo's content tree).
+This folder sits outside Hugo's content tree and is never published.
