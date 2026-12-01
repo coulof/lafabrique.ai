@@ -1,0 +1,17 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Hugo fingerprints the CSS and JS file names (main.min.<hash>.css), so a changed file gets a new URL
+# and the old one can be cached for good. HTML, the search index and everything not listed here keep
+# the Pages default (revalidate on every visit).
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Not fingerprinted, but they change rarely: one month.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/assets/*
+  Cache-Control: public, max-age=2592000
