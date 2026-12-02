@@ -49,7 +49,7 @@ ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$', '\.ns\.yaml$']
 
 [[menus.main]]
   name = "Chat my Resume"
-  url = "https://huggingface.co/spaces/bauagonzo/chat-my-resume"
+  url = "https://chat-my-resume.lafabrique.ai"
   weight = 20
 
 [[menus.footer]]
