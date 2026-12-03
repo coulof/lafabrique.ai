@@ -43,12 +43,12 @@ ignoreFiles = ['\.DS_Store$', '\.diagram\.yaml$', '\.ns\.yaml$']
   keepWhitespace = true
 
 [[menus.main]]
-  name = "kvtools"
+  name = "KVTools"
   url = "https://kvtools.lafabrique.ai/"
   weight = 10
 
 [[menus.main]]
-  name = "Chat my Resume"
+  name = "Chat my resume"
   url = "https://chat-my-resume.lafabrique.ai"
   weight = 20
 
