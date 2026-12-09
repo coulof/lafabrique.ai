@@ -1,7 +1,18 @@
 # la fabrique — visual identity
 
-Status: approved direction, 2026-11-30. Source of truth for the Hugo theme of lafabrique.ai.
-Reference prototypes live in `reference/` (open them in a browser). Where this file and a prototype disagree, this file wins.
+Status: shipped on Hugo, refreshed 2026-12-09 (direction approved 2026-11-30). This is the branding reference for lafabrique.ai and describes what the site ships. Reference prototypes live in `reference/` (open them in a browser). Where this file and a prototype disagree, this file wins. Where this file and the code disagree, fix one of them in the same change.
+
+### Where it lives in code
+
+| Concern | File |
+|---|---|
+| Tokens, type, components | `assets/css/main.css` (neutrals, `--petrol`, `--rule`, fonts) |
+| Family colours, labels, pictograms | `data/families.yaml`, `layouts/partials/pictogram.html` |
+| Masthead, strip, package, index | `layouts/partials/` |
+| Fonts (self-hosted) | `static/fonts/` |
+| Favicon, logo | `static/favicon.svg`, `layouts/partials/masthead.html` |
+| Diagram and chart generators | `tools/lf*.py`, run by `task diagrams` |
+| Published figures | `assets/diagrams/{generated,drawn}/` |
 
 ## 1. Idea
 
@@ -21,7 +32,7 @@ The blog is a **product range**, in the spirit of Stockholm Design Lab's work fo
 <svg viewBox="0 0 26 26"><path d="M2 2h5v17h17v5H2z" fill="currentColor"/><path d="M11 2h13v13z" fill="currentColor" opacity=".35"/></svg>
 ```
 
-- Favicon: the symbol alone, ink on white. Replace `favicon.svg` (the Material factory icon is retired).
+- Favicon: the symbol alone (`static/favicon.svg`), ink on white, with an inline `prefers-color-scheme` rule that flips it to light ink in dark mode. `static/assets/images/favicon.*` are kept only for old URLs.
 - Never: the old `LAFABRIQUE.AI` Goldman wordmark, `.ai` in colour or in a tag block, theme names in the title ("Warm week"), emoji in the title.
 
 ## 3. Colour
@@ -37,6 +48,8 @@ Plain white ground. No warm off-whites, beiges or browns (too close to Anthropic
 | `--mute` | `#5f646c` | `#8d939b` | Secondary text, labels |
 | `--hair` | `#dfe1e5` | `#2a2e33` | Hairline dividers |
 | `--card` | `#f2f3f5` | `#1a1d21` | Code blocks, inline code, diagram question blocks, search field |
+| `--rule` | = `--ink` | = `--ink` | Structural rules |
+| `--petrol` | `#0b5f7a` | `#7cc4dd` | Syntax strings and numbers, small accents |
 
 Dark mode follows `prefers-color-scheme`. Use CSS `light-dark()` with `color-scheme: light dark`; no theme toggle is required.
 
@@ -61,6 +74,19 @@ Rules:
 - A family colour is used as a **solid field** (cards, post band, diagram outcomes) or as an **accent** (link underline, list bullets, contents marker, note rule). Never as body text colour on white.
 - Tint for highlights and notes: the family colour at about 14% over `--bg` (`color-mix(in srgb, <field> 14%, var(--bg))`).
 - Never place two families of similar lightness side by side without a gap (the shelf grid gap of 16px is enough).
+
+### Status colours (diagrams and charts only)
+
+Semantic colours for good/bad/caution in figures. Never used in the UI chrome, and always paired with a text label or symbol (`✓`, `✕`).
+
+| Meaning | Hex | Text on it |
+|---|---|---|
+| Failure, blocked, lost | `#d92d20` | `#ffffff` |
+| Needs approval, caution | `#f5b83d` | `#0f1115` |
+| Failure, soft (dark scenes) | `#ff8a80` | `#0f1115` |
+| Success | `#30ba78` (Linux green) | `#0f1115` |
+
+Defined in `tools/lfscene.py` (`RED`) and the scene scripts; change them there and here together.
 
 ### Family resolution
 
@@ -116,7 +142,7 @@ Rules:
 ## 6. Components
 
 ### Masthead
-Logo left, navigation (Latest, Range, Index, Tools), Find field right (`/` focuses it). 1.5px ink rule below. No hero image, no full-viewport section.
+Logo left, navigation (Latest, Topics, Index, then the `main` menu entries from `hugo.toml`, which open in a new tab), Find field right (`/` focuses it). 1.5px ink rule below. No hero image, no full-viewport section.
 
 ### Marking strip
 The identity's backbone. A row of label/value pairs separated by hairlines, Geist Mono 12px, label in `--mute` above value.
@@ -134,8 +160,8 @@ Solid family field, family text colour. Top row: number left, family EN/FR right
 ### Shelf (homepage)
 Headline, stats strip (Posts, Since, Families, Reading time, Latest), then the 9 latest posts: 1 big + 8 small (4 per row). The grid must be filled, no holes.
 
-### Range
-Seven families in one row on wide screens: 6px family-colour top rule, pictogram, count (two digits), English label, French label. Clicking filters the index.
+### Topics
+Seven families (homepage anchor `#topics`) in one row on wide screens: 6px family-colour top rule, pictogram, count (two digits), English label, French label. Clicking filters the index.
 
 ### Index
 Every post, newest first. Columns: No., colour swatch, title, family, date + reading time. On mobile: swatch + title + date.
@@ -169,7 +195,7 @@ No vertical rules, no zebra. Header in Geist Mono 12px over a 1px ink rule; rows
 Full article width, 3px corners. Caption below on a hairline: `Fig. N` / `Film N` (Geist Mono) then the caption text in `--mute`. Video uses a poster frame; `controls` unless it is a short looping intro. Numbers are CSS counters over the page (`Fig.` for images and diagrams, `Film` for videos), so figures count in reading order. Images and inlined diagrams open in a lightbox (native `<dialog>`: click or Enter to open, Esc to close); an image wrapped in a link is left alone.
 
 ### Search (Find)
-Pagefind index; results styled as index rows. `/` shortcut. A command-style interface (see `reference/terminal-homepage.html`) is a possible later enhancement, not part of the migration.
+Pagefind index (built by `task build`); results styled as index rows. `/` shortcut. `reference/terminal-homepage.html` is a discarded idea, out of scope.
 
 ## 7. Pictograms
 
@@ -189,10 +215,12 @@ Known weakness: repeated identical pictograms on the shelf look flat. Allowed va
 
 ## 8. Diagrams
 
-Authoring: sketch in Excalidraw if useful; the published figure is generated.
+Authoring: sketch in Excalidraw if useful (`tools/excalidraw2svg.py` renders a scene in the house style); the published figure is generated or hand-laid.
+
+Files: specs sit next to the post in `content/blog/` (`*.diagram.yaml`, `*.ns.yaml`, `*.chart.yaml`). Generated SVGs go to `assets/diagrams/generated/`, hand-made scenes to `assets/diagrams/drawn/`. The `diagram` shortcode finds a file by name in either folder, so names must be unique across both.
 
 ### Style A — blocks (default for flows and decision trees)
-Generated by `tools/lfdiagram.py` from a YAML spec next to the post.
+Generated by `tools/lfdiagram.py` from a `*.diagram.yaml` spec. Colour keys `eg`, `ovn`, `nat` map to the families `net` (`#0b5f7a`), `os` (`#30ba78`) and `virt` (`#2c46d1`). Optional `animate:` list for reveal order.
 
 - No borders anywhere.
 - Questions / steps: `--card` blocks, Geist 15px, every line centred horizontally and vertically.
@@ -208,21 +236,30 @@ Hand-laid on a 45° grid: questions or hops are stations (11px circles, 3px ink 
 ### Style C — identification key (decisions readers act on)
 Numbered rows (`01`…), question, two answer buttons; an answer either points to another row (`go to 03`) or is an outcome block in its family colour. Clicking walks the key; it stays complete without JavaScript. Generated from YAML by a shortcode.
 
-See `reference/diagram-studies.html` for all three plus the outcome-cards variant (D).
+### Flows (`lfns.py`)
+North/south flow figures from `*.ns.yaml`, same block grammar as Style A.
+
+### Charts (`lfchart.py`)
+From `*.chart.yaml`. Kinds: bars, climb, grid, dots, timeline, waffle. Family colours for series, `--mute` for axes and labels, Geist Mono 12px for numbers, no gridlines beyond hairlines, no legend boxes (label the marks directly). Highlight at most one series.
+
+### Animated scenes
+Hand-laid scenes in `drawn/`, built by the `tools/lf*.py` scene scripts on top of `lfscene.py`. Same palette, no gradients. Animation is a one-shot reveal when the figure scrolls into view (`svg.lf-play` gets `armed` then `play`; numbers with `[data-count]` count up). Everything must be readable in its end state, and animation is off under `prefers-reduced-motion`. Motion never carries meaning on its own.
+
+See `reference/diagram-studies.html` for styles A to C plus the outcome-cards variant (D).
 
 ## 9. Voice and writing (unchanged from the current blog)
 
 - American English. No em dashes.
-- French punctuation (space before `: ; ! ?`) only on French content. Open decision: whether English posts keep the space before colons; the new tight type makes it visible.
+- French punctuation everywhere, English posts included (space before `: ; ! ?`), but never inside code, URLs or YAML.
 - Active voice, short sentences, titles that state what the post does.
 - External link icons in Markdown are no longer needed; the render hook adds `↗`.
 
 ## 10. Do not
 
-- Full-screen hero, AI-generated banners, the weekly Imagen cron, random colour per reload.
+- Full-screen hero, AI-generated banners, random colour per reload.
 - Any warm neutral (cream, beige, sand) as a background.
 - Gradients, shadows, glow, rounded pills, more than two font weights.
-- Brand icons (`:simple-*:`) or Material icons inline in text.
+- Brand icons or icon fonts inline in text.
 - Colour used to carry meaning without a text label.
 
 ## 11. Accessibility

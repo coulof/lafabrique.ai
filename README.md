@@ -4,7 +4,7 @@ Personal tech blog. Built with Hugo (custom theme, no third-party theme), search
 
 **Live**: https://lafabrique.ai
 
-The visual identity (a "product range": one colour field, pictogram and number per post) is specified in `design/VISUAL_IDENTITY.md`. That file is the source of truth for every template and style decision.
+The visual identity (a "product range": one colour field, pictogram and number per post) is specified in `design/VISUAL_IDENTITY.md`, the branding guidelines. That file is the source of truth for every template and style decision.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 ├── content/
 │   ├── _index.md              # home (layout: layouts/_default/home.html)
 │   ├── blog/                  # posts: YYYY-MM-DD-slug.md, URL is /blog/<slug>/
-│   │   └── *.diagram.yaml, *.ns.yaml   # diagram specs, next to the post that uses them
+│   │   └── *.diagram.yaml, *.ns.yaml, *.chart.yaml   # figure specs, next to the post that uses them
 │   └── family/_content.gotmpl # generates /family/<key>/ pages from data/families.yaml
 ├── data/
 │   ├── families.yaml          # the seven families: colours, labels, categories, pictograms
@@ -50,14 +50,30 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 │       └── generated/         # written by `task diagrams`, do not edit
 ├── static/                    # fonts, favicon, robots.txt, _redirects, assets/images/<post>/
 ├── tools/
+│   ├── excalidraw2svg.py      # Excalidraw scene to house-style SVG
 │   ├── lfdiagram.py           # YAML spec to SVG (style A diagrams)
 │   ├── lfns.py                # YAML spec to animated north/south flow SVG (one tenant, one figure)
+│   ├── lfchart.py             # YAML spec to chart SVG (bars, climb, grid, timeline)
+│   ├── lfharness.py           # animated harness scene, run by hand into assets/diagrams/drawn/
+│   ├── lflora.py              # animated LoRA scene, run by hand into assets/diagrams/drawn/
+│   ├── lfsftgrpo.py           # animated SFT vs GRPO scene, run by hand into assets/diagrams/drawn/
+│   ├── lfprecision.py         # animated 4-bit vs bf16 adapter scene, run by hand into assets/diagrams/drawn/
+│   ├── lfgroup.py             # animated GRPO group scene, run by hand into assets/diagrams/drawn/
+│   ├── lfleak.py              # animated evaluation leak scene, run by hand into assets/diagrams/drawn/
+│   ├── lfscene.py             # shared helpers of the newer animated scenes
+│   ├── lfhover.py             # shared: hover or tap a step header to see that step alone
+│   ├── lftrace.py             # animated replay of a training conversation, run by hand into assets/diagrams/drawn/
+│   ├── lfprune.py, lfgate.py, lfstale.py, lfagent.py  # scenes of series post 4
+│   ├── lfmoe.py, lfquant.py, lfwatch.py  # scenes of series post 3, run by hand into assets/diagrams/drawn/
+│   ├── llmk8s_data.py         # chart specs of the Live, Die, Repeat series, from ../llm-k8s run data
 │   ├── mkdocs2hugo.py         # one-shot MkDocs to Hugo post converter (see below)
 │   ├── check-links.py         # internal links and anchors of a built site
 │   ├── url-parity.py          # live sitemap vs build comparison
 │   └── url-parity.txt         # last parity report
-├── design/                    # identity spec, reference prototypes (never published)
+├── design/                    # branding guidelines: identity spec, reference prototypes (never published)
 │   ├── diagram-sources/       # editable sources and superseded diagrams
+│   └── reference/             # approved HTML prototypes and type specimen
+├── notes/
 │   └── lab-notes/             # raw lab output behind the Kube-OVN posts
 └── .ai/                       # AI assistant guidelines
 ```
@@ -132,7 +148,7 @@ Some files there are referenced by no post on purpose: they keep URLs of the old
 
 - American English
 - No em dashes (use commas, colons, or split sentences)
-- French punctuation on French content (space before : ; ! ?)
+- French punctuation everywhere (space before : ; ! ?), not inside code, URLs or YAML
 - Active voice, concise sentences
 - See `.ai/BLOG_QUALITY_GUIDELINES.md` for full guidelines
 

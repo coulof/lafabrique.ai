@@ -1,12 +1,11 @@
 # lafabrique.ai: design
 
-- `VISUAL_IDENTITY.md`: design spec of the site. Source of truth for every template and style decision.
-- `MIGRATION.md`: brief of the MkDocs to Hugo migration (done, kept for history).
-- `DIAGRAM_INVENTORY.md`: scan of the old image tree (historical).
-- `reference/`: approved prototypes; open the `.html` files in a browser.
-  - `range.html` homepage, `post.html` full post, `diagram-studies.html` diagram styles, `type-specimen.html` type choice, `terminal-homepage.html` a later idea, out of scope.
-  - `post.html` expects the SL Micro videos in `reference/assets/`; they are not in the repo anymore (see git history of `docs/assets/images/suc-sle-micro/`).
-- `diagram-sources/`: editable sources and superseded diagrams, not published.
-- `lab-notes/`: raw output and notes from the Kube-OVN lab behind the two Kube-OVN VPC posts.
+Branding guidelines reference. This folder sits outside Hugo's content tree and is never published.
 
-This folder sits outside Hugo's content tree and is never published.
+- `VISUAL_IDENTITY.md`: the spec (logo, colour, type, layout, components, diagrams, voice, accessibility). Source of truth; `assets/css/main.css` and `data/families.yaml` point here. Update it in the same change as any visual change.
+- `reference/`: approved HTML prototypes; open them in a browser. Where a prototype and the spec disagree, the spec wins.
+  - `range.html` homepage, `post.html` full post, `diagram-studies.html` diagram styles, `type-specimen.html` type choice (uses the alternate fonts in `fonts/`; only Geist and Geist Mono ship), `terminal-homepage.html` a discarded idea.
+  - `post.html` expects the SL Micro videos in `reference/assets/`; they are not in the repo anymore.
+- `diagram-sources/`: editable sources and superseded diagrams, not published. `gateway-tree-make.py` is legacy (hard-coded path).
+
+Tooling lives in `../tools/` (`lfdiagram.py`, `lfchart.py`, `lfns.py`, scene scripts, `excalidraw2svg.py`). Raw lab output for the Kube-OVN posts is in `../notes/lab-notes/`.
