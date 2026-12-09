@@ -17,9 +17,14 @@ Spec:
 House rules: no borders, questions on the card grey, outcomes as solid
 colour blocks, all text centred both ways, Geist + Geist Mono, 1.5 px lines.
 Blocks of one kind share one size, computed from the longest text.
+Optional:
+  edges may give explicit points, pts: [[x, y], ...], for loops and sideways links
+  animate: [a-b, b-c]   a dot travels those edges in turn and the node it reaches
+                        blinks; hover or reduced motion shows the static diagram
+
 The SVG is plain and grouped by node and edge id so it stays hand-editable.
 """
-import sys, html, yaml
+import sys, os, html, yaml
 
 COLORS = {'eg': ('#0b5f7a', '#ffffff'), 'ovn': ('#30ba78', '#0f1115'), 'nat': ('#2c46d1', '#ffffff'),
           'ai': ('#f2581d', '#0f1115'), 'sto': ('#d4f04c', '#0f1115'), 'tool': ('#c7b9f7', '#1f1446'),
@@ -46,6 +51,33 @@ def size(n):
         h += FS_SUB * LH + 4
     return w + 2 * PADX, h + 2 * PADY
 
+def animate(o, A, anim, paths, c):
+    """CSS only, same behaviour as lfns: one hop at a time, static on hover."""
+    o[0] = o[0].replace('class="lf-diagram"', f'class="lf-diagram {c}"')
+    n, hop = len(anim), 1.6
+    T, step = n * hop, 100 / n
+    css, dots = [], []
+    for i, eid in enumerate(anim):
+        d, to = paths[eid]
+        a, b = i * step, (i + 0.8) * step
+        css.append(f'@keyframes {c}-{i}{{0%,{a:.2f}%{{opacity:0;offset-distance:0%}}{a+0.1:.2f}%{{opacity:1;offset-distance:0%}}'
+                   f'{b:.2f}%{{opacity:1;offset-distance:100%}}{b+0.1:.2f}%,100%{{opacity:0;offset-distance:100%}}}}')
+        css.append(f'.{c} .p{i}{{animation:{c}-{i} {T:.1f}s linear infinite}}')
+        dots.append(f'  <circle class="dot p{i}" r="7" style="offset-path:path(\'{d}\')"/>')
+    for to in dict.fromkeys(paths[e][1] for e in anim):
+        frames = []
+        for i, eid in enumerate(anim):
+            if paths[eid][1] != to: continue
+            b = (i + 0.8) * step
+            frames.append(f'{b:.2f}%{{opacity:1}}{b+0.08*step:.2f}%{{opacity:.45}}{b+0.19*step:.2f}%{{opacity:1}}')
+        css.append(f'@keyframes {c}-n-{to}{{0%{{opacity:1}}{"".join(frames)}100%{{opacity:1}}}}')
+        css.append(f'.{c} #node-{to}{{animation:{c}-n-{to} {T:.1f}s linear infinite}}')
+    css.append(f'.{c} .dot{{opacity:0;fill:#f2581d}}')
+    css.append(f'.{c}:hover *{{animation:none!important}}')
+    css.append(f'@media (prefers-reduced-motion:reduce){{.{c} *{{animation:none!important}}}}')
+    A('  <style>\n    ' + '\n    '.join(css) + '\n  </style>')
+    o.extend(dots)
+
 def main(path):
     spec = yaml.safe_load(open(path))
     nodes, edges = spec['nodes'], spec.get('edges', [])
@@ -61,6 +93,8 @@ def main(path):
 
     xs = [b[0] for b in box.values()] + [b[0] + b[2] for b in box.values()]
     ys = [b[1] for b in box.values()] + [b[1] + b[3] for b in box.values()]
+    for e in edges:
+        xs += [p[0] for p in e.get('pts', [])]; ys += [p[1] for p in e.get('pts', [])]
     pad = 8
     x0, y0, x1, y1 = min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
 
@@ -78,6 +112,8 @@ def main(path):
     A('  </style>')
     A('  <defs><marker id="lf-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink,#101214)"/></marker></defs>')
 
+    anim = spec.get('animate', [])
+    paths = {}
     # edges
     A('  <!-- edges: edit the d attribute to reroute; labels sit on the line -->')
     for e in edges:
@@ -85,7 +121,10 @@ def main(path):
         sx = a[0] + a[2] / 2 + e.get('fx', 0); sy = a[1] + a[3]
         tx = b[0] + b[2] / 2 + e.get('tx', 0)
         route = e.get('route', 'down')
-        if route == 'down':
+        if 'pts' in e:
+            pts = [tuple(p) for p in e['pts']]
+            lx, ly = (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2
+        elif route == 'down':
             ty = b[1]; my = e.get('my', (sy + ty) / 2)
             pts = [(sx, sy), (sx, my), (tx, my), (tx, ty)] if abs(sx - tx) > 0.5 else [(sx, sy), (tx, ty)]
             lx, ly = ((sx + tx) / 2, my) if abs(sx - tx) > 0.5 else (sx, (sy + ty) / 2)
@@ -97,6 +136,7 @@ def main(path):
         if 'label_at' in e: lx, ly = e['label_at']
         d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
         eid = f"{e['from']}-{e['to']}"
+        paths[eid] = (d, e['to'])
         A(f'  <g id="edge-{eid}">')
         A(f'    <path class="edge" d="{d}" marker-end="url(#lf-ah)"/>')
         if e.get('label'):
@@ -134,6 +174,8 @@ def main(path):
             A(f'    <text{c} x="{cx:.1f}" y="{ty + f*LH/2:.1f}" font-size="{f}" text-anchor="middle" dominant-baseline="central"{ex}{cl}>{esc(l)}</text>')
             ty += f * LH
         A('  </g>')
+    if anim:
+        animate(o, A, anim, paths, 'lfa-' + os.path.basename(path).split('.')[0])
     A('</svg>')
     print('\n'.join(o))
 

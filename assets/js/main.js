@@ -81,6 +81,35 @@
     });
   }
 
+  // story charts: complete without script; with it, parts appear once the figure scrolls into view
+  const stories = document.querySelectorAll('figure.diagram svg.lf-play');
+  if (stories.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const countUp = (el, delay) => {
+      const to = Number(el.dataset.count), digits = Number(el.dataset.decimals || 0), suffix = el.dataset.suffix || '';
+      const show = v => (el.textContent = v.toFixed(digits) + suffix);
+      let start;
+      const tick = now => {
+        start ??= now + delay;
+        const t = Math.min(Math.max((now - start) / 700, 0), 1);
+        show(to * (1 - (1 - t) ** 3));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      show(0);
+      requestAnimationFrame(tick);
+    };
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      const svg = e.target.querySelector('svg.lf-play');
+      svg.classList.add('play');
+      svg.querySelectorAll('[data-count]').forEach(el => {
+        const i = Number(el.closest('.st')?.style.getPropertyValue('--i') || 0);
+        countUp(el, i * 220);
+      });
+    }), { threshold: 0.4 });
+    stories.forEach(svg => { svg.classList.add('armed'); seen.observe(svg.closest('.dg')); });
+  }
+
   // copy buttons
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
     const t = b.closest('.code').querySelector('pre').innerText;
