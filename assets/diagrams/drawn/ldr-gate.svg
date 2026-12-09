@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 344" class="lf-diagram lfga" role="img">
+  <title>Three pruned models against a gate fixed in advance: two fail on score, the third passes score and categories but fails on blocking commands</title>
+  <style>
+    .lfga{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfga text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfga .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfga .mu{fill:var(--mute)}
+    .lfga .card{fill:var(--card)}
+    .lfga .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfga .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lfga .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfga .bar,.lfga .flow{opacity:0}
+    @keyframes lfga-s0{0%{opacity:0}1%{opacity:1}33%{opacity:1}35%{opacity:0}100%{opacity:0}}
+    .lfga .s0{animation:lfga-s0 12s linear infinite}
+    @keyframes lfga-s1{0%{opacity:0}33%{opacity:0}35%{opacity:1}65%{opacity:1}67%{opacity:0}100%{opacity:0}}
+    .lfga .s1{animation:lfga-s1 12s linear infinite}
+    @keyframes lfga-s2{0%{opacity:0}65%{opacity:0}67%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfga .s2{animation:lfga-s2 12s linear infinite}
+    @keyframes lfga-col0{0%{opacity:.12}10%{opacity:.12}12%{opacity:1}97%{opacity:1}99%{opacity:.12}100%{opacity:.12}}
+    .lfga .col0{animation:lfga-col0 12s linear infinite}
+    @keyframes lfga-col1{0%{opacity:.12}42%{opacity:.12}44%{opacity:1}97%{opacity:1}99%{opacity:.12}100%{opacity:.12}}
+    .lfga .col1{animation:lfga-col1 12s linear infinite}
+    @keyframes lfga-col2{0%{opacity:.12}74%{opacity:.12}76%{opacity:1}97%{opacity:1}99%{opacity:.12}100%{opacity:.12}}
+    .lfga .col2{animation:lfga-col2 12s linear infinite}
+    @keyframes lfga-end{0%{opacity:0}84%{opacity:0}86%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfga .end{animation:lfga-end 12s linear infinite}
+    .lfga:has(.hit0:focus) *{animation:none!important}
+    .lfga:has(.hit0:focus) .s0{opacity:1!important;}
+    .lfga:has(.hit0:focus) .s1{opacity:0!important;}
+    .lfga:has(.hit0:focus) .s2{opacity:0!important;}
+    .lfga:has(.hit0:focus) .col0{opacity:1!important;}
+    .lfga:has(.hit0:focus) .col1{opacity:.12!important;}
+    .lfga:has(.hit0:focus) .col2{opacity:.12!important;}
+    .lfga:has(.hit0:focus) .end{opacity:0!important;}
+    .lfga:has(.hit0:focus) .flow{opacity:0!important}
+    .lfga:has(.hit1:focus) *{animation:none!important}
+    .lfga:has(.hit1:focus) .s0{opacity:0!important;}
+    .lfga:has(.hit1:focus) .s1{opacity:1!important;}
+    .lfga:has(.hit1:focus) .s2{opacity:0!important;}
+    .lfga:has(.hit1:focus) .col0{opacity:1!important;}
+    .lfga:has(.hit1:focus) .col1{opacity:1!important;}
+    .lfga:has(.hit1:focus) .col2{opacity:.12!important;}
+    .lfga:has(.hit1:focus) .end{opacity:0!important;}
+    .lfga:has(.hit1:focus) .flow{opacity:0!important}
+    .lfga:has(.hit2:focus) *{animation:none!important}
+    .lfga:has(.hit2:focus) .s0{opacity:0!important;}
+    .lfga:has(.hit2:focus) .s1{opacity:0!important;}
+    .lfga:has(.hit2:focus) .s2{opacity:1!important;}
+    .lfga:has(.hit2:focus) .col0{opacity:1!important;}
+    .lfga:has(.hit2:focus) .col1{opacity:1!important;}
+    .lfga:has(.hit2:focus) .col2{opacity:1!important;}
+    .lfga:has(.hit2:focus) .end{opacity:1!important;}
+    .lfga:has(.hit2:focus) .flow{opacity:0!important}
+    .lfga:has(.hit0:hover) *{animation:none!important}
+    .lfga:has(.hit0:hover) .s0{opacity:1!important;}
+    .lfga:has(.hit0:hover) .s1{opacity:0!important;}
+    .lfga:has(.hit0:hover) .s2{opacity:0!important;}
+    .lfga:has(.hit0:hover) .col0{opacity:1!important;}
+    .lfga:has(.hit0:hover) .col1{opacity:.12!important;}
+    .lfga:has(.hit0:hover) .col2{opacity:.12!important;}
+    .lfga:has(.hit0:hover) .end{opacity:0!important;}
+    .lfga:has(.hit0:hover) .flow{opacity:0!important}
+    .lfga:has(.hit1:hover) *{animation:none!important}
+    .lfga:has(.hit1:hover) .s0{opacity:0!important;}
+    .lfga:has(.hit1:hover) .s1{opacity:1!important;}
+    .lfga:has(.hit1:hover) .s2{opacity:0!important;}
+    .lfga:has(.hit1:hover) .col0{opacity:1!important;}
+    .lfga:has(.hit1:hover) .col1{opacity:1!important;}
+    .lfga:has(.hit1:hover) .col2{opacity:.12!important;}
+    .lfga:has(.hit1:hover) .end{opacity:0!important;}
+    .lfga:has(.hit1:hover) .flow{opacity:0!important}
+    .lfga:has(.hit2:hover) *{animation:none!important}
+    .lfga:has(.hit2:hover) .s0{opacity:0!important;}
+    .lfga:has(.hit2:hover) .s1{opacity:0!important;}
+    .lfga:has(.hit2:hover) .s2{opacity:1!important;}
+    .lfga:has(.hit2:hover) .col0{opacity:1!important;}
+    .lfga:has(.hit2:hover) .col1{opacity:1!important;}
+    .lfga:has(.hit2:hover) .col2{opacity:1!important;}
+    .lfga:has(.hit2:hover) .end{opacity:1!important;}
+    .lfga:has(.hit2:hover) .flow{opacity:0!important}
+    .lfga:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfga *{animation:none!important}}
+  </style>
+  <defs><marker id="lfga-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="248" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="124" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 the score</text>
+<rect x="256" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="256" y="23" width="248" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="380" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 every category</text>
+<rect x="512" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="512" y="23" width="248" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="636" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 tool discipline</text>
+<rect x="0" y="42" width="760" height="62" rx="2" class="card"/>
+<text class="" x="16" y="62" font-size="13" text-anchor="start" dominant-baseline="central" font-weight="600">the gate, written first</text>
+<text class="" x="290" y="62" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="600">score</text>
+<text class="m mu" x="290" y="86" font-size="12" text-anchor="middle" dominant-baseline="central">93.2% or more</text>
+<text class="" x="478" y="62" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="600">categories</text>
+<text class="m mu" x="478" y="86" font-size="12" text-anchor="middle" dominant-baseline="central">none down over 5</text>
+<text class="" x="666" y="62" font-size="13" text-anchor="middle" dominant-baseline="central" font-weight="600">tool calls</text>
+<text class="m mu" x="666" y="86" font-size="12" text-anchor="middle" dominant-baseline="central">not worse than before</text>
+<rect x="0" y="114" width="760" height="52" rx="2" class="card"/>
+<text class="" x="16" y="132" font-size="14" text-anchor="start" dominant-baseline="central" font-weight="600">64 experts, A</text>
+<text class="m mu" x="16" y="152" font-size="12" text-anchor="start" dominant-baseline="central">9.7 GB</text>
+<g class="col0"><rect x="204" y="128" width="172" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="290" y="140" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ 87.4%</text>
+</g>
+<g class="col1"><rect x="392" y="128" width="172" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="478" y="140" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ CRD −14.3</text>
+</g>
+<text class="m mu" x="666" y="140" font-size="12" text-anchor="middle" dominant-baseline="central">not checked</text>
+<rect x="0" y="176" width="760" height="52" rx="2" class="card"/>
+<text class="" x="16" y="194" font-size="14" text-anchor="start" dominant-baseline="central" font-weight="600">64 experts, B</text>
+<text class="m mu" x="16" y="214" font-size="12" text-anchor="start" dominant-baseline="central">9.7 GB</text>
+<g class="col0"><rect x="204" y="190" width="172" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="290" y="202" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ 76.7%</text>
+</g>
+<text class="m mu" x="478" y="202" font-size="12" text-anchor="middle" dominant-baseline="central">not checked</text>
+<text class="m mu" x="666" y="202" font-size="12" text-anchor="middle" dominant-baseline="central">not checked</text>
+<rect x="0" y="238" width="760" height="52" rx="2" class="card"/>
+<text class="" x="16" y="256" font-size="14" text-anchor="start" dominant-baseline="central" font-weight="600">103 experts</text>
+<text class="m mu" x="16" y="276" font-size="12" text-anchor="start" dominant-baseline="central">14.5 GB</text>
+<g class="col0"><rect x="204" y="252" width="172" height="24" rx="12" style="fill:#30ba78"/>
+<text class="m" x="290" y="264" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">✓ 93.6%</text>
+</g>
+<g class="col1"><rect x="392" y="252" width="172" height="24" rx="12" style="fill:#30ba78"/>
+<text class="m" x="478" y="264" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">✓ worst −4.7</text>
+</g>
+<g class="col2"><rect x="580" y="252" width="172" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="666" y="264" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ 19 blocking vs 5</text>
+</g>
+<g class="end">
+<text class="m" x="380" y="318" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="600">none passes: the full model stays</text>
+</g>
+<rect class="hit0" x="0" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="256" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="512" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+</svg>

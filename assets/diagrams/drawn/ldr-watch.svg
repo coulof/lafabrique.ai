@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 488" class="lf-diagram lfw" role="img">
+  <title>A blocking kubectl watch costs 300 seconds; three prompt rules cut blocked attempts from 35 to 4 of 1,260 while the pass rate barely moves</title>
+  <style>
+    .lfw{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfw text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfw .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfw .mu{fill:var(--mute)}
+    .lfw .card{fill:var(--card)}
+    .lfw .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfw .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lfw .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfw .bar,.lfw .flow{opacity:0}
+    @keyframes lfw-s0{0%{opacity:0}1%{opacity:1}24%{opacity:1}26%{opacity:0}100%{opacity:0}}
+    .lfw .s0{animation:lfw-s0 12s linear infinite}
+    @keyframes lfw-s1{0%{opacity:0}24%{opacity:0}26%{opacity:1}69%{opacity:1}71%{opacity:0}100%{opacity:0}}
+    .lfw .s1{animation:lfw-s1 12s linear infinite}
+    @keyframes lfw-s2{0%{opacity:0}69%{opacity:0}71%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfw .s2{animation:lfw-s2 12s linear infinite}
+    @keyframes lfw-line0{0%{opacity:0}26%{opacity:0}28%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .line0{animation:lfw-line0 12s linear infinite}
+    @keyframes lfw-line1{0%{opacity:0}33%{opacity:0}35%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .line1{animation:lfw-line1 12s linear infinite}
+    @keyframes lfw-line2{0%{opacity:0}40%{opacity:0}42%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .line2{animation:lfw-line2 12s linear infinite}
+    @keyframes lfw-line3{0%{opacity:0}47%{opacity:0}49%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .line3{animation:lfw-line3 12s linear infinite}
+    @keyframes lfw-line4{0%{opacity:0}54%{opacity:0}56%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .line4{animation:lfw-line4 12s linear infinite}
+    .lfw .clock{transform-origin:600px 125px}
+    @keyframes lfw-clock{0%{transform:scaleX(0)}26%{transform:scaleX(0)}68%{transform:scaleX(1)}97%{transform:scaleX(1)}99%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+    .lfw .clock{animation:lfw-clock 12s linear infinite}
+    @keyframes lfw-lost{0%{opacity:0}68%{opacity:0}70%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .lost{animation:lfw-lost 12s linear infinite}
+    @keyframes lfw-once{0%{opacity:0}28%{opacity:0}30%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .once{animation:lfw-once 12s linear infinite}
+    @keyframes lfw-back{0%{opacity:0}34%{opacity:0}36%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .back{animation:lfw-back 12s linear infinite}
+    @keyframes lfw-next{0%{opacity:0}42%{opacity:0}44%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfw .next{animation:lfw-next 12s linear infinite}
+    @keyframes lfw-v1{0%{opacity:.2}70%{opacity:.2}72%{opacity:1}97%{opacity:1}99%{opacity:.2}100%{opacity:.2}}
+    .lfw .v1{animation:lfw-v1 12s linear infinite}
+    @keyframes lfw-v2{0%{opacity:.2}80%{opacity:.2}82%{opacity:1}97%{opacity:1}99%{opacity:.2}100%{opacity:.2}}
+    .lfw .v2{animation:lfw-v2 12s linear infinite}
+    .lfw:has(.hit0:focus) *{animation:none!important}
+    .lfw:has(.hit0:focus) .s0{opacity:1!important;}
+    .lfw:has(.hit0:focus) .s1{opacity:0!important;}
+    .lfw:has(.hit0:focus) .s2{opacity:0!important;}
+    .lfw:has(.hit0:focus) .line0{opacity:0!important;}
+    .lfw:has(.hit0:focus) .line1{opacity:0!important;}
+    .lfw:has(.hit0:focus) .line2{opacity:0!important;}
+    .lfw:has(.hit0:focus) .line3{opacity:0!important;}
+    .lfw:has(.hit0:focus) .line4{opacity:0!important;}
+    .lfw:has(.hit0:focus) .clock{transform:scaleX(0)!important;}
+    .lfw:has(.hit0:focus) .lost{opacity:0!important;}
+    .lfw:has(.hit0:focus) .once{opacity:0!important;}
+    .lfw:has(.hit0:focus) .back{opacity:0!important;}
+    .lfw:has(.hit0:focus) .next{opacity:0!important;}
+    .lfw:has(.hit0:focus) .v1{opacity:.2!important;}
+    .lfw:has(.hit0:focus) .v2{opacity:.2!important;}
+    .lfw:has(.hit0:focus) .flow{opacity:0!important}
+    .lfw:has(.hit1:focus) *{animation:none!important}
+    .lfw:has(.hit1:focus) .s0{opacity:0!important;}
+    .lfw:has(.hit1:focus) .s1{opacity:1!important;}
+    .lfw:has(.hit1:focus) .s2{opacity:0!important;}
+    .lfw:has(.hit1:focus) .line0{opacity:1!important;}
+    .lfw:has(.hit1:focus) .line1{opacity:1!important;}
+    .lfw:has(.hit1:focus) .line2{opacity:1!important;}
+    .lfw:has(.hit1:focus) .line3{opacity:1!important;}
+    .lfw:has(.hit1:focus) .line4{opacity:1!important;}
+    .lfw:has(.hit1:focus) .clock{transform:scaleX(1)!important;}
+    .lfw:has(.hit1:focus) .lost{opacity:0!important;}
+    .lfw:has(.hit1:focus) .once{opacity:1!important;}
+    .lfw:has(.hit1:focus) .back{opacity:1!important;}
+    .lfw:has(.hit1:focus) .next{opacity:1!important;}
+    .lfw:has(.hit1:focus) .v1{opacity:.2!important;}
+    .lfw:has(.hit1:focus) .v2{opacity:.2!important;}
+    .lfw:has(.hit1:focus) .flow{opacity:0!important}
+    .lfw:has(.hit2:focus) *{animation:none!important}
+    .lfw:has(.hit2:focus) .s0{opacity:0!important;}
+    .lfw:has(.hit2:focus) .s1{opacity:0!important;}
+    .lfw:has(.hit2:focus) .s2{opacity:1!important;}
+    .lfw:has(.hit2:focus) .line0{opacity:1!important;}
+    .lfw:has(.hit2:focus) .line1{opacity:1!important;}
+    .lfw:has(.hit2:focus) .line2{opacity:1!important;}
+    .lfw:has(.hit2:focus) .line3{opacity:1!important;}
+    .lfw:has(.hit2:focus) .line4{opacity:1!important;}
+    .lfw:has(.hit2:focus) .clock{transform:scaleX(1)!important;}
+    .lfw:has(.hit2:focus) .lost{opacity:1!important;}
+    .lfw:has(.hit2:focus) .once{opacity:1!important;}
+    .lfw:has(.hit2:focus) .back{opacity:1!important;}
+    .lfw:has(.hit2:focus) .next{opacity:1!important;}
+    .lfw:has(.hit2:focus) .v1{opacity:1!important;}
+    .lfw:has(.hit2:focus) .v2{opacity:1!important;}
+    .lfw:has(.hit2:focus) .flow{opacity:0!important}
+    .lfw:has(.hit0:hover) *{animation:none!important}
+    .lfw:has(.hit0:hover) .s0{opacity:1!important;}
+    .lfw:has(.hit0:hover) .s1{opacity:0!important;}
+    .lfw:has(.hit0:hover) .s2{opacity:0!important;}
+    .lfw:has(.hit0:hover) .line0{opacity:0!important;}
+    .lfw:has(.hit0:hover) .line1{opacity:0!important;}
+    .lfw:has(.hit0:hover) .line2{opacity:0!important;}
+    .lfw:has(.hit0:hover) .line3{opacity:0!important;}
+    .lfw:has(.hit0:hover) .line4{opacity:0!important;}
+    .lfw:has(.hit0:hover) .clock{transform:scaleX(0)!important;}
+    .lfw:has(.hit0:hover) .lost{opacity:0!important;}
+    .lfw:has(.hit0:hover) .once{opacity:0!important;}
+    .lfw:has(.hit0:hover) .back{opacity:0!important;}
+    .lfw:has(.hit0:hover) .next{opacity:0!important;}
+    .lfw:has(.hit0:hover) .v1{opacity:.2!important;}
+    .lfw:has(.hit0:hover) .v2{opacity:.2!important;}
+    .lfw:has(.hit0:hover) .flow{opacity:0!important}
+    .lfw:has(.hit1:hover) *{animation:none!important}
+    .lfw:has(.hit1:hover) .s0{opacity:0!important;}
+    .lfw:has(.hit1:hover) .s1{opacity:1!important;}
+    .lfw:has(.hit1:hover) .s2{opacity:0!important;}
+    .lfw:has(.hit1:hover) .line0{opacity:1!important;}
+    .lfw:has(.hit1:hover) .line1{opacity:1!important;}
+    .lfw:has(.hit1:hover) .line2{opacity:1!important;}
+    .lfw:has(.hit1:hover) .line3{opacity:1!important;}
+    .lfw:has(.hit1:hover) .line4{opacity:1!important;}
+    .lfw:has(.hit1:hover) .clock{transform:scaleX(1)!important;}
+    .lfw:has(.hit1:hover) .lost{opacity:0!important;}
+    .lfw:has(.hit1:hover) .once{opacity:1!important;}
+    .lfw:has(.hit1:hover) .back{opacity:1!important;}
+    .lfw:has(.hit1:hover) .next{opacity:1!important;}
+    .lfw:has(.hit1:hover) .v1{opacity:.2!important;}
+    .lfw:has(.hit1:hover) .v2{opacity:.2!important;}
+    .lfw:has(.hit1:hover) .flow{opacity:0!important}
+    .lfw:has(.hit2:hover) *{animation:none!important}
+    .lfw:has(.hit2:hover) .s0{opacity:0!important;}
+    .lfw:has(.hit2:hover) .s1{opacity:0!important;}
+    .lfw:has(.hit2:hover) .s2{opacity:1!important;}
+    .lfw:has(.hit2:hover) .line0{opacity:1!important;}
+    .lfw:has(.hit2:hover) .line1{opacity:1!important;}
+    .lfw:has(.hit2:hover) .line2{opacity:1!important;}
+    .lfw:has(.hit2:hover) .line3{opacity:1!important;}
+    .lfw:has(.hit2:hover) .line4{opacity:1!important;}
+    .lfw:has(.hit2:hover) .clock{transform:scaleX(1)!important;}
+    .lfw:has(.hit2:hover) .lost{opacity:1!important;}
+    .lfw:has(.hit2:hover) .once{opacity:1!important;}
+    .lfw:has(.hit2:hover) .back{opacity:1!important;}
+    .lfw:has(.hit2:hover) .next{opacity:1!important;}
+    .lfw:has(.hit2:hover) .v1{opacity:1!important;}
+    .lfw:has(.hit2:hover) .v2{opacity:1!important;}
+    .lfw:has(.hit2:hover) .flow{opacity:0!important}
+    .lfw:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfw *{animation:none!important}}
+  </style>
+  <defs><marker id="lfw-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="248" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="124" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 the model calls</text>
+<rect x="256" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="256" y="23" width="248" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="380" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 the cluster answers</text>
+<rect x="512" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="512" y="23" width="248" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="636" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 count the damage</text>
+<rect x="0" y="42" width="760" height="156" rx="2" class="card"/>
+<text class="" x="16" y="62" font-size="15" text-anchor="start" dominant-baseline="central" font-weight="600">First prompt</text>
+<path d="M40 112L88 90" stroke="#f2581d" stroke-width="0.78" opacity="0.28"/>
+<path d="M40 112L88 112" stroke="#f2581d" stroke-width="2.04" opacity="0.70"/>
+<path d="M40 112L88 134" stroke="#f2581d" stroke-width="0.61" opacity="0.22"/>
+<path d="M40 112L88 156" stroke="#f2581d" stroke-width="1.60" opacity="0.55"/>
+<path d="M40 112L88 178" stroke="#f2581d" stroke-width="0.54" opacity="0.20"/>
+<path d="M40 134L88 90" stroke="#f2581d" stroke-width="0.81" opacity="0.29"/>
+<path d="M40 134L88 112" stroke="#f2581d" stroke-width="2.10" opacity="0.72"/>
+<path d="M40 134L88 134" stroke="#f2581d" stroke-width="0.75" opacity="0.27"/>
+<path d="M40 134L88 156" stroke="#f2581d" stroke-width="1.49" opacity="0.52"/>
+<path d="M40 134L88 178" stroke="#f2581d" stroke-width="1.18" opacity="0.41"/>
+<path d="M40 156L88 90" stroke="#f2581d" stroke-width="1.16" opacity="0.41"/>
+<path d="M40 156L88 112" stroke="#f2581d" stroke-width="1.24" opacity="0.43"/>
+<path d="M40 156L88 134" stroke="#f2581d" stroke-width="0.72" opacity="0.26"/>
+<path d="M40 156L88 156" stroke="#f2581d" stroke-width="1.81" opacity="0.62"/>
+<path d="M40 156L88 178" stroke="#f2581d" stroke-width="0.54" opacity="0.20"/>
+<path d="M88 90L136 90" stroke="#f2581d" stroke-width="0.79" opacity="0.28"/>
+<path d="M88 90L136 112" stroke="#f2581d" stroke-width="0.42" opacity="0.16"/>
+<path d="M88 90L136 134" stroke="#f2581d" stroke-width="0.85" opacity="0.30"/>
+<path d="M88 90L136 156" stroke="#f2581d" stroke-width="1.09" opacity="0.38"/>
+<path d="M88 90L136 178" stroke="#f2581d" stroke-width="1.93" opacity="0.66"/>
+<path d="M88 112L136 90" stroke="#f2581d" stroke-width="1.04" opacity="0.37"/>
+<path d="M88 112L136 112" stroke="#f2581d" stroke-width="0.58" opacity="0.21"/>
+<path d="M88 112L136 134" stroke="#f2581d" stroke-width="0.83" opacity="0.30"/>
+<path d="M88 112L136 156" stroke="#f2581d" stroke-width="2.09" opacity="0.72"/>
+<path d="M88 112L136 178" stroke="#f2581d" stroke-width="0.50" opacity="0.19"/>
+<path d="M88 134L136 90" stroke="#f2581d" stroke-width="1.45" opacity="0.50"/>
+<path d="M88 134L136 112" stroke="#f2581d" stroke-width="1.04" opacity="0.37"/>
+<path d="M88 134L136 134" stroke="#f2581d" stroke-width="1.52" opacity="0.53"/>
+<path d="M88 134L136 156" stroke="#f2581d" stroke-width="0.97" opacity="0.34"/>
+<path d="M88 134L136 178" stroke="#f2581d" stroke-width="1.57" opacity="0.54"/>
+<path d="M88 156L136 90" stroke="#f2581d" stroke-width="1.24" opacity="0.43"/>
+<path d="M88 156L136 112" stroke="#f2581d" stroke-width="1.50" opacity="0.52"/>
+<path d="M88 156L136 134" stroke="#f2581d" stroke-width="1.93" opacity="0.66"/>
+<path d="M88 156L136 156" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M88 156L136 178" stroke="#f2581d" stroke-width="0.63" opacity="0.23"/>
+<path d="M88 178L136 90" stroke="#f2581d" stroke-width="0.50" opacity="0.19"/>
+<path d="M88 178L136 112" stroke="#f2581d" stroke-width="2.01" opacity="0.69"/>
+<path d="M88 178L136 134" stroke="#f2581d" stroke-width="1.23" opacity="0.43"/>
+<path d="M88 178L136 156" stroke="#f2581d" stroke-width="0.72" opacity="0.26"/>
+<path d="M88 178L136 178" stroke="#f2581d" stroke-width="2.01" opacity="0.69"/>
+<path d="M136 90L184 112" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M136 90L184 134" stroke="#f2581d" stroke-width="1.64" opacity="0.57"/>
+<path d="M136 90L184 156" stroke="#f2581d" stroke-width="1.90" opacity="0.65"/>
+<path d="M136 112L184 112" stroke="#f2581d" stroke-width="0.88" opacity="0.31"/>
+<path d="M136 112L184 134" stroke="#f2581d" stroke-width="1.00" opacity="0.35"/>
+<path d="M136 112L184 156" stroke="#f2581d" stroke-width="1.89" opacity="0.65"/>
+<path d="M136 134L184 112" stroke="#f2581d" stroke-width="0.62" opacity="0.23"/>
+<path d="M136 134L184 134" stroke="#f2581d" stroke-width="1.70" opacity="0.59"/>
+<path d="M136 134L184 156" stroke="#f2581d" stroke-width="0.56" opacity="0.21"/>
+<path d="M136 156L184 112" stroke="#f2581d" stroke-width="1.57" opacity="0.54"/>
+<path d="M136 156L184 134" stroke="#f2581d" stroke-width="1.59" opacity="0.55"/>
+<path d="M136 156L184 156" stroke="#f2581d" stroke-width="2.01" opacity="0.69"/>
+<path d="M136 178L184 112" stroke="#f2581d" stroke-width="1.83" opacity="0.63"/>
+<path d="M136 178L184 134" stroke="#f2581d" stroke-width="1.25" opacity="0.44"/>
+<path d="M136 178L184 156" stroke="#f2581d" stroke-width="0.73" opacity="0.26"/>
+<circle cx="40" cy="112" r="7" class="cell"/>
+<circle cx="40" cy="134" r="7" class="cell"/>
+<circle cx="40" cy="156" r="7" class="cell"/>
+<circle cx="88" cy="90" r="7" class="cell"/>
+<circle cx="88" cy="112" r="7" class="cell"/>
+<circle cx="88" cy="134" r="7" class="cell"/>
+<circle cx="88" cy="156" r="7" class="cell"/>
+<circle cx="88" cy="178" r="7" class="cell"/>
+<circle cx="136" cy="90" r="7" class="cell"/>
+<circle cx="136" cy="112" r="7" class="cell"/>
+<circle cx="136" cy="134" r="7" class="cell"/>
+<circle cx="136" cy="156" r="7" class="cell"/>
+<circle cx="136" cy="178" r="7" class="cell"/>
+<circle cx="184" cy="112" r="7" class="cell"/>
+<circle cx="184" cy="134" r="7" class="cell"/>
+<circle cx="184" cy="156" r="7" class="cell"/>
+<path class="wire" d="M200 134H416" marker-end="url(#lfw-ah)"/>
+<rect x="226" y="106" width="164" height="22" rx="2" class="cell"/>
+<text class="m" x="308" y="117" font-size="12" text-anchor="middle" dominant-baseline="central">get pods -w</text>
+<rect x="420" y="82" width="150" height="104" rx="2" class="cell"/>
+<text class="m line0" x="495" y="98" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+<text class="m line1" x="495" y="115" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+<text class="m line2" x="495" y="132" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+<text class="m line3" x="495" y="149" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+<text class="m line4" x="495" y="166" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+<rect x="586" y="82" width="158" height="104" rx="2" class="cell"/>
+<text class="m mu" x="665" y="102" font-size="12" text-anchor="middle" dominant-baseline="central">timeout</text>
+<rect x="600" y="118" width="130" height="14" rx="2" fill="var(--mute)" opacity=".3"/>
+<rect class="clock" x="600" y="118" width="130" height="14" rx="2" fill="#d92d20"/>
+<g class="lost"><rect x="600" y="150" width="130" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="665" y="162" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">300 s lost</text>
+</g>
+<rect x="0" y="214" width="760" height="156" rx="2" class="card"/>
+<text class="" x="16" y="234" font-size="15" text-anchor="start" dominant-baseline="central" font-weight="600">With three rules</text>
+<path d="M40 284L88 262" stroke="#f2581d" stroke-width="0.65" opacity="0.24"/>
+<path d="M40 284L88 284" stroke="#f2581d" stroke-width="1.29" opacity="0.45"/>
+<path d="M40 284L88 306" stroke="#f2581d" stroke-width="1.26" opacity="0.44"/>
+<path d="M40 284L88 328" stroke="#f2581d" stroke-width="0.51" opacity="0.19"/>
+<path d="M40 284L88 350" stroke="#f2581d" stroke-width="1.93" opacity="0.66"/>
+<path d="M40 306L88 262" stroke="#f2581d" stroke-width="1.26" opacity="0.44"/>
+<path d="M40 306L88 284" stroke="#f2581d" stroke-width="1.59" opacity="0.55"/>
+<path d="M40 306L88 306" stroke="#f2581d" stroke-width="0.77" opacity="0.28"/>
+<path d="M40 306L88 328" stroke="#f2581d" stroke-width="0.81" opacity="0.29"/>
+<path d="M40 306L88 350" stroke="#f2581d" stroke-width="0.41" opacity="0.16"/>
+<path d="M40 328L88 262" stroke="#f2581d" stroke-width="0.98" opacity="0.35"/>
+<path d="M40 328L88 284" stroke="#f2581d" stroke-width="0.85" opacity="0.30"/>
+<path d="M40 328L88 306" stroke="#f2581d" stroke-width="1.11" opacity="0.39"/>
+<path d="M40 328L88 328" stroke="#f2581d" stroke-width="1.03" opacity="0.36"/>
+<path d="M40 328L88 350" stroke="#f2581d" stroke-width="1.82" opacity="0.63"/>
+<path d="M88 262L136 262" stroke="#f2581d" stroke-width="1.91" opacity="0.66"/>
+<path d="M88 262L136 284" stroke="#f2581d" stroke-width="0.69" opacity="0.25"/>
+<path d="M88 262L136 306" stroke="#f2581d" stroke-width="1.07" opacity="0.38"/>
+<path d="M88 262L136 328" stroke="#f2581d" stroke-width="0.67" opacity="0.24"/>
+<path d="M88 262L136 350" stroke="#f2581d" stroke-width="1.52" opacity="0.53"/>
+<path d="M88 284L136 262" stroke="#f2581d" stroke-width="2.06" opacity="0.71"/>
+<path d="M88 284L136 284" stroke="#f2581d" stroke-width="0.74" opacity="0.27"/>
+<path d="M88 284L136 306" stroke="#f2581d" stroke-width="1.70" opacity="0.59"/>
+<path d="M88 284L136 328" stroke="#f2581d" stroke-width="0.90" opacity="0.32"/>
+<path d="M88 284L136 350" stroke="#f2581d" stroke-width="0.41" opacity="0.16"/>
+<path d="M88 306L136 262" stroke="#f2581d" stroke-width="1.70" opacity="0.59"/>
+<path d="M88 306L136 284" stroke="#f2581d" stroke-width="0.97" opacity="0.34"/>
+<path d="M88 306L136 306" stroke="#f2581d" stroke-width="0.68" opacity="0.25"/>
+<path d="M88 306L136 328" stroke="#f2581d" stroke-width="1.13" opacity="0.40"/>
+<path d="M88 306L136 350" stroke="#f2581d" stroke-width="0.79" opacity="0.28"/>
+<path d="M88 328L136 262" stroke="#f2581d" stroke-width="1.09" opacity="0.38"/>
+<path d="M88 328L136 284" stroke="#f2581d" stroke-width="1.15" opacity="0.40"/>
+<path d="M88 328L136 306" stroke="#f2581d" stroke-width="1.10" opacity="0.39"/>
+<path d="M88 328L136 328" stroke="#f2581d" stroke-width="1.40" opacity="0.49"/>
+<path d="M88 328L136 350" stroke="#f2581d" stroke-width="0.88" opacity="0.31"/>
+<path d="M88 350L136 262" stroke="#f2581d" stroke-width="0.55" opacity="0.20"/>
+<path d="M88 350L136 284" stroke="#f2581d" stroke-width="0.54" opacity="0.20"/>
+<path d="M88 350L136 306" stroke="#f2581d" stroke-width="0.57" opacity="0.21"/>
+<path d="M88 350L136 328" stroke="#f2581d" stroke-width="1.28" opacity="0.45"/>
+<path d="M88 350L136 350" stroke="#f2581d" stroke-width="1.01" opacity="0.36"/>
+<path d="M136 262L184 284" stroke="#f2581d" stroke-width="1.77" opacity="0.61"/>
+<path d="M136 262L184 306" stroke="#f2581d" stroke-width="1.25" opacity="0.44"/>
+<path d="M136 262L184 328" stroke="#f2581d" stroke-width="1.60" opacity="0.55"/>
+<path d="M136 284L184 284" stroke="#f2581d" stroke-width="2.07" opacity="0.71"/>
+<path d="M136 284L184 306" stroke="#f2581d" stroke-width="0.50" opacity="0.19"/>
+<path d="M136 284L184 328" stroke="#f2581d" stroke-width="0.42" opacity="0.16"/>
+<path d="M136 306L184 284" stroke="#f2581d" stroke-width="0.63" opacity="0.23"/>
+<path d="M136 306L184 306" stroke="#f2581d" stroke-width="1.05" opacity="0.37"/>
+<path d="M136 306L184 328" stroke="#f2581d" stroke-width="1.37" opacity="0.48"/>
+<path d="M136 328L184 284" stroke="#f2581d" stroke-width="1.66" opacity="0.57"/>
+<path d="M136 328L184 306" stroke="#f2581d" stroke-width="0.99" opacity="0.35"/>
+<path d="M136 328L184 328" stroke="#f2581d" stroke-width="2.04" opacity="0.70"/>
+<path d="M136 350L184 284" stroke="#f2581d" stroke-width="0.40" opacity="0.15"/>
+<path d="M136 350L184 306" stroke="#f2581d" stroke-width="1.82" opacity="0.63"/>
+<path d="M136 350L184 328" stroke="#f2581d" stroke-width="0.75" opacity="0.27"/>
+<circle cx="40" cy="284" r="7" class="cell"/>
+<circle cx="40" cy="306" r="7" class="cell"/>
+<circle cx="40" cy="328" r="7" class="cell"/>
+<circle cx="88" cy="262" r="7" class="cell"/>
+<circle cx="88" cy="284" r="7" class="cell"/>
+<circle cx="88" cy="306" r="7" class="cell"/>
+<circle cx="88" cy="328" r="7" class="cell"/>
+<circle cx="88" cy="350" r="7" class="cell"/>
+<circle cx="136" cy="262" r="7" class="cell"/>
+<circle cx="136" cy="284" r="7" class="cell"/>
+<circle cx="136" cy="306" r="7" class="cell"/>
+<circle cx="136" cy="328" r="7" class="cell"/>
+<circle cx="136" cy="350" r="7" class="cell"/>
+<circle cx="184" cy="284" r="7" class="cell"/>
+<circle cx="184" cy="306" r="7" class="cell"/>
+<circle cx="184" cy="328" r="7" class="cell"/>
+<path class="wire" d="M200 306H416" marker-end="url(#lfw-ah)"/>
+<rect x="226" y="278" width="164" height="22" rx="2" class="cell"/>
+<text class="m" x="308" y="289" font-size="12" text-anchor="middle" dominant-baseline="central">get pods</text>
+<rect x="420" y="254" width="150" height="104" rx="2" class="cell"/>
+<g class="once">
+<text class="m" x="495" y="306" font-size="12" text-anchor="middle" dominant-baseline="central">web 0/1 Pending</text>
+</g>
+<g class="back"><path class="wire" d="M420 338H200" marker-end="url(#lfw-ah)"/>
+<text class="m mu" x="308" y="352" font-size="12" text-anchor="middle" dominant-baseline="central">returns at once</text>
+</g>
+<g class="next"><rect x="600" y="294" width="130" height="24" rx="12" style="fill:#30ba78"/>
+<text class="m" x="665" y="306" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">next step</text>
+</g>
+<rect x="0" y="384" width="760" height="96" rx="2" class="card"/>
+<text class="" x="16" y="404" font-size="13" text-anchor="start" dominant-baseline="central" font-weight="600">84 tasks, 1,260 attempts each</text>
+<text class="m" x="16" y="428" font-size="13" text-anchor="start" dominant-baseline="central">first prompt</text>
+<rect class="v1" x="150.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="159.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="168.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="178.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="187.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="197.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="206.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="215.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="225.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="234.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="244.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="253.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="262.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="272.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="281.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="291.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="300.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="309.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="319.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="328.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="338.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="347.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="356.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="366.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="375.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="385.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="394.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="403.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="413.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="422.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="432.0" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="441.4" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="450.8" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="460.2" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v1" x="469.6" y="419" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<text class="m" x="492" y="428" font-size="13" text-anchor="start" dominant-baseline="central">35 blocked</text>
+<text class="m" x="744" y="428" font-size="13" text-anchor="end" dominant-baseline="central">pass rate 95.0%</text>
+<text class="m" x="16" y="456" font-size="13" text-anchor="start" dominant-baseline="central">with the rules</text>
+<rect class="v2" x="150.0" y="447" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v2" x="159.4" y="447" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v2" x="168.8" y="447" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v2" x="178.2" y="447" width="7" height="18" fill="#d92d20" stroke="#d92d20"/>
+<rect class="v2" x="187.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="197.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="206.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="215.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="225.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="234.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="244.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="253.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="262.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="272.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="281.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="291.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="300.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="309.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="319.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="328.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="338.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="347.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="356.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="366.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="375.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="385.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="394.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="403.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="413.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="422.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="432.0" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="441.4" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="450.8" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="460.2" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<rect class="v2" x="469.6" y="447" width="7" height="18" fill="none" stroke="var(--mute)"/>
+<text class="m" x="492" y="456" font-size="13" text-anchor="start" dominant-baseline="central">4 blocked</text>
+<text class="m" x="744" y="456" font-size="13" text-anchor="end" dominant-baseline="central">pass rate 95.5%</text>
+<rect class="hit0" x="0" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="256" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="512" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+</svg>

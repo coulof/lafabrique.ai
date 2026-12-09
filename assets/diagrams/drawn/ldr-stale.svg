@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 340" class="lf-diagram lfst" role="img">
+  <title>The stale object: the clean-up forgets the route created by the first attempt, so the second attempt finds it, writes nothing and still passes</title>
+  <style>
+    .lfst{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfst text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfst .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfst .mu{fill:var(--mute)}
+    .lfst .card{fill:var(--card)}
+    .lfst .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfst .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lfst .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfst .bar,.lfst .flow{opacity:0}
+    @keyframes lfst-s0{0%{opacity:0}1%{opacity:1}25%{opacity:1}27%{opacity:0}100%{opacity:0}}
+    .lfst .s0{animation:lfst-s0 12s linear infinite}
+    @keyframes lfst-s1{0%{opacity:0}25%{opacity:0}27%{opacity:1}49%{opacity:1}51%{opacity:0}100%{opacity:0}}
+    .lfst .s1{animation:lfst-s1 12s linear infinite}
+    @keyframes lfst-s2{0%{opacity:0}49%{opacity:0}51%{opacity:1}75%{opacity:1}77%{opacity:0}100%{opacity:0}}
+    .lfst .s2{animation:lfst-s2 12s linear infinite}
+    @keyframes lfst-s3{0%{opacity:0}75%{opacity:0}77%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfst .s3{animation:lfst-s3 12s linear infinite}
+    @keyframes lfst-route{0%{opacity:0}12%{opacity:0}14%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfst .route{animation:lfst-route 12s linear infinite}
+    @keyframes lfst-web{0%{opacity:1}30%{opacity:1}36%{opacity:0}52%{opacity:0}54%{opacity:1}100%{opacity:1}}
+    .lfst .web{animation:lfst-web 12s linear infinite}
+    @keyframes lfst-make{0%{opacity:0}6%{opacity:0}8%{opacity:1}24%{opacity:1}26%{opacity:0}100%{opacity:0}}
+    .lfst .make{animation:lfst-make 12s linear infinite}
+    @keyframes lfst-look{0%{opacity:0}56%{opacity:0}58%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfst .look{animation:lfst-look 12s linear infinite}
+    @keyframes lfst-found{0%{opacity:0}64%{opacity:0}66%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfst .found{animation:lfst-found 12s linear infinite}
+    @keyframes lfst-miss{0%{opacity:0}38%{opacity:0}40%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfst .miss{animation:lfst-miss 12s linear infinite}
+    @keyframes lfst-verdict{0%{opacity:.12}80%{opacity:.12}82%{opacity:1}97%{opacity:1}99%{opacity:.12}100%{opacity:.12}}
+    .lfst .verdict{animation:lfst-verdict 12s linear infinite}
+    .lfst:has(.hit0:focus) *{animation:none!important}
+    .lfst:has(.hit0:focus) .s0{opacity:1!important;}
+    .lfst:has(.hit0:focus) .s1{opacity:0!important;}
+    .lfst:has(.hit0:focus) .s2{opacity:0!important;}
+    .lfst:has(.hit0:focus) .s3{opacity:0!important;}
+    .lfst:has(.hit0:focus) .route{opacity:1!important;}
+    .lfst:has(.hit0:focus) .web{opacity:1!important;}
+    .lfst:has(.hit0:focus) .make{opacity:1!important;}
+    .lfst:has(.hit0:focus) .look{opacity:0!important;}
+    .lfst:has(.hit0:focus) .found{opacity:0!important;}
+    .lfst:has(.hit0:focus) .miss{opacity:0!important;}
+    .lfst:has(.hit0:focus) .verdict{opacity:.12!important;}
+    .lfst:has(.hit0:focus) .flow{opacity:0!important}
+    .lfst:has(.hit1:focus) *{animation:none!important}
+    .lfst:has(.hit1:focus) .s0{opacity:0!important;}
+    .lfst:has(.hit1:focus) .s1{opacity:1!important;}
+    .lfst:has(.hit1:focus) .s2{opacity:0!important;}
+    .lfst:has(.hit1:focus) .s3{opacity:0!important;}
+    .lfst:has(.hit1:focus) .route{opacity:1!important;}
+    .lfst:has(.hit1:focus) .web{opacity:0!important;}
+    .lfst:has(.hit1:focus) .make{opacity:0!important;}
+    .lfst:has(.hit1:focus) .look{opacity:0!important;}
+    .lfst:has(.hit1:focus) .found{opacity:0!important;}
+    .lfst:has(.hit1:focus) .miss{opacity:1!important;}
+    .lfst:has(.hit1:focus) .verdict{opacity:.12!important;}
+    .lfst:has(.hit1:focus) .flow{opacity:0!important}
+    .lfst:has(.hit2:focus) *{animation:none!important}
+    .lfst:has(.hit2:focus) .s0{opacity:0!important;}
+    .lfst:has(.hit2:focus) .s1{opacity:0!important;}
+    .lfst:has(.hit2:focus) .s2{opacity:1!important;}
+    .lfst:has(.hit2:focus) .s3{opacity:0!important;}
+    .lfst:has(.hit2:focus) .route{opacity:1!important;}
+    .lfst:has(.hit2:focus) .web{opacity:1!important;}
+    .lfst:has(.hit2:focus) .make{opacity:0!important;}
+    .lfst:has(.hit2:focus) .look{opacity:1!important;}
+    .lfst:has(.hit2:focus) .found{opacity:1!important;}
+    .lfst:has(.hit2:focus) .miss{opacity:1!important;}
+    .lfst:has(.hit2:focus) .verdict{opacity:.12!important;}
+    .lfst:has(.hit2:focus) .flow{opacity:0!important}
+    .lfst:has(.hit3:focus) *{animation:none!important}
+    .lfst:has(.hit3:focus) .s0{opacity:0!important;}
+    .lfst:has(.hit3:focus) .s1{opacity:0!important;}
+    .lfst:has(.hit3:focus) .s2{opacity:0!important;}
+    .lfst:has(.hit3:focus) .s3{opacity:1!important;}
+    .lfst:has(.hit3:focus) .route{opacity:1!important;}
+    .lfst:has(.hit3:focus) .web{opacity:1!important;}
+    .lfst:has(.hit3:focus) .make{opacity:0!important;}
+    .lfst:has(.hit3:focus) .look{opacity:1!important;}
+    .lfst:has(.hit3:focus) .found{opacity:1!important;}
+    .lfst:has(.hit3:focus) .miss{opacity:1!important;}
+    .lfst:has(.hit3:focus) .verdict{opacity:1!important;}
+    .lfst:has(.hit3:focus) .flow{opacity:0!important}
+    .lfst:has(.hit0:hover) *{animation:none!important}
+    .lfst:has(.hit0:hover) .s0{opacity:1!important;}
+    .lfst:has(.hit0:hover) .s1{opacity:0!important;}
+    .lfst:has(.hit0:hover) .s2{opacity:0!important;}
+    .lfst:has(.hit0:hover) .s3{opacity:0!important;}
+    .lfst:has(.hit0:hover) .route{opacity:1!important;}
+    .lfst:has(.hit0:hover) .web{opacity:1!important;}
+    .lfst:has(.hit0:hover) .make{opacity:1!important;}
+    .lfst:has(.hit0:hover) .look{opacity:0!important;}
+    .lfst:has(.hit0:hover) .found{opacity:0!important;}
+    .lfst:has(.hit0:hover) .miss{opacity:0!important;}
+    .lfst:has(.hit0:hover) .verdict{opacity:.12!important;}
+    .lfst:has(.hit0:hover) .flow{opacity:0!important}
+    .lfst:has(.hit1:hover) *{animation:none!important}
+    .lfst:has(.hit1:hover) .s0{opacity:0!important;}
+    .lfst:has(.hit1:hover) .s1{opacity:1!important;}
+    .lfst:has(.hit1:hover) .s2{opacity:0!important;}
+    .lfst:has(.hit1:hover) .s3{opacity:0!important;}
+    .lfst:has(.hit1:hover) .route{opacity:1!important;}
+    .lfst:has(.hit1:hover) .web{opacity:0!important;}
+    .lfst:has(.hit1:hover) .make{opacity:0!important;}
+    .lfst:has(.hit1:hover) .look{opacity:0!important;}
+    .lfst:has(.hit1:hover) .found{opacity:0!important;}
+    .lfst:has(.hit1:hover) .miss{opacity:1!important;}
+    .lfst:has(.hit1:hover) .verdict{opacity:.12!important;}
+    .lfst:has(.hit1:hover) .flow{opacity:0!important}
+    .lfst:has(.hit2:hover) *{animation:none!important}
+    .lfst:has(.hit2:hover) .s0{opacity:0!important;}
+    .lfst:has(.hit2:hover) .s1{opacity:0!important;}
+    .lfst:has(.hit2:hover) .s2{opacity:1!important;}
+    .lfst:has(.hit2:hover) .s3{opacity:0!important;}
+    .lfst:has(.hit2:hover) .route{opacity:1!important;}
+    .lfst:has(.hit2:hover) .web{opacity:1!important;}
+    .lfst:has(.hit2:hover) .make{opacity:0!important;}
+    .lfst:has(.hit2:hover) .look{opacity:1!important;}
+    .lfst:has(.hit2:hover) .found{opacity:1!important;}
+    .lfst:has(.hit2:hover) .miss{opacity:1!important;}
+    .lfst:has(.hit2:hover) .verdict{opacity:.12!important;}
+    .lfst:has(.hit2:hover) .flow{opacity:0!important}
+    .lfst:has(.hit3:hover) *{animation:none!important}
+    .lfst:has(.hit3:hover) .s0{opacity:0!important;}
+    .lfst:has(.hit3:hover) .s1{opacity:0!important;}
+    .lfst:has(.hit3:hover) .s2{opacity:0!important;}
+    .lfst:has(.hit3:hover) .s3{opacity:1!important;}
+    .lfst:has(.hit3:hover) .route{opacity:1!important;}
+    .lfst:has(.hit3:hover) .web{opacity:1!important;}
+    .lfst:has(.hit3:hover) .make{opacity:0!important;}
+    .lfst:has(.hit3:hover) .look{opacity:1!important;}
+    .lfst:has(.hit3:hover) .found{opacity:1!important;}
+    .lfst:has(.hit3:hover) .miss{opacity:1!important;}
+    .lfst:has(.hit3:hover) .verdict{opacity:1!important;}
+    .lfst:has(.hit3:hover) .flow{opacity:0!important}
+    .lfst:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfst *{animation:none!important}}
+  </style>
+  <defs><marker id="lfst-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="184" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="92" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 attempt one</text>
+<rect x="192" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="192" y="23" width="184" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="284" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 clean up</text>
+<rect x="384" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="384" y="23" width="184" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="476" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 attempt two</text>
+<rect x="576" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="576" y="23" width="184" height="3" class="bar s3" fill="#f2581d"/>
+<text class="m" x="668" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">4 verdict</text>
+<rect x="0" y="42" width="200" height="220" rx="2" class="card"/>
+<text class="" x="100" y="62" font-size="15" text-anchor="middle" dominant-baseline="central" font-weight="600">the model</text>
+<path d="M40 130L80 100" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M40 130L80 130" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M40 130L80 160" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M40 130L80 190" stroke="#f2581d" stroke-width="1.92" opacity="0.66"/>
+<path d="M40 130L80 220" stroke="#f2581d" stroke-width="0.66" opacity="0.24"/>
+<path d="M40 160L80 100" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M40 160L80 130" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M40 160L80 160" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M40 160L80 190" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M40 160L80 220" stroke="#f2581d" stroke-width="1.92" opacity="0.66"/>
+<path d="M40 190L80 100" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M40 190L80 130" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M40 190L80 160" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M40 190L80 190" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M40 190L80 220" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M80 100L120 100" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M80 100L120 130" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M80 100L120 160" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M80 100L120 190" stroke="#f2581d" stroke-width="1.92" opacity="0.66"/>
+<path d="M80 100L120 220" stroke="#f2581d" stroke-width="0.66" opacity="0.24"/>
+<path d="M80 130L120 100" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M80 130L120 130" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M80 130L120 160" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M80 130L120 190" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M80 130L120 220" stroke="#f2581d" stroke-width="1.92" opacity="0.66"/>
+<path d="M80 160L120 100" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M80 160L120 130" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M80 160L120 160" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M80 160L120 190" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M80 160L120 220" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M80 190L120 100" stroke="#f2581d" stroke-width="0.48" opacity="0.18"/>
+<path d="M80 190L120 130" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M80 190L120 160" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M80 190L120 190" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M80 190L120 220" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M80 220L120 100" stroke="#f2581d" stroke-width="1.74" opacity="0.60"/>
+<path d="M80 220L120 130" stroke="#f2581d" stroke-width="0.48" opacity="0.18"/>
+<path d="M80 220L120 160" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M80 220L120 190" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M80 220L120 220" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M120 100L160 130" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M120 100L160 160" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M120 100L160 190" stroke="#f2581d" stroke-width="1.38" opacity="0.48"/>
+<path d="M120 130L160 130" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M120 130L160 160" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M120 130L160 190" stroke="#f2581d" stroke-width="0.84" opacity="0.30"/>
+<path d="M120 160L160 130" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M120 160L160 160" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M120 160L160 190" stroke="#f2581d" stroke-width="0.30" opacity="0.12"/>
+<path d="M120 190L160 130" stroke="#f2581d" stroke-width="0.48" opacity="0.18"/>
+<path d="M120 190L160 160" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<path d="M120 190L160 190" stroke="#f2581d" stroke-width="1.56" opacity="0.54"/>
+<path d="M120 220L160 130" stroke="#f2581d" stroke-width="1.74" opacity="0.60"/>
+<path d="M120 220L160 160" stroke="#f2581d" stroke-width="0.48" opacity="0.18"/>
+<path d="M120 220L160 190" stroke="#f2581d" stroke-width="1.02" opacity="0.36"/>
+<circle cx="40" cy="130" r="7" class="cell"/>
+<circle cx="40" cy="160" r="7" class="cell"/>
+<circle cx="40" cy="190" r="7" class="cell"/>
+<circle cx="80" cy="100" r="7" class="cell"/>
+<circle cx="80" cy="130" r="7" class="cell"/>
+<circle cx="80" cy="160" r="7" class="cell"/>
+<circle cx="80" cy="190" r="7" class="cell"/>
+<circle cx="80" cy="220" r="7" class="cell"/>
+<circle cx="120" cy="100" r="7" class="cell"/>
+<circle cx="120" cy="130" r="7" class="cell"/>
+<circle cx="120" cy="160" r="7" class="cell"/>
+<circle cx="120" cy="190" r="7" class="cell"/>
+<circle cx="120" cy="220" r="7" class="cell"/>
+<circle cx="160" cy="130" r="7" class="cell"/>
+<circle cx="160" cy="160" r="7" class="cell"/>
+<circle cx="160" cy="190" r="7" class="cell"/>
+<rect x="420" y="42" width="340" height="220" rx="2" class="card"/>
+<text class="" x="590" y="62" font-size="15" text-anchor="middle" dominant-baseline="central" font-weight="600">kind cluster</text>
+<g class="route">
+<rect x="480" y="112" width="220" height="56" rx="2" class="cell"/>
+<text class="m" x="590" y="140" font-size="13" text-anchor="middle" dominant-baseline="central">GRPCRoute "echo"</text>
+</g>
+<g class="web">
+<rect x="480" y="188" width="220" height="40" rx="2" class="cell"/>
+<text class="m" x="590" y="208" font-size="13" text-anchor="middle" dominant-baseline="central">Deployment, Service</text>
+</g>
+<g class="make">
+<path class="wire" d="M202 100H416" marker-end="url(#lfst-ah)"/>
+<text class="m" x="310" y="88" font-size="12" text-anchor="middle" dominant-baseline="central">apply GRPCRoute</text>
+</g>
+<g class="look">
+<path class="wire" d="M202 160H416" marker-end="url(#lfst-ah)"/>
+<text class="m" x="310" y="148" font-size="12" text-anchor="middle" dominant-baseline="central">get grpcroute</text>
+</g>
+<g class="found">
+<path class="wire" d="M418 220H204" marker-end="url(#lfst-ah)"/>
+<text class="m" x="310" y="208" font-size="12" text-anchor="middle" dominant-baseline="central">it already exists</text>
+</g>
+<g class="miss">
+<g class=""><rect x="450" y="232" width="280" height="24" rx="12" style="fill:#d92d20"/>
+<text class="m" x="590" y="244" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">reset list forgot GRPCRoute</text>
+</g>
+</g>
+<rect x="0" y="276" width="760" height="56" rx="2" class="card"/>
+<g class="verdict">
+<g class=""><rect x="25" y="292" width="150" height="24" rx="12" style="fill:#30ba78"/>
+<text class="m" x="100" y="304" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">✓ PASS</text>
+</g>
+<text class="m" x="200" y="304" font-size="13" text-anchor="start" dominant-baseline="central">the verifier finds the route. The second attempt wrote nothing.</text>
+</g>
+<rect class="hit0" x="0" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="192" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="384" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+<rect class="hit3" x="576" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 4"/>
+</svg>

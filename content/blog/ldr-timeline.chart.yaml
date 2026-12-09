@@ -1,0 +1,10 @@
+# by hand, from llm-k8s: eval/reports/phase-4-sft-report.md, models/*/run.json (local, gitignored)
+type: timeline
+title: Training runs of the first loop and how long each took
+events:
+  - {when: "13 Oct", what: "SFT run 1, 12 steps", elapsed: "59 s"}
+  - {when: "13 Oct", what: "SFT run 2, 264 steps", elapsed: "5 min"}
+  - {when: "13 to 14 Oct", what: "SFT runs 3 to 6", elapsed: "not recorded"}
+  - {when: "14 Oct 07:05", what: "GRPO, no training step taken", elapsed: "5 min", mark: true}
+  - {when: "14 Oct 07:57", what: "SFT run 7, 258 steps", elapsed: "30 min", mark: true}
+source: [eval/reports/phase-4-sft-report.md, models/sft-qwen-1.5b/run.json, models/grpo-qwen-1.5b/run.json]

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="84 -3 592 335" class="lf-diagram" role="img">
+  <title>Every task is checked by an oracle and a do-nothing agent</title>
+  <style>
+    .lf-diagram{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lf-diagram text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lf-diagram .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lf-diagram .edge{fill:none;stroke:var(--ink,#101214);stroke-width:1.5}
+    .lf-diagram .label rect{fill:var(--bg,#ffffff)} .lf-diagram .label text{fill:var(--mute,#5f646c)}
+    .lf-diagram .q rect{fill:var(--card,#f2f3f5)}
+  </style>
+  <defs><marker id="lf-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink,#101214)"/></marker></defs>
+  <!-- edges: edit the d attribute to reroute; labels sit on the line -->
+  <g id="edge-task-oracle">
+    <path class="edge" d="M380.0 75.2 L380.0 100.0 L200.0 100.0 L200.0 124.8" marker-end="url(#lf-ah)"/>
+  </g>
+  <g id="edge-task-noop">
+    <path class="edge" d="M380.0 75.2 L380.0 100.0 L560.0 100.0 L560.0 124.8" marker-end="url(#lf-ah)"/>
+  </g>
+  <g id="edge-oracle-solv">
+    <path class="edge" d="M200.0 195.2 L200.0 256.1" marker-end="url(#lf-ah)"/>
+  </g>
+  <g id="edge-noop-real">
+    <path class="edge" d="M560.0 195.2 L560.0 256.1" marker-end="url(#lf-ah)"/>
+  </g>
+  <!-- nodes: move a block by changing its rect x/y and the text x/y together -->
+  <g id="node-task" class="q">
+    <rect x="271.8" y="4.8" width="216.5" height="70.5" rx="2"/>
+    <text x="380.0" y="40.0" font-size="15" text-anchor="middle" dominant-baseline="central" font-weight="500">A new task</text>
+  </g>
+  <g id="node-oracle" class="q">
+    <rect x="91.8" y="124.8" width="216.5" height="70.5" rx="2"/>
+    <text x="200.0" y="150.5" font-size="15" text-anchor="middle" dominant-baseline="central">Oracle</text>
+    <text class="m" x="200.0" y="171.8" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--mute,#5f646c)">replays the reference fix</text>
+  </g>
+  <g id="node-noop" class="q">
+    <rect x="451.8" y="124.8" width="216.5" height="70.5" rx="2"/>
+    <text x="560.0" y="150.5" font-size="15" text-anchor="middle" dominant-baseline="central">Noop agent</text>
+    <text class="m" x="560.0" y="171.8" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:var(--mute,#5f646c)">does nothing</text>
+  </g>
+  <g id="node-solv" class="o">
+    <rect x="109.0" y="256.1" width="182.0" height="67.9" rx="2" fill="#30ba78"/>
+    <text class="m" x="200.0" y="280.5" font-size="13" text-anchor="middle" dominant-baseline="central" letter-spacing="0.06em" style="fill:#0f1115">MUST PASS</text>
+    <text class="m" x="200.0" y="300.4" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115;opacity:.75">the task is solvable</text>
+  </g>
+  <g id="node-real" class="o">
+    <rect x="469.0" y="256.1" width="182.0" height="67.9" rx="2" fill="#f2581d"/>
+    <text class="m" x="560.0" y="280.5" font-size="13" text-anchor="middle" dominant-baseline="central" letter-spacing="0.06em" style="fill:#0f1115">MUST FAIL</text>
+    <text class="m" x="560.0" y="300.4" font-size="11.5" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115;opacity:.75">the fault is real</text>
+  </g>
+</svg>

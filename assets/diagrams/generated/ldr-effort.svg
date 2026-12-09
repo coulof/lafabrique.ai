@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 138" class="lf-diagram lfc-ldr-effort" role="img">
+  <title>Pass rate by reasoning effort, one evaluation run each</title>
+  <style>
+    .lfc-ldr-effort{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33)}
+    .lfc-ldr-effort text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lfc-ldr-effort .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfc-ldr-effort .mu{fill:var(--mute,#5f646c)}
+    .lfc-ldr-effort .hair{stroke:var(--hair,#dfe1e5);stroke-width:1}
+  </style>
+  <defs><pattern id="lfc-ldr-effort-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#f2581d" stroke-width="3"/></pattern></defs>
+  <text class="m mu" x="0" y="21" font-size="14" dominant-baseline="central">Reasoning effort, same 84 tasks, same seed</text><path class="hair" d="M0 32H720"/>
+  <g class="row r0"><title>none: 94.8% (239/252)</title><rect x="0" y="38" width="720" height="32" fill="transparent"/><text x="220" y="54.0" font-size="15" text-anchor="end" dominant-baseline="central">none</text><path d="M230 45.0h337.3q4 0 4 4v10q0 4 -4 4h-337.3z" fill="var(--mute,#5f646c)"/><text class="m" x="579.3" y="54.0" font-size="14" dominant-baseline="central">94.8%<tspan class="mu" dx="8" font-size="12">239/252</tspan></text></g>
+  <g class="row r1"><title>low: 94.8% (239/252)</title><rect x="0" y="70" width="720" height="32" fill="transparent"/><text x="220" y="86.0" font-size="15" text-anchor="end" dominant-baseline="central">low</text><path d="M230 77.0h337.3q4 0 4 4v10q0 4 -4 4h-337.3z" fill="var(--mute,#5f646c)"/><text class="m" x="579.3" y="86.0" font-size="14" dominant-baseline="central">94.8%<tspan class="mu" dx="8" font-size="12">239/252</tspan></text></g>
+  <g class="row r2"><title>high: 89.3% (225/252)</title><rect x="0" y="102" width="720" height="32" fill="transparent"/><text x="220" y="118.0" font-size="15" text-anchor="end" dominant-baseline="central">high</text><path d="M230 109.0h317.5q4 0 4 4v10q0 4 -4 4h-317.5z" fill="#f2581d"/><text class="m" x="559.5" y="118.0" font-size="14" dominant-baseline="central">89.3%<tspan class="mu" dx="8" font-size="12">225/252</tspan></text></g>
+</svg>

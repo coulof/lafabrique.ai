@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" class="lf-diagram lf-play lfc-ldr-grpo-v2" role="img">
+  <title>Dev pass rate during the second GRPO run, which made the model worse</title>
+  <style>
+    .lfc-ldr-grpo-v2{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33)}
+    .lfc-ldr-grpo-v2 text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214);font-size:14px}
+    .lfc-ldr-grpo-v2 .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfc-ldr-grpo-v2 .mu{fill:var(--mute,#5f646c)}
+    .lfc-ldr-grpo-v2 .sm{font-size:12px}
+    .lfc-ldr-grpo-v2 .big{font-size:28px;font-weight:500}
+    .lfc-ldr-grpo-v2 .hair{stroke:var(--hair,#dfe1e5);stroke-width:1;fill:none}
+    .lfc-ldr-grpo-v2 .ink{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+    .lfc-ldr-grpo-v2.armed .st{opacity:0}
+    .lfc-ldr-grpo-v2.armed.play .st{animation:lfc-ldr-grpo-v2-in .4s ease-out both;animation-delay:calc(var(--i)*0.22s)}
+    .lfc-ldr-grpo-v2.armed.play .grow{animation:lfc-ldr-grpo-v2-grow 0.22s linear both;animation-delay:calc(var(--i)*0.22s)}
+    @keyframes lfc-ldr-grpo-v2-in{from{opacity:0}to{opacity:1}}
+    @keyframes lfc-ldr-grpo-v2-grow{from{opacity:1;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+    @media print,(prefers-reduced-motion:reduce){.lfc-ldr-grpo-v2 *{opacity:1!important;animation:none!important}}
+  </style>
+  <defs><pattern id="lfc-ldr-grpo-v2-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#f2581d" stroke-width="3"/></pattern></defs>
+  <path class="hair" d="M46 290.0H700"/><text x="38.0" y="294.0" class="m mu sm" text-anchor="end">0%</text>
+  <path class="hair" d="M46 230.0H700"/><text x="38.0" y="234.0" class="m mu sm" text-anchor="end">20%</text>
+  <path class="hair" d="M46 170.0H700"/><text x="38.0" y="174.0" class="m mu sm" text-anchor="end">40%</text>
+  <path class="hair" d="M46 110.0H700"/><text x="38.0" y="114.0" class="m mu sm" text-anchor="end">60%</text>
+  <path class="hair" d="M46 50.0H700"/><text x="38.0" y="54.0" class="m mu sm" text-anchor="end">80%</text>
+  <g class="st" style="--i:0"><title>start: 65.4% (pass@1, 81 attempts)</title><circle cx="111.4" cy="93.8" r="7" fill="#f2581d"/><text x="111.4" y="79.8" class="m" text-anchor="middle" data-count="65.4" data-decimals="1" data-suffix="%">65.4%</text><text x="111.4" y="328.0" class="sm" text-anchor="middle">start</text><text x="111.4" y="344.0" class="m mu sm" text-anchor="middle">13/24</text></g>
+  <line class="grow" x1="111.4" y1="93.8" x2="242.2" y2="108.5" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:1;transform-origin:111.4px 93.8px"/>
+  <g class="st" style="--i:2"><title>group 50: 60.5% (pass@1, 81 attempts)</title><circle cx="242.2" cy="108.5" r="7" fill="#f2581d"/><text x="242.2" y="94.5" class="m" text-anchor="middle" data-count="60.5" data-decimals="1" data-suffix="%">60.5%</text><text x="242.2" y="328.0" class="sm" text-anchor="middle">group 50</text><text x="242.2" y="344.0" class="m mu sm" text-anchor="middle">9/24</text></g>
+  <line class="grow" x1="242.2" y1="108.5" x2="373.0" y2="112.1" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:3;transform-origin:242.2px 108.5px"/>
+  <g class="st" style="--i:4"><title>group 100: 59.3% (pass@1, 81 attempts)</title><circle cx="373.0" cy="112.1" r="7" fill="#f2581d"/><text x="373.0" y="98.1" class="m" text-anchor="middle" data-count="59.3" data-decimals="1" data-suffix="%">59.3%</text><text x="373.0" y="328.0" class="sm" text-anchor="middle">group 100</text><text x="373.0" y="344.0" class="m mu sm" text-anchor="middle">8/24</text></g>
+  <line class="grow" x1="373.0" y1="112.1" x2="503.8" y2="134.3" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:5;transform-origin:373.0px 112.1px"/>
+  <g class="st" style="--i:6"><title>group 150: 51.9% (pass@1, 81 attempts)</title><circle cx="503.8" cy="134.3" r="7" fill="#f2581d"/><text x="503.8" y="120.3" class="m" text-anchor="middle" data-count="51.9" data-decimals="1" data-suffix="%">51.9%</text><text x="503.8" y="328.0" class="sm" text-anchor="middle">group 150</text><text x="503.8" y="344.0" class="m mu sm" text-anchor="middle">6/24</text></g>
+  <line class="grow" x1="503.8" y1="134.3" x2="634.6" y2="123.2" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:7;transform-origin:503.8px 134.3px"/>
+  <g class="st" style="--i:8"><title>group 200: 55.6% (pass@1, 81 attempts)</title><circle cx="634.6" cy="123.2" r="7" fill="#f2581d"/><text x="634.6" y="109.2" class="m" text-anchor="middle" data-count="55.6" data-decimals="1" data-suffix="%">55.6%</text><text x="634.6" y="328.0" class="sm" text-anchor="middle">group 200</text><text x="634.6" y="344.0" class="m mu sm" text-anchor="middle">5/24</text></g>
+  <path class="hair" d="M50.0 354H696.0"/><text x="373.0" y="370.0" class="mu sm" text-anchor="middle">under each point: troubleshooting tasks passed</text>
+</svg>

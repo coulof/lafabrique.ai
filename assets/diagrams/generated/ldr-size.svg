@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" class="lf-diagram lfc-ldr-size" role="img">
+  <title>Pass rate on 84 tasks by file size, full and pruned models</title>
+  <style>
+    .lfc-ldr-size{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33)}
+    .lfc-ldr-size text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214)}
+    .lfc-ldr-size .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfc-ldr-size .mu{fill:var(--mute,#5f646c)}
+    .lfc-ldr-size .hair{stroke:var(--hair,#dfe1e5);stroke-width:1}
+  </style>
+  <defs><pattern id="lfc-ldr-size-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#f2581d" stroke-width="3"/></pattern></defs>
+  <text class="m mu" x="0" y="21" font-size="14" dominant-baseline="central">Gate: 93.2% or more</text><path class="hair" d="M0 32H720"/>
+  <g class="row r0"><title>17.6 GB · full model: 95.2% (1199/1260)</title><rect x="0" y="38" width="720" height="32" fill="transparent"/><text x="220" y="54.0" font-size="15" text-anchor="end" dominant-baseline="central">17.6 GB · full model</text><path d="M230 45.0h338.7q4 0 4 4v10q0 4 -4 4h-338.7z" fill="var(--mute,#5f646c)"/><text class="m" x="580.7" y="54.0" font-size="14" dominant-baseline="central">95.2%<tspan class="mu" dx="8" font-size="12">1199/1260</tspan></text></g>
+  <g class="row r1"><title>14.5 GB · 103 experts: 93.6% (1179/1260)</title><rect x="0" y="70" width="720" height="32" fill="transparent"/><text x="220" y="86.0" font-size="15" text-anchor="end" dominant-baseline="central">14.5 GB · 103 experts</text><path d="M230 77.0h333.0q4 0 4 4v10q0 4 -4 4h-333.0z" fill="#f2581d"/><text class="m" x="575.0" y="86.0" font-size="14" dominant-baseline="central">93.6%<tspan class="mu" dx="8" font-size="12">1179/1260</tspan></text></g>
+  <g class="row r2"><title>9.7 GB · 64, recovered: 90.5% (228/252)</title><rect x="0" y="102" width="720" height="32" fill="transparent"/><text x="220" y="118.0" font-size="15" text-anchor="end" dominant-baseline="central">9.7 GB · 64, recovered</text><path d="M230 109.0h321.8q4 0 4 4v10q0 4 -4 4h-321.8z" fill="url(#lfc-ldr-size-h)" stroke="#f2581d" stroke-width="1.5"/><text class="m" x="563.8" y="118.0" font-size="14" dominant-baseline="central">90.5%<tspan class="mu" dx="8" font-size="12">228/252</tspan></text></g>
+  <g class="row r3"><title>9.7 GB · 64 experts, A: 87.4% (1101/1260)</title><rect x="0" y="134" width="720" height="32" fill="transparent"/><text x="220" y="150.0" font-size="15" text-anchor="end" dominant-baseline="central">9.7 GB · 64 experts, A</text><path d="M230 141.0h310.6q4 0 4 4v10q0 4 -4 4h-310.6z" fill="#f2581d"/><text class="m" x="552.6" y="150.0" font-size="14" dominant-baseline="central">87.4%<tspan class="mu" dx="8" font-size="12">1101/1260</tspan></text></g>
+  <g class="row r4"><title>9.7 GB · 64 experts, B: 76.7% (580/756)</title><rect x="0" y="166" width="720" height="32" fill="transparent"/><text x="220" y="182.0" font-size="15" text-anchor="end" dominant-baseline="central">9.7 GB · 64 experts, B</text><path d="M230 173.0h272.1q4 0 4 4v10q0 4 -4 4h-272.1z" fill="#f2581d"/><text class="m" x="514.1" y="182.0" font-size="14" dominant-baseline="central">76.7%<tspan class="mu" dx="8" font-size="12">580/756</tspan></text></g>
+</svg>

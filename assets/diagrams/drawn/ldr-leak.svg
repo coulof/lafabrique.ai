@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 422" class="lf-diagram lfk" role="img">
+  <title>The leak: an evaluation task is copied into the training data with three rephrasings, so the model passes it from memory and misses a task it never saw</title>
+  <style>
+    .lfk{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfk text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfk .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfk .mu{fill:var(--mute)}
+    .lfk .card{fill:var(--card)}
+    .lfk .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfk .wire{fill:none;stroke:var(--mute);stroke-width:1}
+    .lfk .strong{stroke:var(--ink);stroke-width:1.5}
+    .lfk .flow{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfk .bar,.lfk .flow{opacity:0}
+    @keyframes lfk-s0{0%{opacity:0}1%{opacity:1}21%{opacity:1}23%{opacity:0}100%{opacity:0}}
+    .lfk .s0{animation:lfk-s0 12s linear infinite}
+    @keyframes lfk-s1{0%{opacity:0}21%{opacity:0}23%{opacity:1}51%{opacity:1}53%{opacity:0}100%{opacity:0}}
+    .lfk .s1{animation:lfk-s1 12s linear infinite}
+    @keyframes lfk-s2{0%{opacity:0}51%{opacity:0}53%{opacity:1}75%{opacity:1}77%{opacity:0}100%{opacity:0}}
+    .lfk .s2{animation:lfk-s2 12s linear infinite}
+    @keyframes lfk-s3{0%{opacity:0}75%{opacity:0}77%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfk .s3{animation:lfk-s3 12s linear infinite}
+    @keyframes lfk-copy0{0%{opacity:0;transform:translateY(-106px)}3%{opacity:0;transform:translateY(-106px)}4%{opacity:1;transform:translateY(-106px)}9%{opacity:1;transform:translateY(0)}97%{opacity:1;transform:translateY(0)}99%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+    .lfk .copy0{animation:lfk-copy0 12s linear infinite}
+    @keyframes lfk-copy1{0%{opacity:0;transform:translateY(-143px)}7%{opacity:0;transform:translateY(-143px)}8%{opacity:1;transform:translateY(-143px)}13%{opacity:1;transform:translateY(0)}97%{opacity:1;transform:translateY(0)}99%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+    .lfk .copy1{animation:lfk-copy1 12s linear infinite}
+    @keyframes lfk-copy2{0%{opacity:0;transform:translateY(-180px)}11%{opacity:0;transform:translateY(-180px)}12%{opacity:1;transform:translateY(-180px)}17%{opacity:1;transform:translateY(0)}97%{opacity:1;transform:translateY(0)}99%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+    .lfk .copy2{animation:lfk-copy2 12s linear infinite}
+    @keyframes lfk-copy3{0%{opacity:0;transform:translateY(-217px)}15%{opacity:0;transform:translateY(-217px)}16%{opacity:1;transform:translateY(-217px)}21%{opacity:1;transform:translateY(0)}97%{opacity:1;transform:translateY(0)}99%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+    .lfk .copy3{animation:lfk-copy3 12s linear infinite}
+    @keyframes lfk-memory{0%{stroke-width:0px}2%{stroke-width:0px}24%{stroke-width:0px}29%{stroke-width:2px}31%{stroke-width:2px}36%{stroke-width:4px}38%{stroke-width:4px}43%{stroke-width:6px}45%{stroke-width:6px}50%{stroke-width:8px}97%{stroke-width:8px}99%{stroke-width:0px}100%{stroke-width:0px}}
+    .lfk .memory{animation:lfk-memory 12s linear infinite}
+    @keyframes lfk-learn{0%{opacity:0;stroke-dashoffset:14}22.5%{opacity:0;stroke-dashoffset:14}23%{opacity:1;stroke-dashoffset:14}28.5%{opacity:1;stroke-dashoffset:-100}29%{opacity:0;stroke-dashoffset:-100}29.5%{opacity:0;stroke-dashoffset:14}30%{opacity:1;stroke-dashoffset:14}35.5%{opacity:1;stroke-dashoffset:-100}36%{opacity:0;stroke-dashoffset:-100}36.5%{opacity:0;stroke-dashoffset:14}37%{opacity:1;stroke-dashoffset:14}42.5%{opacity:1;stroke-dashoffset:-100}43%{opacity:0;stroke-dashoffset:-100}43.5%{opacity:0;stroke-dashoffset:14}44%{opacity:1;stroke-dashoffset:14}49.5%{opacity:1;stroke-dashoffset:-100}50%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
+    .lfk .learn{animation:lfk-learn 12s linear infinite}
+    @keyframes lfk-exam{0%{opacity:0;stroke-dashoffset:14}54.5%{opacity:0;stroke-dashoffset:14}55%{opacity:1;stroke-dashoffset:14}60.5%{opacity:1;stroke-dashoffset:-100}61%{opacity:0;stroke-dashoffset:-100}62.5%{opacity:0;stroke-dashoffset:14}63%{opacity:1;stroke-dashoffset:14}68.5%{opacity:1;stroke-dashoffset:-100}69%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
+    .lfk .exam{animation:lfk-exam 12s linear infinite}
+    @keyframes lfk-fresh{0%{opacity:0;stroke-dashoffset:14}78.5%{opacity:0;stroke-dashoffset:14}79%{opacity:1;stroke-dashoffset:14}84.5%{opacity:1;stroke-dashoffset:-100}85%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}
+    .lfk .fresh{animation:lfk-fresh 12s linear infinite}
+    @keyframes lfk-ok{0%{opacity:.15}68%{opacity:.15}70%{opacity:1}97%{opacity:1}99%{opacity:.15}100%{opacity:.15}}
+    .lfk .ok{animation:lfk-ok 12s linear infinite}
+    @keyframes lfk-ko{0%{opacity:.15}85%{opacity:.15}87%{opacity:1}97%{opacity:1}99%{opacity:.15}100%{opacity:.15}}
+    .lfk .ko{animation:lfk-ko 12s linear infinite}
+    @keyframes lfk-score{0%{opacity:.15}70%{opacity:.15}72%{opacity:1}97%{opacity:1}99%{opacity:.15}100%{opacity:.15}}
+    .lfk .score{animation:lfk-score 12s linear infinite}
+    .lfk:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfk *{animation:none!important}}
+  </style>
+  <defs><marker id="lfk-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="184" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="92" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 copy</text>
+<rect x="192" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="192" y="23" width="184" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="284" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 study</text>
+<rect x="384" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="384" y="23" width="184" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="476" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 the exam</text>
+<rect x="576" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="576" y="23" width="184" height="3" class="bar s3" fill="#f2581d"/>
+<text class="m" x="668" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">4 a new task</text>
+<rect x="0" y="44" width="232" height="66" rx="2" class="card"/>
+<text class="m mu" x="116" y="64" font-size="12" text-anchor="middle" dominant-baseline="central">exam: 1 of 67 tasks</text>
+<text class="" x="116" y="90" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="600">"web does not start"</text>
+<rect x="0" y="134" width="232" height="190" rx="2" class="card"/>
+<text class="m mu" x="116" y="154" font-size="12" text-anchor="middle" dominant-baseline="central">textbook = training data</text>
+<g class="copy0">
+<rect x="14" y="170" width="204" height="30" rx="2" class="cell"/>
+<text class="m" x="116" y="185" font-size="12" text-anchor="middle" dominant-baseline="central">reference solution</text>
+</g>
+<g class="copy1">
+<rect x="14" y="207" width="204" height="30" rx="2" class="cell"/>
+<text class="m" x="116" y="222" font-size="12" text-anchor="middle" dominant-baseline="central">rephrasing 1</text>
+</g>
+<g class="copy2">
+<rect x="14" y="244" width="204" height="30" rx="2" class="cell"/>
+<text class="m" x="116" y="259" font-size="12" text-anchor="middle" dominant-baseline="central">rephrasing 2</text>
+</g>
+<g class="copy3">
+<rect x="14" y="281" width="204" height="30" rx="2" class="cell"/>
+<text class="m" x="116" y="296" font-size="12" text-anchor="middle" dominant-baseline="central">rephrasing 3</text>
+</g>
+<rect x="0" y="348" width="232" height="66" rx="2" class="card"/>
+<text class="m mu" x="116" y="368" font-size="12" text-anchor="middle" dominant-baseline="central">a task it never saw</text>
+<text class="" x="116" y="394" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="600">"fix the DNS policy"</text>
+<path d="M296 125L350 99" stroke="var(--mute)" stroke-width="0.77" opacity="0.20"/>
+<path d="M296 125L350 151" stroke="var(--mute)" stroke-width="1.42" opacity="0.35"/>
+<path d="M296 125L350 203" stroke="var(--mute)" stroke-width="1.42" opacity="0.34"/>
+<path d="M296 125L350 255" stroke="var(--mute)" stroke-width="1.67" opacity="0.40"/>
+<path d="M296 125L350 307" stroke="var(--mute)" stroke-width="0.66" opacity="0.18"/>
+<path d="M296 125L350 359" stroke="var(--mute)" stroke-width="0.73" opacity="0.19"/>
+<path d="M296 177L350 99" stroke="var(--mute)" stroke-width="0.60" opacity="0.17"/>
+<path d="M296 177L350 151" stroke="var(--mute)" stroke-width="0.72" opacity="0.19"/>
+<path d="M296 177L350 203" stroke="var(--mute)" stroke-width="1.50" opacity="0.36"/>
+<path d="M296 177L350 255" stroke="var(--mute)" stroke-width="0.58" opacity="0.16"/>
+<path d="M296 177L350 307" stroke="var(--mute)" stroke-width="1.19" opacity="0.29"/>
+<path d="M296 177L350 359" stroke="var(--mute)" stroke-width="0.71" opacity="0.19"/>
+<path d="M296 229L350 99" stroke="var(--mute)" stroke-width="0.83" opacity="0.22"/>
+<path d="M296 229L350 151" stroke="var(--mute)" stroke-width="1.04" opacity="0.26"/>
+<path d="M296 229L350 203" stroke="var(--mute)" stroke-width="1.65" opacity="0.40"/>
+<path d="M296 229L350 255" stroke="var(--mute)" stroke-width="1.30" opacity="0.32"/>
+<path d="M296 229L350 307" stroke="var(--mute)" stroke-width="0.40" opacity="0.12"/>
+<path d="M296 229L350 359" stroke="var(--mute)" stroke-width="0.80" opacity="0.21"/>
+<path d="M296 281L350 99" stroke="var(--mute)" stroke-width="0.60" opacity="0.17"/>
+<path d="M296 281L350 151" stroke="var(--mute)" stroke-width="1.70" opacity="0.41"/>
+<path d="M296 281L350 203" stroke="var(--mute)" stroke-width="1.61" opacity="0.39"/>
+<path d="M296 281L350 255" stroke="var(--mute)" stroke-width="1.61" opacity="0.39"/>
+<path d="M296 281L350 307" stroke="var(--mute)" stroke-width="1.64" opacity="0.39"/>
+<path d="M296 281L350 359" stroke="var(--mute)" stroke-width="1.51" opacity="0.37"/>
+<path d="M296 333L350 99" stroke="var(--mute)" stroke-width="1.82" opacity="0.43"/>
+<path d="M296 333L350 151" stroke="var(--mute)" stroke-width="1.59" opacity="0.38"/>
+<path d="M296 333L350 203" stroke="var(--mute)" stroke-width="0.77" opacity="0.20"/>
+<path d="M296 333L350 255" stroke="var(--mute)" stroke-width="1.67" opacity="0.40"/>
+<path d="M296 333L350 307" stroke="var(--mute)" stroke-width="1.12" opacity="0.28"/>
+<path d="M296 333L350 359" stroke="var(--mute)" stroke-width="1.53" opacity="0.37"/>
+<path d="M350 99L404 99" stroke="var(--mute)" stroke-width="1.24" opacity="0.31"/>
+<path d="M350 99L404 151" stroke="var(--mute)" stroke-width="1.03" opacity="0.26"/>
+<path d="M350 99L404 203" stroke="var(--mute)" stroke-width="0.93" opacity="0.24"/>
+<path d="M350 99L404 255" stroke="var(--mute)" stroke-width="1.03" opacity="0.26"/>
+<path d="M350 99L404 307" stroke="var(--mute)" stroke-width="0.86" opacity="0.22"/>
+<path d="M350 99L404 359" stroke="var(--mute)" stroke-width="0.56" opacity="0.16"/>
+<path d="M350 151L404 99" stroke="var(--mute)" stroke-width="1.63" opacity="0.39"/>
+<path d="M350 151L404 151" stroke="var(--mute)" stroke-width="1.59" opacity="0.38"/>
+<path d="M350 151L404 203" stroke="var(--mute)" stroke-width="1.88" opacity="0.45"/>
+<path d="M350 151L404 255" stroke="var(--mute)" stroke-width="1.43" opacity="0.35"/>
+<path d="M350 151L404 307" stroke="var(--mute)" stroke-width="1.22" opacity="0.30"/>
+<path d="M350 151L404 359" stroke="var(--mute)" stroke-width="1.52" opacity="0.37"/>
+<path d="M350 203L404 99" stroke="var(--mute)" stroke-width="0.58" opacity="0.16"/>
+<path d="M350 203L404 151" stroke="var(--mute)" stroke-width="1.41" opacity="0.34"/>
+<path d="M350 203L404 203" stroke="var(--mute)" stroke-width="1.05" opacity="0.26"/>
+<path d="M350 203L404 255" stroke="var(--mute)" stroke-width="0.65" opacity="0.18"/>
+<path d="M350 203L404 307" stroke="var(--mute)" stroke-width="0.69" opacity="0.18"/>
+<path d="M350 203L404 359" stroke="var(--mute)" stroke-width="1.17" opacity="0.29"/>
+<path d="M350 255L404 99" stroke="var(--mute)" stroke-width="0.77" opacity="0.20"/>
+<path d="M350 255L404 151" stroke="var(--mute)" stroke-width="1.08" opacity="0.27"/>
+<path d="M350 255L404 203" stroke="var(--mute)" stroke-width="1.30" opacity="0.32"/>
+<path d="M350 255L404 255" stroke="var(--mute)" stroke-width="0.98" opacity="0.25"/>
+<path d="M350 255L404 307" stroke="var(--mute)" stroke-width="0.58" opacity="0.16"/>
+<path d="M350 255L404 359" stroke="var(--mute)" stroke-width="1.13" opacity="0.28"/>
+<path d="M350 307L404 99" stroke="var(--mute)" stroke-width="0.74" opacity="0.20"/>
+<path d="M350 307L404 151" stroke="var(--mute)" stroke-width="0.74" opacity="0.20"/>
+<path d="M350 307L404 203" stroke="var(--mute)" stroke-width="0.68" opacity="0.18"/>
+<path d="M350 307L404 255" stroke="var(--mute)" stroke-width="0.94" opacity="0.24"/>
+<path d="M350 307L404 307" stroke="var(--mute)" stroke-width="0.49" opacity="0.14"/>
+<path d="M350 307L404 359" stroke="var(--mute)" stroke-width="1.37" opacity="0.33"/>
+<path d="M350 359L404 99" stroke="var(--mute)" stroke-width="1.83" opacity="0.43"/>
+<path d="M350 359L404 151" stroke="var(--mute)" stroke-width="0.97" opacity="0.25"/>
+<path d="M350 359L404 203" stroke="var(--mute)" stroke-width="1.47" opacity="0.36"/>
+<path d="M350 359L404 255" stroke="var(--mute)" stroke-width="1.80" opacity="0.43"/>
+<path d="M350 359L404 307" stroke="var(--mute)" stroke-width="0.45" opacity="0.13"/>
+<path d="M350 359L404 359" stroke="var(--mute)" stroke-width="0.60" opacity="0.16"/>
+<path d="M404 99L458 125" stroke="var(--mute)" stroke-width="1.61" opacity="0.39"/>
+<path d="M404 99L458 177" stroke="var(--mute)" stroke-width="1.65" opacity="0.40"/>
+<path d="M404 99L458 229" stroke="var(--mute)" stroke-width="1.35" opacity="0.33"/>
+<path d="M404 99L458 281" stroke="var(--mute)" stroke-width="0.62" opacity="0.17"/>
+<path d="M404 99L458 333" stroke="var(--mute)" stroke-width="1.01" opacity="0.25"/>
+<path d="M404 151L458 125" stroke="var(--mute)" stroke-width="1.70" opacity="0.41"/>
+<path d="M404 151L458 177" stroke="var(--mute)" stroke-width="1.73" opacity="0.41"/>
+<path d="M404 151L458 229" stroke="var(--mute)" stroke-width="1.60" opacity="0.38"/>
+<path d="M404 151L458 281" stroke="var(--mute)" stroke-width="0.69" opacity="0.19"/>
+<path d="M404 151L458 333" stroke="var(--mute)" stroke-width="1.68" opacity="0.40"/>
+<path d="M404 203L458 125" stroke="var(--mute)" stroke-width="0.95" opacity="0.24"/>
+<path d="M404 203L458 177" stroke="var(--mute)" stroke-width="1.47" opacity="0.36"/>
+<path d="M404 203L458 229" stroke="var(--mute)" stroke-width="0.59" opacity="0.16"/>
+<path d="M404 203L458 281" stroke="var(--mute)" stroke-width="1.86" opacity="0.44"/>
+<path d="M404 203L458 333" stroke="var(--mute)" stroke-width="1.30" opacity="0.32"/>
+<path d="M404 255L458 125" stroke="var(--mute)" stroke-width="1.48" opacity="0.36"/>
+<path d="M404 255L458 177" stroke="var(--mute)" stroke-width="0.70" opacity="0.19"/>
+<path d="M404 255L458 229" stroke="var(--mute)" stroke-width="1.32" opacity="0.32"/>
+<path d="M404 255L458 281" stroke="var(--mute)" stroke-width="1.26" opacity="0.31"/>
+<path d="M404 255L458 333" stroke="var(--mute)" stroke-width="1.28" opacity="0.31"/>
+<path d="M404 307L458 125" stroke="var(--mute)" stroke-width="0.93" opacity="0.24"/>
+<path d="M404 307L458 177" stroke="var(--mute)" stroke-width="1.49" opacity="0.36"/>
+<path d="M404 307L458 229" stroke="var(--mute)" stroke-width="0.90" opacity="0.23"/>
+<path d="M404 307L458 281" stroke="var(--mute)" stroke-width="0.83" opacity="0.22"/>
+<path d="M404 307L458 333" stroke="var(--mute)" stroke-width="0.63" opacity="0.17"/>
+<path d="M404 359L458 125" stroke="var(--mute)" stroke-width="1.42" opacity="0.34"/>
+<path d="M404 359L458 177" stroke="var(--mute)" stroke-width="0.55" opacity="0.15"/>
+<path d="M404 359L458 229" stroke="var(--mute)" stroke-width="0.72" opacity="0.19"/>
+<path d="M404 359L458 281" stroke="var(--mute)" stroke-width="0.49" opacity="0.14"/>
+<path d="M404 359L458 333" stroke="var(--mute)" stroke-width="1.36" opacity="0.33"/>
+<path class="memory" d="M296 125 L350 151 L404 151 L458 125" fill="none" stroke="#f2581d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="296" cy="125" r="10" class="cell"/>
+<circle cx="296" cy="177" r="10" class="cell"/>
+<circle cx="296" cy="229" r="10" class="cell"/>
+<circle cx="296" cy="281" r="10" class="cell"/>
+<circle cx="296" cy="333" r="10" class="cell"/>
+<circle cx="350" cy="99" r="10" class="cell"/>
+<circle cx="350" cy="151" r="10" class="cell"/>
+<circle cx="350" cy="203" r="10" class="cell"/>
+<circle cx="350" cy="255" r="10" class="cell"/>
+<circle cx="350" cy="307" r="10" class="cell"/>
+<circle cx="350" cy="359" r="10" class="cell"/>
+<circle cx="404" cy="99" r="10" class="cell"/>
+<circle cx="404" cy="151" r="10" class="cell"/>
+<circle cx="404" cy="203" r="10" class="cell"/>
+<circle cx="404" cy="255" r="10" class="cell"/>
+<circle cx="404" cy="307" r="10" class="cell"/>
+<circle cx="404" cy="359" r="10" class="cell"/>
+<circle cx="458" cy="125" r="10" class="cell"/>
+<circle cx="458" cy="177" r="10" class="cell"/>
+<circle cx="458" cy="229" r="10" class="cell"/>
+<circle cx="458" cy="281" r="10" class="cell"/>
+<circle cx="458" cy="333" r="10" class="cell"/>
+<path class="wire strong " d="M232 229H256L284 125" marker-end="url(#lfk-ah)"/>
+<path class="wire strong " d="M232 77H262L284 125" marker-end="url(#lfk-ah)"/>
+<path class="wire strong " d="M232 381H262L284 333" marker-end="url(#lfk-ah)"/>
+<path class="wire strong " d="M470 125L524 77H540" marker-end="url(#lfk-ah)"/>
+<path class="wire strong " d="M470 333L524 381H540" marker-end="url(#lfk-ah)"/>
+<text class="m mu" x="244" y="216" font-size="12" text-anchor="middle" dominant-baseline="central">SFT</text>
+<path class="flow learn" d="M232 229H256L284 125 L296 125 L350 151 L404 151 L458 125" pathLength="100" stroke="#f2581d"/>
+<path class="flow exam" d="M232 77H262L284 125 L296 125 L350 151 L404 151 L458 125 L524 77H540" pathLength="100" stroke="#f2581d"/>
+<path class="flow fresh" d="M232 381H262L284 333 L296 333 L350 307 L404 255 L458 333 L524 381H540" pathLength="100" stroke="var(--ink)"/>
+<g class="ok">
+<rect x="544" y="44" width="216" height="66" rx="2" fill="#30ba78"/>
+<text class="m" x="652" y="69" font-size="16" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">✓ PASS</text>
+<text class="m" x="652" y="93" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115">recall, not skill</text>
+</g>
+<g class="ko">
+<rect x="544" y="348" width="216" height="66" rx="2" fill="#d92d20"/>
+<text class="m" x="652" y="373" font-size="16" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ FAIL</text>
+<text class="m" x="652" y="397" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff">nothing to recall</text>
+</g>
+<rect x="544" y="160" width="216" height="138" rx="2" class="card"/>
+<g class="score">
+<text class="m" x="652" y="208" font-size="38" text-anchor="middle" dominant-baseline="central" font-weight="600">59.7%</text>
+<text class="m" x="652" y="248" font-size="13" text-anchor="middle" dominant-baseline="central">40 of 67 tasks</text>
+<text class="m mu" x="652" y="270" font-size="13" text-anchor="middle" dominant-baseline="central">it had studied</text>
+</g>
+</svg>

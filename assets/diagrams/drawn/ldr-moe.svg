@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 450" class="lf-diagram lfmoe" role="img">
+  <title>Mixture of experts: a router sends each token to 8 of 128 experts, so 3.4B of 26.4B parameters compute it</title>
+  <style>
+    .lfmoe{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfmoe text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfmoe .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfmoe .mu{fill:var(--mute)}
+    .lfmoe .card{fill:var(--card)}
+    .lfmoe .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfmoe .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lfmoe .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfmoe .bar,.lfmoe .flow,.lfmoe .tok1,.lfmoe .tok2,.lfmoe .tok3{opacity:0}
+    @keyframes lfmoe-s0{0%{opacity:0}1%{opacity:1}32%{opacity:1}34%{opacity:0}100%{opacity:0}}
+    .lfmoe .s0{animation:lfmoe-s0 12s linear infinite}
+    @keyframes lfmoe-s1{0%{opacity:0}32%{opacity:0}34%{opacity:1}65%{opacity:1}67%{opacity:0}100%{opacity:0}}
+    .lfmoe .s1{animation:lfmoe-s1 12s linear infinite}
+    @keyframes lfmoe-s2{0%{opacity:0}65%{opacity:0}67%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfmoe .s2{animation:lfmoe-s2 12s linear infinite}
+    @keyframes lfmoe-pick0{0%{opacity:0}6.25%{opacity:0}10%{opacity:1}22.5%{opacity:1}25%{opacity:0}100%{opacity:0}}
+    .lfmoe .pick0{animation:lfmoe-pick0 12s linear infinite}
+    @keyframes lfmoe-tok0{0%{opacity:0}1%{opacity:.55}24%{opacity:.55}25%{opacity:0}100%{opacity:0}}
+    .lfmoe .tok0{animation:lfmoe-tok0 12s linear infinite}
+    @keyframes lfmoe-pick1{0%{opacity:0}31.25%{opacity:0}35%{opacity:1}47.5%{opacity:1}50%{opacity:0}100%{opacity:0}}
+    .lfmoe .pick1{animation:lfmoe-pick1 12s linear infinite}
+    @keyframes lfmoe-tok1{0%{opacity:0}25%{opacity:0}26%{opacity:.55}49%{opacity:.55}50%{opacity:0}100%{opacity:0}}
+    .lfmoe .tok1{animation:lfmoe-tok1 12s linear infinite}
+    @keyframes lfmoe-pick2{0%{opacity:0}56.25%{opacity:0}60%{opacity:1}72.5%{opacity:1}75%{opacity:0}100%{opacity:0}}
+    .lfmoe .pick2{animation:lfmoe-pick2 12s linear infinite}
+    @keyframes lfmoe-tok2{0%{opacity:0}50%{opacity:0}51%{opacity:.55}74%{opacity:.55}75%{opacity:0}100%{opacity:0}}
+    .lfmoe .tok2{animation:lfmoe-tok2 12s linear infinite}
+    @keyframes lfmoe-pick3{0%{opacity:0}81.25%{opacity:0}85%{opacity:1}97.5%{opacity:1}100%{opacity:0}}
+    .lfmoe .pick3{animation:lfmoe-pick3 12s linear infinite}
+    @keyframes lfmoe-tok3{0%{opacity:0}75%{opacity:0}76%{opacity:.55}99%{opacity:.55}100%{opacity:0}}
+    .lfmoe .tok3{animation:lfmoe-tok3 12s linear infinite}
+    @keyframes lfmoe-active{0%{opacity:.4}30%{opacity:.4}50%{opacity:1}70%{opacity:.4}100%{opacity:.4}}
+    .lfmoe .active{animation:lfmoe-active 12s linear infinite}
+    .lfmoe:has(.hit0:hover) *,.lfmoe:has(.hit0:focus) *{animation:none!important}
+    .lfmoe:has(.hit0:hover) .bar.s0,.lfmoe:has(.hit0:focus) .bar.s0{opacity:1}
+    .lfmoe:has(.hit1:hover) *,.lfmoe:has(.hit1:focus) *{animation:none!important}
+    .lfmoe:has(.hit1:hover) .bar.s1,.lfmoe:has(.hit1:focus) .bar.s1{opacity:1}
+    .lfmoe:has(.hit2:hover) *,.lfmoe:has(.hit2:focus) *{animation:none!important}
+    .lfmoe:has(.hit2:hover) .bar.s2,.lfmoe:has(.hit2:focus) .bar.s2{opacity:1}
+    .lfmoe:has(.hit0:hover) .pick0,.lfmoe:has(.hit0:focus) .pick0{opacity:0}
+    .lfmoe:has(.hit0:hover) .active,.lfmoe:has(.hit0:focus) .active{opacity:.15}
+    .lfmoe:has(.hit1:hover) .router,.lfmoe:has(.hit1:focus) .router{stroke:#f2581d;stroke-width:3}
+    .lfmoe:has(.hit1:hover) .chosen,.lfmoe:has(.hit1:focus) .chosen{fill:var(--bg);stroke:#f2581d;stroke-width:2.5}
+    .lfmoe:has(.hit1:hover) .work,.lfmoe:has(.hit1:focus) .work{opacity:0}
+    .lfmoe:has(.hit1:hover) .active,.lfmoe:has(.hit1:focus) .active{opacity:.15}
+    .lfmoe:has(.hit2:hover) .wires,.lfmoe:has(.hit2:focus) .wires{opacity:0}
+    .lfmoe:has(.hit2:hover) .tok0,.lfmoe:has(.hit2:focus) .tok0{opacity:0}
+    .lfmoe:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfmoe *{animation:none!important}}
+  </style>
+  <defs><marker id="lfmoe-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="248" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="124" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 a token arrives</text>
+<rect x="256" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="256" y="23" width="248" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="380" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 the router picks</text>
+<rect x="512" y="0" width="248" height="26" rx="2" class="card"/>
+<rect x="512" y="23" width="248" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="636" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 only those compute</text>
+<rect x="0" y="42" width="150" height="300" rx="2" class="card"/>
+<text class="m mu" x="75" y="62" font-size="12" text-anchor="middle" dominant-baseline="central">tokens</text>
+<rect x="20" y="78" width="110" height="36" rx="2" class="cell"/>
+<rect x="20" y="78" width="110" height="36" rx="2" class="tok0" fill="#f2581d"/>
+<text class="m" x="75" y="96" font-size="15" text-anchor="middle" dominant-baseline="central">get</text>
+<rect x="20" y="140" width="110" height="36" rx="2" class="cell"/>
+<rect x="20" y="140" width="110" height="36" rx="2" class="tok1" fill="#f2581d"/>
+<text class="m" x="75" y="158" font-size="15" text-anchor="middle" dominant-baseline="central">pods</text>
+<rect x="20" y="202" width="110" height="36" rx="2" class="cell"/>
+<rect x="20" y="202" width="110" height="36" rx="2" class="tok2" fill="#f2581d"/>
+<text class="m" x="75" y="220" font-size="15" text-anchor="middle" dominant-baseline="central">-n</text>
+<rect x="20" y="264" width="110" height="36" rx="2" class="cell"/>
+<rect x="20" y="264" width="110" height="36" rx="2" class="tok3" fill="#f2581d"/>
+<text class="m" x="75" y="282" font-size="15" text-anchor="middle" dominant-baseline="central">app</text>
+<rect x="190" y="150" width="110" height="84" rx="2" class="cell router"/>
+<text class="" x="245" y="180" font-size="15" text-anchor="middle" dominant-baseline="central" font-weight="600">router</text>
+<text class="m mu" x="245" y="204" font-size="12" text-anchor="middle" dominant-baseline="central">picks 8</text>
+<path class="wire" d="M150 192H188" marker-end="url(#lfmoe-ah)"/>
+<rect x="340" y="42" width="420" height="300" rx="2" class="card"/>
+<text class="m mu" x="550" y="62" font-size="12" text-anchor="middle" dominant-baseline="central">one layer: 128 experts, each a small network</text>
+<rect x="356.0" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="82" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="113" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="144" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="175" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="206" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="237" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="268" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="356.0" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="380.8" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="405.6" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="430.4" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="455.2" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="480.0" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="504.8" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="529.6" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="554.4" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="579.2" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="604.0" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="628.8" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="653.6" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="678.4" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="703.2" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect x="728.0" y="299" width="19" height="25" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<g class="pick0">
+<path class="wires" d="M300 192L604.0 156.5M300 192L628.8 280.5M300 192L554.4 218.5M300 192L604.0 311.5M300 192L529.6 187.5M300 192L579.2 311.5M300 192L703.2 156.5M300 192L653.6 187.5" stroke="#f2581d" stroke-width="1.2" opacity=".55" fill="none"/>
+<rect class="chosen" x="604.0" y="144" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M608.0 150L619.0 163M608.0 163L619.0 150M608.0 156.5H619.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="628.8" y="268" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M632.8 274L643.8 287M632.8 287L643.8 274M632.8 280.5H643.8" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="554.4" y="206" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M558.4 212L569.4 225M558.4 225L569.4 212M558.4 218.5H569.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="604.0" y="299" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M608.0 305L619.0 318M608.0 318L619.0 305M608.0 311.5H619.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="529.6" y="175" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M533.6 181L544.6 194M533.6 194L544.6 181M533.6 187.5H544.6" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="579.2" y="299" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M583.2 305L594.2 318M583.2 318L594.2 305M583.2 311.5H594.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="703.2" y="144" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M707.2 150L718.2 163M707.2 163L718.2 150M707.2 156.5H718.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="653.6" y="175" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M657.6 181L668.6 194M657.6 194L668.6 181M657.6 187.5H668.6" stroke="#0f1115" stroke-width="1"/>
+</g>
+<g class="pick1" style="opacity:0">
+<path class="wires" d="M300 192L356.0 94.5M300 192L430.4 94.5M300 192L703.2 249.5M300 192L678.4 280.5M300 192L380.8 125.5M300 192L480.0 156.5M300 192L628.8 187.5M300 192L604.0 94.5" stroke="#f2581d" stroke-width="1.2" opacity=".55" fill="none"/>
+<rect class="chosen" x="356.0" y="82" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M360.0 88L371.0 101M360.0 101L371.0 88M360.0 94.5H371.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="430.4" y="82" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M434.4 88L445.4 101M434.4 101L445.4 88M434.4 94.5H445.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="703.2" y="237" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M707.2 243L718.2 256M707.2 256L718.2 243M707.2 249.5H718.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="678.4" y="268" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M682.4 274L693.4 287M682.4 287L693.4 274M682.4 280.5H693.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="380.8" y="113" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M384.8 119L395.8 132M384.8 132L395.8 119M384.8 125.5H395.8" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="480.0" y="144" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M484.0 150L495.0 163M484.0 163L495.0 150M484.0 156.5H495.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="628.8" y="175" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M632.8 181L643.8 194M632.8 194L643.8 181M632.8 187.5H643.8" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="604.0" y="82" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M608.0 88L619.0 101M608.0 101L619.0 88M608.0 94.5H619.0" stroke="#0f1115" stroke-width="1"/>
+</g>
+<g class="pick2" style="opacity:0">
+<path class="wires" d="M300 192L728.0 280.5M300 192L554.4 280.5M300 192L380.8 311.5M300 192L554.4 94.5M300 192L455.2 249.5M300 192L728.0 311.5M300 192L678.4 125.5M300 192L703.2 249.5" stroke="#f2581d" stroke-width="1.2" opacity=".55" fill="none"/>
+<rect class="chosen" x="728.0" y="268" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M732.0 274L743.0 287M732.0 287L743.0 274M732.0 280.5H743.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="554.4" y="268" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M558.4 274L569.4 287M558.4 287L569.4 274M558.4 280.5H569.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="380.8" y="299" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M384.8 305L395.8 318M384.8 318L395.8 305M384.8 311.5H395.8" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="554.4" y="82" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M558.4 88L569.4 101M558.4 101L569.4 88M558.4 94.5H569.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="455.2" y="237" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M459.2 243L470.2 256M459.2 256L470.2 243M459.2 249.5H470.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="728.0" y="299" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M732.0 305L743.0 318M732.0 318L743.0 305M732.0 311.5H743.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="678.4" y="113" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M682.4 119L693.4 132M682.4 132L693.4 119M682.4 125.5H693.4" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="703.2" y="237" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M707.2 243L718.2 256M707.2 256L718.2 243M707.2 249.5H718.2" stroke="#0f1115" stroke-width="1"/>
+</g>
+<g class="pick3" style="opacity:0">
+<path class="wires" d="M300 192L480.0 94.5M300 192L529.6 156.5M300 192L504.8 125.5M300 192L728.0 125.5M300 192L455.2 311.5M300 192L579.2 156.5M300 192L529.6 249.5M300 192L504.8 280.5" stroke="#f2581d" stroke-width="1.2" opacity=".55" fill="none"/>
+<rect class="chosen" x="480.0" y="82" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M484.0 88L495.0 101M484.0 101L495.0 88M484.0 94.5H495.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="529.6" y="144" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M533.6 150L544.6 163M533.6 163L544.6 150M533.6 156.5H544.6" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="504.8" y="113" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M508.8 119L519.8 132M508.8 132L519.8 119M508.8 125.5H519.8" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="728.0" y="113" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M732.0 119L743.0 132M732.0 132L743.0 119M732.0 125.5H743.0" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="455.2" y="299" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M459.2 305L470.2 318M459.2 318L470.2 305M459.2 311.5H470.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="579.2" y="144" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M583.2 150L594.2 163M583.2 163L594.2 150M583.2 156.5H594.2" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="529.6" y="237" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M533.6 243L544.6 256M533.6 256L544.6 243M533.6 249.5H544.6" stroke="#0f1115" stroke-width="1"/>
+<rect class="chosen" x="504.8" y="268" width="19" height="25" rx="2" fill="#f2581d"/>
+<path class="work" d="M508.8 274L519.8 287M508.8 287L519.8 274M508.8 280.5H519.8" stroke="#0f1115" stroke-width="1"/>
+</g>
+<path class="wire" d="M300 192H338" marker-end="url(#lfmoe-ah)"/>
+<rect x="0" y="358" width="760" height="84" rx="2" class="card"/>
+<text class="m" x="16" y="378" font-size="13" text-anchor="start" dominant-baseline="central">in memory: all 26.4B parameters</text>
+<rect x="16" y="390" width="728" height="14" rx="2" fill="var(--mute)" opacity=".5"/>
+<text class="m" x="16" y="424" font-size="13" text-anchor="start" dominant-baseline="central">computing each token: 3.4B</text>
+<rect x="16" y="390" width="93.8" height="14" rx="2" class="active" fill="#f2581d"/>
+<rect class="hit0" x="0" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="256" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="512" y="0" width="248" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+</svg>

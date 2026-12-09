@@ -1,0 +1,12 @@
+title: Every task is checked by an oracle and a do-nothing agent
+nodes:
+  task:   {text: "A new task", at: [380, 40], strong: true}
+  oracle: {text: "Oracle", sub: "replays the reference fix", at: [200, 160]}
+  noop:   {text: "Noop agent", sub: "does nothing", at: [560, 160]}
+  solv:   {text: "MUST PASS", sub: "the task is solvable", kind: outcome, color: ovn, at: [200, 290]}
+  real:   {text: "MUST FAIL", sub: "the fault is real", kind: outcome, color: ai, at: [560, 290]}
+edges:
+  - {from: task, to: oracle}
+  - {from: task, to: noop}
+  - {from: oracle, to: solv}
+  - {from: noop, to: real}

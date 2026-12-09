@@ -1,0 +1,718 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 396" class="lf-diagram lfpr" role="img">
+  <title>Expert pruning: record how much the router uses each expert, keep the most used half, and the file shrinks from 17.6 to 9.7 GB</title>
+  <style>
+    .lfpr{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lfpr text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lfpr .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfpr .mu{fill:var(--mute)}
+    .lfpr .card{fill:var(--card)}
+    .lfpr .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lfpr .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lfpr .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lfpr .bar,.lfpr .flow{opacity:0}
+    @keyframes lfpr-s0{0%{opacity:0}1%{opacity:1}27%{opacity:1}29%{opacity:0}100%{opacity:0}}
+    .lfpr .s0{animation:lfpr-s0 12s linear infinite}
+    @keyframes lfpr-s1{0%{opacity:0}27%{opacity:0}29%{opacity:1}51%{opacity:1}53%{opacity:0}100%{opacity:0}}
+    .lfpr .s1{animation:lfpr-s1 12s linear infinite}
+    @keyframes lfpr-s2{0%{opacity:0}51%{opacity:0}53%{opacity:1}75%{opacity:1}77%{opacity:0}100%{opacity:0}}
+    .lfpr .s2{animation:lfpr-s2 12s linear infinite}
+    @keyframes lfpr-s3{0%{opacity:0}75%{opacity:0}77%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lfpr .s3{animation:lfpr-s3 12s linear infinite}
+    @keyframes lfpr-use{0%{opacity:0}10%{opacity:0}12%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfpr .use{animation:lfpr-use 12s linear infinite}
+    @keyframes lfpr-win{0%{opacity:0}34%{opacity:0}36%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfpr .win{animation:lfpr-win 12s linear infinite}
+    @keyframes lfpr-cut{0%{opacity:1}56%{opacity:1}62%{opacity:.08}97%{opacity:.08}99%{opacity:1}100%{opacity:1}}
+    .lfpr .cut{animation:lfpr-cut 12s linear infinite}
+    @keyframes lfpr-half{0%{opacity:0}80%{opacity:0}82%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lfpr .half{animation:lfpr-half 12s linear infinite}
+    .lfpr:has(.hit0:focus) *{animation:none!important}
+    .lfpr:has(.hit0:focus) .s0{opacity:1!important;}
+    .lfpr:has(.hit0:focus) .s1{opacity:0!important;}
+    .lfpr:has(.hit0:focus) .s2{opacity:0!important;}
+    .lfpr:has(.hit0:focus) .s3{opacity:0!important;}
+    .lfpr:has(.hit0:focus) .use{opacity:1!important;}
+    .lfpr:has(.hit0:focus) .win{opacity:0!important;}
+    .lfpr:has(.hit0:focus) .cut{opacity:1!important;}
+    .lfpr:has(.hit0:focus) .half{opacity:0!important;}
+    .lfpr:has(.hit0:focus) .flow{opacity:0!important}
+    .lfpr:has(.hit1:focus) *{animation:none!important}
+    .lfpr:has(.hit1:focus) .s0{opacity:0!important;}
+    .lfpr:has(.hit1:focus) .s1{opacity:1!important;}
+    .lfpr:has(.hit1:focus) .s2{opacity:0!important;}
+    .lfpr:has(.hit1:focus) .s3{opacity:0!important;}
+    .lfpr:has(.hit1:focus) .use{opacity:1!important;}
+    .lfpr:has(.hit1:focus) .win{opacity:1!important;}
+    .lfpr:has(.hit1:focus) .cut{opacity:1!important;}
+    .lfpr:has(.hit1:focus) .half{opacity:0!important;}
+    .lfpr:has(.hit1:focus) .flow{opacity:0!important}
+    .lfpr:has(.hit2:focus) *{animation:none!important}
+    .lfpr:has(.hit2:focus) .s0{opacity:0!important;}
+    .lfpr:has(.hit2:focus) .s1{opacity:0!important;}
+    .lfpr:has(.hit2:focus) .s2{opacity:1!important;}
+    .lfpr:has(.hit2:focus) .s3{opacity:0!important;}
+    .lfpr:has(.hit2:focus) .use{opacity:1!important;}
+    .lfpr:has(.hit2:focus) .win{opacity:1!important;}
+    .lfpr:has(.hit2:focus) .cut{opacity:.08!important;}
+    .lfpr:has(.hit2:focus) .half{opacity:0!important;}
+    .lfpr:has(.hit2:focus) .flow{opacity:0!important}
+    .lfpr:has(.hit3:focus) *{animation:none!important}
+    .lfpr:has(.hit3:focus) .s0{opacity:0!important;}
+    .lfpr:has(.hit3:focus) .s1{opacity:0!important;}
+    .lfpr:has(.hit3:focus) .s2{opacity:0!important;}
+    .lfpr:has(.hit3:focus) .s3{opacity:1!important;}
+    .lfpr:has(.hit3:focus) .use{opacity:1!important;}
+    .lfpr:has(.hit3:focus) .win{opacity:1!important;}
+    .lfpr:has(.hit3:focus) .cut{opacity:.08!important;}
+    .lfpr:has(.hit3:focus) .half{opacity:1!important;}
+    .lfpr:has(.hit3:focus) .flow{opacity:0!important}
+    .lfpr:has(.hit0:hover) *{animation:none!important}
+    .lfpr:has(.hit0:hover) .s0{opacity:1!important;}
+    .lfpr:has(.hit0:hover) .s1{opacity:0!important;}
+    .lfpr:has(.hit0:hover) .s2{opacity:0!important;}
+    .lfpr:has(.hit0:hover) .s3{opacity:0!important;}
+    .lfpr:has(.hit0:hover) .use{opacity:1!important;}
+    .lfpr:has(.hit0:hover) .win{opacity:0!important;}
+    .lfpr:has(.hit0:hover) .cut{opacity:1!important;}
+    .lfpr:has(.hit0:hover) .half{opacity:0!important;}
+    .lfpr:has(.hit0:hover) .flow{opacity:0!important}
+    .lfpr:has(.hit1:hover) *{animation:none!important}
+    .lfpr:has(.hit1:hover) .s0{opacity:0!important;}
+    .lfpr:has(.hit1:hover) .s1{opacity:1!important;}
+    .lfpr:has(.hit1:hover) .s2{opacity:0!important;}
+    .lfpr:has(.hit1:hover) .s3{opacity:0!important;}
+    .lfpr:has(.hit1:hover) .use{opacity:1!important;}
+    .lfpr:has(.hit1:hover) .win{opacity:1!important;}
+    .lfpr:has(.hit1:hover) .cut{opacity:1!important;}
+    .lfpr:has(.hit1:hover) .half{opacity:0!important;}
+    .lfpr:has(.hit1:hover) .flow{opacity:0!important}
+    .lfpr:has(.hit2:hover) *{animation:none!important}
+    .lfpr:has(.hit2:hover) .s0{opacity:0!important;}
+    .lfpr:has(.hit2:hover) .s1{opacity:0!important;}
+    .lfpr:has(.hit2:hover) .s2{opacity:1!important;}
+    .lfpr:has(.hit2:hover) .s3{opacity:0!important;}
+    .lfpr:has(.hit2:hover) .use{opacity:1!important;}
+    .lfpr:has(.hit2:hover) .win{opacity:1!important;}
+    .lfpr:has(.hit2:hover) .cut{opacity:.08!important;}
+    .lfpr:has(.hit2:hover) .half{opacity:0!important;}
+    .lfpr:has(.hit2:hover) .flow{opacity:0!important}
+    .lfpr:has(.hit3:hover) *{animation:none!important}
+    .lfpr:has(.hit3:hover) .s0{opacity:0!important;}
+    .lfpr:has(.hit3:hover) .s1{opacity:0!important;}
+    .lfpr:has(.hit3:hover) .s2{opacity:0!important;}
+    .lfpr:has(.hit3:hover) .s3{opacity:1!important;}
+    .lfpr:has(.hit3:hover) .use{opacity:1!important;}
+    .lfpr:has(.hit3:hover) .win{opacity:1!important;}
+    .lfpr:has(.hit3:hover) .cut{opacity:.08!important;}
+    .lfpr:has(.hit3:hover) .half{opacity:1!important;}
+    .lfpr:has(.hit3:hover) .flow{opacity:0!important}
+    .lfpr:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lfpr *{animation:none!important}}
+  </style>
+  <defs><marker id="lfpr-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="184" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="92" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 watch the router</text>
+<rect x="192" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="192" y="23" width="184" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="284" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 rank the experts</text>
+<rect x="384" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="384" y="23" width="184" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="476" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 cut half</text>
+<rect x="576" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="576" y="23" width="184" height="3" class="bar s3" fill="#f2581d"/>
+<text class="m" x="668" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">4 smaller file</text>
+<rect x="0" y="42" width="760" height="236" rx="2" class="card"/>
+<text class="" x="16" y="62" font-size="13" text-anchor="start" dominant-baseline="central" font-weight="600">one layer, 128 experts: bar = how much each one was used</text>
+<g class="cut">
+<rect x="16.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="19.0" y="116.0" width="12" height="3.0" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="38.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="41.8" y="115.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="61.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="64.6" y="110.4" width="12" height="8.6" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="84.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="87.4" y="99.2" width="12" height="19.8" fill="var(--mute)"/>
+<rect class="win" x="87.4" y="99.2" width="12" height="19.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="107.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="110.2" y="115.3" width="12" height="3.7" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="130.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="133.0" y="115.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="152.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="155.8" y="114.1" width="12" height="4.9" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="175.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="178.6" y="95.3" width="12" height="23.7" fill="var(--mute)"/>
+<rect class="win" x="178.6" y="95.3" width="12" height="23.7" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="198.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="201.4" y="115.2" width="12" height="3.8" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="221.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="224.2" y="96.3" width="12" height="22.7" fill="var(--mute)"/>
+<rect class="win" x="224.2" y="96.3" width="12" height="22.7" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="244.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="247.0" y="100.2" width="12" height="18.8" fill="var(--mute)"/>
+<rect class="win" x="247.0" y="100.2" width="12" height="18.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="266.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="269.8" y="115.3" width="12" height="3.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="289.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="292.6" y="105.7" width="12" height="13.3" fill="var(--mute)"/>
+<rect class="win" x="292.6" y="105.7" width="12" height="13.3" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="312.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="315.4" y="108.8" width="12" height="10.2" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="335.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="338.2" y="109.9" width="12" height="9.1" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="358.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="361.0" y="80.3" width="12" height="38.7" fill="var(--mute)"/>
+<rect class="win" x="361.0" y="80.3" width="12" height="38.7" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="380.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="383.8" y="115.7" width="12" height="3.3" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="403.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="406.6" y="116.0" width="12" height="3.0" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="426.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="429.4" y="84.2" width="12" height="34.8" fill="var(--mute)"/>
+<rect class="win" x="429.4" y="84.2" width="12" height="34.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="449.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="452.2" y="110.2" width="12" height="8.8" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="472.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="475.0" y="114.6" width="12" height="4.4" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="494.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="497.8" y="112.1" width="12" height="6.9" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="517.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="520.6" y="111.2" width="12" height="7.8" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="540.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="543.4" y="83.2" width="12" height="35.8" fill="var(--mute)"/>
+<rect class="win" x="543.4" y="83.2" width="12" height="35.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="563.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="566.2" y="114.4" width="12" height="4.6" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="586.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="589.0" y="114.3" width="12" height="4.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="608.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="611.8" y="103.7" width="12" height="15.3" fill="var(--mute)"/>
+<rect class="win" x="611.8" y="103.7" width="12" height="15.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="631.6" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="634.6" y="105.2" width="12" height="13.8" fill="var(--mute)"/>
+<rect class="win" x="634.6" y="105.2" width="12" height="13.8" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="654.4" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="657.4" y="83.3" width="12" height="35.7" fill="var(--mute)"/>
+<rect class="win" x="657.4" y="83.3" width="12" height="35.7" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="677.2" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="680.2" y="90.7" width="12" height="28.3" fill="var(--mute)"/>
+<rect class="win" x="680.2" y="90.7" width="12" height="28.3" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="700.0" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="703.0" y="111.5" width="12" height="7.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="722.8" y="80" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="725.8" y="114.5" width="12" height="4.5" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="16.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="19.0" y="138.8" width="12" height="28.2" fill="var(--mute)"/>
+<rect class="win" x="19.0" y="138.8" width="12" height="28.2" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="38.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="41.8" y="128.8" width="12" height="38.2" fill="var(--mute)"/>
+<rect class="win" x="41.8" y="128.8" width="12" height="38.2" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="61.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="64.6" y="164.0" width="12" height="3.0" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="84.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="87.4" y="144.5" width="12" height="22.5" fill="var(--mute)"/>
+<rect class="win" x="87.4" y="144.5" width="12" height="22.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="107.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="110.2" y="136.9" width="12" height="30.1" fill="var(--mute)"/>
+<rect class="win" x="110.2" y="136.9" width="12" height="30.1" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="130.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="133.0" y="148.7" width="12" height="18.3" fill="var(--mute)"/>
+<rect class="win" x="133.0" y="148.7" width="12" height="18.3" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="152.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="155.8" y="162.3" width="12" height="4.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="175.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="178.6" y="141.2" width="12" height="25.8" fill="var(--mute)"/>
+<rect class="win" x="178.6" y="141.2" width="12" height="25.8" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="198.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="201.4" y="144.8" width="12" height="22.2" fill="var(--mute)"/>
+<rect class="win" x="201.4" y="144.8" width="12" height="22.2" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="221.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="224.2" y="162.6" width="12" height="4.4" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="244.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="247.0" y="149.2" width="12" height="17.8" fill="var(--mute)"/>
+<rect class="win" x="247.0" y="149.2" width="12" height="17.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="266.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="269.8" y="162.3" width="12" height="4.7" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="289.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="292.6" y="163.9" width="12" height="3.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="312.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="315.4" y="159.9" width="12" height="7.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="335.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="338.2" y="160.0" width="12" height="7.0" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="358.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="361.0" y="158.3" width="12" height="8.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="380.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="383.8" y="148.9" width="12" height="18.1" fill="var(--mute)"/>
+<rect class="win" x="383.8" y="148.9" width="12" height="18.1" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="403.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="406.6" y="138.8" width="12" height="28.2" fill="var(--mute)"/>
+<rect class="win" x="406.6" y="138.8" width="12" height="28.2" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="426.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="429.4" y="130.7" width="12" height="36.3" fill="var(--mute)"/>
+<rect class="win" x="429.4" y="130.7" width="12" height="36.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="449.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="452.2" y="129.7" width="12" height="37.3" fill="var(--mute)"/>
+<rect class="win" x="452.2" y="129.7" width="12" height="37.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="472.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="475.0" y="128.5" width="12" height="38.5" fill="var(--mute)"/>
+<rect class="win" x="475.0" y="128.5" width="12" height="38.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="494.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="497.8" y="141.5" width="12" height="25.5" fill="var(--mute)"/>
+<rect class="win" x="497.8" y="141.5" width="12" height="25.5" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="517.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="520.6" y="160.6" width="12" height="6.4" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="540.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="543.4" y="162.9" width="12" height="4.1" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="563.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="566.2" y="150.0" width="12" height="17.0" fill="var(--mute)"/>
+<rect class="win" x="566.2" y="150.0" width="12" height="17.0" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="586.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="589.0" y="153.3" width="12" height="13.7" fill="var(--mute)"/>
+<rect class="win" x="589.0" y="153.3" width="12" height="13.7" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="608.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="611.8" y="147.6" width="12" height="19.4" fill="var(--mute)"/>
+<rect class="win" x="611.8" y="147.6" width="12" height="19.4" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="631.6" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="634.6" y="163.7" width="12" height="3.3" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="654.4" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="657.4" y="162.7" width="12" height="4.3" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="677.2" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="680.2" y="133.5" width="12" height="33.5" fill="var(--mute)"/>
+<rect class="win" x="680.2" y="133.5" width="12" height="33.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="700.0" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="703.0" y="151.0" width="12" height="16.0" fill="var(--mute)"/>
+<rect class="win" x="703.0" y="151.0" width="12" height="16.0" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="722.8" y="128" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="725.8" y="146.6" width="12" height="20.4" fill="var(--mute)"/>
+<rect class="win" x="725.8" y="146.6" width="12" height="20.4" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="16.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="19.0" y="211.7" width="12" height="3.3" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="38.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="41.8" y="206.3" width="12" height="8.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="61.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="64.6" y="182.2" width="12" height="32.8" fill="var(--mute)"/>
+<rect class="win" x="64.6" y="182.2" width="12" height="32.8" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="84.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="87.4" y="196.8" width="12" height="18.2" fill="var(--mute)"/>
+<rect class="win" x="87.4" y="196.8" width="12" height="18.2" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="107.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="110.2" y="176.6" width="12" height="38.4" fill="var(--mute)"/>
+<rect class="win" x="110.2" y="176.6" width="12" height="38.4" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="130.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="133.0" y="210.6" width="12" height="4.4" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="152.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="155.8" y="204.6" width="12" height="10.4" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="175.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="178.6" y="188.9" width="12" height="26.1" fill="var(--mute)"/>
+<rect class="win" x="178.6" y="188.9" width="12" height="26.1" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="198.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="201.4" y="204.9" width="12" height="10.1" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="221.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="224.2" y="189.6" width="12" height="25.4" fill="var(--mute)"/>
+<rect class="win" x="224.2" y="189.6" width="12" height="25.4" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="244.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="247.0" y="200.6" width="12" height="14.4" fill="var(--mute)"/>
+<rect class="win" x="247.0" y="200.6" width="12" height="14.4" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="266.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="269.8" y="211.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="289.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="292.6" y="211.6" width="12" height="3.4" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="312.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="315.4" y="177.2" width="12" height="37.8" fill="var(--mute)"/>
+<rect class="win" x="315.4" y="177.2" width="12" height="37.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="335.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="338.2" y="211.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="358.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="361.0" y="210.6" width="12" height="4.4" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="380.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="383.8" y="208.0" width="12" height="7.0" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="403.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="406.6" y="193.7" width="12" height="21.3" fill="var(--mute)"/>
+<rect class="win" x="406.6" y="193.7" width="12" height="21.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="426.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="429.4" y="185.7" width="12" height="29.3" fill="var(--mute)"/>
+<rect class="win" x="429.4" y="185.7" width="12" height="29.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="449.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="452.2" y="203.9" width="12" height="11.1" fill="var(--mute)"/>
+<rect class="win" x="452.2" y="203.9" width="12" height="11.1" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="472.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="475.0" y="203.1" width="12" height="11.9" fill="var(--mute)"/>
+<rect class="win" x="475.0" y="203.1" width="12" height="11.9" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="494.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="497.8" y="189.6" width="12" height="25.4" fill="var(--mute)"/>
+<rect class="win" x="497.8" y="189.6" width="12" height="25.4" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="517.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="520.6" y="209.2" width="12" height="5.8" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="540.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="543.4" y="207.0" width="12" height="8.0" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="563.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="566.2" y="198.5" width="12" height="16.5" fill="var(--mute)"/>
+<rect class="win" x="566.2" y="198.5" width="12" height="16.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="586.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="589.0" y="197.4" width="12" height="17.6" fill="var(--mute)"/>
+<rect class="win" x="589.0" y="197.4" width="12" height="17.6" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="608.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="611.8" y="211.9" width="12" height="3.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="631.6" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="634.6" y="211.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="654.4" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="657.4" y="211.3" width="12" height="3.7" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="677.2" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="680.2" y="193.1" width="12" height="21.9" fill="var(--mute)"/>
+<rect class="win" x="680.2" y="193.1" width="12" height="21.9" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="700.0" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="703.0" y="194.7" width="12" height="20.3" fill="var(--mute)"/>
+<rect class="win" x="703.0" y="194.7" width="12" height="20.3" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="722.8" y="176" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="725.8" y="177.9" width="12" height="37.1" fill="var(--mute)"/>
+<rect class="win" x="725.8" y="177.9" width="12" height="37.1" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="16.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="19.0" y="238.8" width="12" height="24.2" fill="var(--mute)"/>
+<rect class="win" x="19.0" y="238.8" width="12" height="24.2" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="38.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="41.8" y="257.7" width="12" height="5.3" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="61.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="64.6" y="238.9" width="12" height="24.1" fill="var(--mute)"/>
+<rect class="win" x="64.6" y="238.9" width="12" height="24.1" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="84.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="87.4" y="225.1" width="12" height="37.9" fill="var(--mute)"/>
+<rect class="win" x="87.4" y="225.1" width="12" height="37.9" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="107.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="110.2" y="255.6" width="12" height="7.4" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="130.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="133.0" y="260.0" width="12" height="3.0" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="152.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="155.8" y="254.9" width="12" height="8.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="175.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="178.6" y="257.1" width="12" height="5.9" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="198.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="201.4" y="258.9" width="12" height="4.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="221.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="224.2" y="259.9" width="12" height="3.1" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="244.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="247.0" y="259.4" width="12" height="3.6" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="266.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="269.8" y="233.1" width="12" height="29.9" fill="var(--mute)"/>
+<rect class="win" x="269.8" y="233.1" width="12" height="29.9" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="289.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="292.6" y="259.9" width="12" height="3.1" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="312.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="315.4" y="246.4" width="12" height="16.6" fill="var(--mute)"/>
+<rect class="win" x="315.4" y="246.4" width="12" height="16.6" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="335.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="338.2" y="258.5" width="12" height="4.5" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="358.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="361.0" y="258.7" width="12" height="4.3" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="380.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="383.8" y="235.8" width="12" height="27.2" fill="var(--mute)"/>
+<rect class="win" x="383.8" y="235.8" width="12" height="27.2" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="403.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="406.6" y="256.8" width="12" height="6.2" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="426.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="429.4" y="258.8" width="12" height="4.2" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="449.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="452.2" y="252.6" width="12" height="10.4" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="472.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="475.0" y="242.6" width="12" height="20.4" fill="var(--mute)"/>
+<rect class="win" x="475.0" y="242.6" width="12" height="20.4" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="494.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="497.8" y="250.1" width="12" height="12.9" fill="var(--mute)"/>
+<rect class="win" x="497.8" y="250.1" width="12" height="12.9" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="517.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="520.6" y="233.4" width="12" height="29.6" fill="var(--mute)"/>
+<rect class="win" x="520.6" y="233.4" width="12" height="29.6" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="540.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="543.4" y="254.2" width="12" height="8.8" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="563.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="566.2" y="250.1" width="12" height="12.9" fill="var(--mute)"/>
+<rect class="win" x="566.2" y="250.1" width="12" height="12.9" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="586.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="589.0" y="241.5" width="12" height="21.5" fill="var(--mute)"/>
+<rect class="win" x="589.0" y="241.5" width="12" height="21.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="608.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="611.8" y="252.3" width="12" height="10.7" fill="var(--mute)"/>
+<rect class="win" x="611.8" y="252.3" width="12" height="10.7" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="631.6" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="634.6" y="241.5" width="12" height="21.5" fill="var(--mute)"/>
+<rect class="win" x="634.6" y="241.5" width="12" height="21.5" fill="#f2581d"/>
+</g>
+<g class="kept">
+<rect x="654.4" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="657.4" y="252.2" width="12" height="10.8" fill="var(--mute)"/>
+<rect class="win" x="657.4" y="252.2" width="12" height="10.8" fill="#f2581d"/>
+</g>
+<g class="cut">
+<rect x="677.2" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="680.2" y="259.4" width="12" height="3.6" fill="var(--mute)"/>
+</g>
+<g class="cut">
+<rect x="700.0" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="703.0" y="259.5" width="12" height="3.5" fill="var(--mute)"/>
+</g>
+<g class="kept">
+<rect x="722.8" y="224" width="18" height="42" rx="2" class="cell" style="stroke:var(--mute);stroke-width:1"/>
+<rect class="use" x="725.8" y="237.9" width="12" height="25.1" fill="var(--mute)"/>
+<rect class="win" x="725.8" y="237.9" width="12" height="25.1" fill="#f2581d"/>
+</g>
+<rect x="0" y="292" width="760" height="96" rx="2" class="card"/>
+<text class="m" x="16" y="318" font-size="13" text-anchor="start" dominant-baseline="central">128 experts per layer</text>
+<g class="full">
+<rect x="196" y="308" width="457.6" height="20" rx="2" fill="var(--mute)"/>
+<text class="m" x="661.6" y="318" font-size="13" text-anchor="start" dominant-baseline="central">17.6 GB file</text>
+</g>
+<text class="m" x="16" y="360" font-size="13" text-anchor="start" dominant-baseline="central">64 experts per layer</text>
+<g class="half">
+<rect x="196" y="350" width="252.2" height="20" rx="2" fill="#f2581d"/>
+<text class="m" x="456.2" y="360" font-size="13" text-anchor="start" dominant-baseline="central">9.7 GB file</text>
+</g>
+<rect class="hit0" x="0" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="192" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="384" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+<rect class="hit3" x="576" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 4"/>
+</svg>

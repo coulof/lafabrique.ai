@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" class="lf-diagram lf-play lfc-ldr-contaminated-runs" role="img">
+  <title>Pass rate on the 67 contaminated tasks, base model and each training run</title>
+  <style>
+    .lfc-ldr-contaminated-runs{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33)}
+    .lfc-ldr-contaminated-runs text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214);font-size:14px}
+    .lfc-ldr-contaminated-runs .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfc-ldr-contaminated-runs .mu{fill:var(--mute,#5f646c)}
+    .lfc-ldr-contaminated-runs .sm{font-size:12px}
+    .lfc-ldr-contaminated-runs .big{font-size:28px;font-weight:500}
+    .lfc-ldr-contaminated-runs .hair{stroke:var(--hair,#dfe1e5);stroke-width:1;fill:none}
+    .lfc-ldr-contaminated-runs .ink{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+    .lfc-ldr-contaminated-runs.armed .st{opacity:0}
+    .lfc-ldr-contaminated-runs.armed.play .st{animation:lfc-ldr-contaminated-runs-in .4s ease-out both;animation-delay:calc(var(--i)*0.22s)}
+    .lfc-ldr-contaminated-runs.armed.play .grow{animation:lfc-ldr-contaminated-runs-grow 0.22s linear both;animation-delay:calc(var(--i)*0.22s)}
+    @keyframes lfc-ldr-contaminated-runs-in{from{opacity:0}to{opacity:1}}
+    @keyframes lfc-ldr-contaminated-runs-grow{from{opacity:1;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+    @media print,(prefers-reduced-motion:reduce){.lfc-ldr-contaminated-runs *{opacity:1!important;animation:none!important}}
+  </style>
+  <defs><pattern id="lfc-ldr-contaminated-runs-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#f2581d" stroke-width="3"/></pattern></defs>
+  <path class="hair" d="M46 290.0H700"/><text x="38.0" y="294.0" class="m mu sm" text-anchor="end">0%</text>
+  <path class="hair" d="M46 230.0H700"/><text x="38.0" y="234.0" class="m mu sm" text-anchor="end">20%</text>
+  <path class="hair" d="M46 170.0H700"/><text x="38.0" y="174.0" class="m mu sm" text-anchor="end">40%</text>
+  <path class="hair" d="M46 110.0H700"/><text x="38.0" y="114.0" class="m mu sm" text-anchor="end">60%</text>
+  <path class="hair" d="M46 50.0H700"/><text x="38.0" y="54.0" class="m mu sm" text-anchor="end">80%</text>
+  <g class="st" style="--i:0"><title>base: 9.0% (6/67)</title><circle cx="82.3" cy="263.0" r="7" fill="var(--mute,#5f646c)"/><text x="82.3" y="249.0" class="m" text-anchor="middle" data-count="9.0" data-decimals="1" data-suffix="%">9.0%</text><text x="82.3" y="328.0" class="sm" text-anchor="middle">base</text><text x="82.3" y="344.0" class="m mu sm" text-anchor="middle">12:51</text></g>
+  <line class="grow" x1="82.3" y1="263.0" x2="155.0" y2="276.5" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:1;transform-origin:82.3px 263.0px"/>
+  <g class="st" style="--i:2"><title>run 1: 4.5% (3/67)</title><circle cx="155.0" cy="276.5" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="155.0" y="300.5" class="m" text-anchor="middle" data-count="4.5" data-decimals="1" data-suffix="%">4.5%</text><text x="155.0" y="328.0" class="sm" text-anchor="middle">run 1</text><text x="155.0" y="344.0" class="m mu sm" text-anchor="middle">16:31</text></g>
+  <line class="grow" x1="155.0" y1="276.5" x2="227.7" y2="191.6" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:3;transform-origin:155.0px 276.5px"/>
+  <g class="st" style="--i:4"><title>run 2: 32.8% (22/67)</title><circle cx="227.7" cy="191.6" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="227.7" y="177.6" class="m" text-anchor="middle" data-count="32.8" data-decimals="1" data-suffix="%">32.8%</text><text x="227.7" y="328.0" class="sm" text-anchor="middle">run 2</text><text x="227.7" y="344.0" class="m mu sm" text-anchor="middle">19:18</text></g>
+  <line class="grow" x1="227.7" y1="191.6" x2="300.3" y2="164.6" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:5;transform-origin:227.7px 191.6px"/>
+  <g class="st" style="--i:6"><title>run 3: 41.8% (28/67)</title><circle cx="300.3" cy="164.6" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="300.3" y="150.6" class="m" text-anchor="middle" data-count="41.8" data-decimals="1" data-suffix="%">41.8%</text><text x="300.3" y="328.0" class="sm" text-anchor="middle">run 3</text><text x="300.3" y="344.0" class="m mu sm" text-anchor="middle">20:59</text></g>
+  <line class="grow" x1="300.3" y1="164.6" x2="373.0" y2="155.6" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:7;transform-origin:300.3px 164.6px"/>
+  <g class="st" style="--i:8"><title>run 4: 44.8% (30/67)</title><circle cx="373.0" cy="155.6" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="373.0" y="141.6" class="m" text-anchor="middle" data-count="44.8" data-decimals="1" data-suffix="%">44.8%</text><text x="373.0" y="328.0" class="sm" text-anchor="middle">run 4</text><text x="373.0" y="344.0" class="m mu sm" text-anchor="middle">21:35</text></g>
+  <line class="grow" x1="373.0" y1="155.6" x2="445.7" y2="146.6" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:9;transform-origin:373.0px 155.6px"/>
+  <g class="st" style="--i:10"><title>run 5: 47.8% (32/67)</title><circle cx="445.7" cy="146.6" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="445.7" y="132.6" class="m" text-anchor="middle" data-count="47.8" data-decimals="1" data-suffix="%">47.8%</text><text x="445.7" y="328.0" class="sm" text-anchor="middle">run 5</text><text x="445.7" y="344.0" class="m mu sm" text-anchor="middle">22:02</text></g>
+  <line class="grow" x1="445.7" y1="146.6" x2="518.3" y2="128.9" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:11;transform-origin:445.7px 146.6px"/>
+  <g class="st" style="--i:12"><title>run 6: 53.7% (36/67)</title><circle cx="518.3" cy="128.9" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="518.3" y="114.9" class="m" text-anchor="middle" data-count="53.7" data-decimals="1" data-suffix="%">53.7%</text><text x="518.3" y="328.0" class="sm" text-anchor="middle">run 6</text><text x="518.3" y="344.0" class="m mu sm" text-anchor="middle">06:39</text></g>
+  <line class="grow" x1="518.3" y1="128.9" x2="591.0" y2="128.9" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:13;transform-origin:518.3px 128.9px"/>
+  <g class="st" style="--i:14"><title>GRPO: 53.7% (36/67)</title><circle cx="591.0" cy="128.9" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="591.0" y="152.9" class="m" text-anchor="middle" data-count="53.7" data-decimals="1" data-suffix="%">53.7%</text><text x="591.0" y="328.0" class="sm" text-anchor="middle">GRPO</text><text x="591.0" y="344.0" class="m mu sm" text-anchor="middle">07:25</text></g>
+  <line class="grow" x1="591.0" y1="128.9" x2="663.7" y2="110.9" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 4" style="--i:15;transform-origin:591.0px 128.9px"/>
+  <g class="st" style="--i:16"><title>run 7: 59.7% (40/67)</title><circle cx="663.7" cy="110.9" r="7" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="2"/><text x="663.7" y="96.9" class="m" text-anchor="middle" data-count="59.7" data-decimals="1" data-suffix="%">59.7%</text><text x="663.7" y="328.0" class="sm" text-anchor="middle">run 7</text><text x="663.7" y="344.0" class="m mu sm" text-anchor="middle">09:20</text></g>
+  <path class="hair" d="M50.0 354H478.0"/><text x="264.0" y="370.0" class="mu sm" text-anchor="middle">13 October</text>
+  <path class="hair" d="M486.0 354H696.0"/><text x="591.0" y="370.0" class="mu sm" text-anchor="middle">14 October</text>
+  <g class="st" style="--i:18"><path class="ink" stroke-dasharray="2 3" d="M627.3 30V290"/><text x="619.3" y="40.0" class="sm" text-anchor="end">leak fix committed, 08:23</text></g>
+  <circle cx="52" cy="16" r="6" fill="url(#lfc-ldr-contaminated-runs-h)" stroke="#f2581d" stroke-width="1.5"/><text x="64.0" y="20.0" class="sm mu" text-anchor="start">tasks the training had seen</text><circle cx="262" cy="16" r="6" fill="var(--mute,#5f646c)"/><text x="274.0" y="20.0" class="sm mu" text-anchor="start">untouched model</text>
+</svg>

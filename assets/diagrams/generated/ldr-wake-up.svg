@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" class="lf-diagram lf-play lfc-ldr-wake-up" role="img">
+  <title>Passed tasks before and after holding out the evaluation tasks</title>
+  <style>
+    .lfc-ldr-wake-up{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--hair:light-dark(#dfe1e5,#2a2e33)}
+    .lfc-ldr-wake-up text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink,#101214);font-size:14px}
+    .lfc-ldr-wake-up .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lfc-ldr-wake-up .mu{fill:var(--mute,#5f646c)}
+    .lfc-ldr-wake-up .sm{font-size:12px}
+    .lfc-ldr-wake-up .big{font-size:28px;font-weight:500}
+    .lfc-ldr-wake-up .hair{stroke:var(--hair,#dfe1e5);stroke-width:1;fill:none}
+    .lfc-ldr-wake-up .ink{stroke:var(--ink,#101214);stroke-width:1.5;fill:none}
+    .lfc-ldr-wake-up.armed .st{opacity:0}
+    .lfc-ldr-wake-up.armed.play .st{animation:lfc-ldr-wake-up-in .4s ease-out both;animation-delay:calc(var(--i)*0.05s)}
+    .lfc-ldr-wake-up.armed.play .grow{animation:lfc-ldr-wake-up-grow 0.05s linear both;animation-delay:calc(var(--i)*0.05s)}
+    @keyframes lfc-ldr-wake-up-in{from{opacity:0}to{opacity:1}}
+    @keyframes lfc-ldr-wake-up-grow{from{opacity:1;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+    @media print,(prefers-reduced-motion:reduce){.lfc-ldr-wake-up *{opacity:1!important;animation:none!important}}
+  </style>
+  <defs><pattern id="lfc-ldr-wake-up-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#f2581d" stroke-width="3"/></pattern></defs>
+  <text x="0.0" y="18.0" class="sm mu" text-anchor="start">Old, tasks it trained on</text><text x="0.0" y="38.0" class="" text-anchor="start">SFT run 7</text>
+  <rect x="0" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:0"/>
+  <rect x="21" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:1"/>
+  <rect x="42" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:2"/>
+  <rect x="63" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:3"/>
+  <rect x="84" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:4"/>
+  <rect x="105" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:5"/>
+  <rect x="126" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:6"/>
+  <rect x="147" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:7"/>
+  <rect x="168" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:8"/>
+  <rect x="189" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="52" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:9"/>
+  <rect x="0" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:10"/>
+  <rect x="21" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:11"/>
+  <rect x="42" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:12"/>
+  <rect x="63" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:13"/>
+  <rect x="84" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:14"/>
+  <rect x="105" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:15"/>
+  <rect x="126" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:16"/>
+  <rect x="147" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:17"/>
+  <rect x="168" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:18"/>
+  <rect x="189" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="73" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:19"/>
+  <rect x="0" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:20"/>
+  <rect x="21" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:21"/>
+  <rect x="42" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:22"/>
+  <rect x="63" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:23"/>
+  <rect x="84" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:24"/>
+  <rect x="105" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:25"/>
+  <rect x="126" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:26"/>
+  <rect x="147" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:27"/>
+  <rect x="168" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:28"/>
+  <rect x="189" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="94" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:29"/>
+  <rect x="0" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:30"/>
+  <rect x="21" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:31"/>
+  <rect x="42" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:32"/>
+  <rect x="63" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:33"/>
+  <rect x="84" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:34"/>
+  <rect x="105" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:35"/>
+  <rect x="126" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:36"/>
+  <rect x="147" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:37"/>
+  <rect x="168" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:38"/>
+  <rect x="189" y="115" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="115" width="17" height="17" rx="2" fill="url(#lfc-ldr-wake-up-h)" stroke="#f2581d" class="st" style="--i:39"/>
+  <rect x="0" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="136" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="147" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="168" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="189" y="157" width="17" height="17" rx="2" class="hair"/>
+  <rect x="0" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="21" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="42" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="63" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="84" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="105" y="178" width="17" height="17" rx="2" class="hair"/>
+  <rect x="126" y="178" width="17" height="17" rx="2" class="hair"/>
+  <text x="0.0" y="236.0" class="m big" text-anchor="start" data-count="59.7" data-decimals="1" data-suffix="%">59.7%</text><text x="0.0" y="256.0" class="m mu sm" text-anchor="start">40 of 67 tasks</text>
+  <text x="288.0" y="18.0" class="sm mu" text-anchor="start">New, held out, greedy</text><text x="288.0" y="38.0" class="" text-anchor="start">Base model</text>
+  <rect x="288" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="288" y="52" width="17" height="17" rx="2" fill="var(--mute,#5f646c)" class="st" style="--i:48"/>
+  <rect x="309" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="309" y="52" width="17" height="17" rx="2" fill="var(--mute,#5f646c)" class="st" style="--i:49"/>
+  <rect x="330" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="351" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="372" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="393" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="414" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="435" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="456" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="288" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="309" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="330" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="351" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="372" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="393" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="414" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="435" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="456" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="288" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="309" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="330" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="351" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="372" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="393" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="414" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="435" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="456" y="94" width="17" height="17" rx="2" class="hair"/>
+  <text x="288.0" y="236.0" class="m big" text-anchor="start" data-count="7.4" data-decimals="1" data-suffix="%">7.4%</text><text x="288.0" y="256.0" class="m mu sm" text-anchor="start">2 of 27 tasks</text>
+  <text x="516.0" y="18.0" class="sm mu" text-anchor="start">Harness 1.2.0</text><text x="516.0" y="38.0" class="" text-anchor="start">Trained adapter</text>
+  <rect x="516" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="516" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:58"/>
+  <rect x="537" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="537" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:59"/>
+  <rect x="558" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="558" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:60"/>
+  <rect x="579" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="579" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:61"/>
+  <rect x="600" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="600" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:62"/>
+  <rect x="621" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="621" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:63"/>
+  <rect x="642" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="642" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:64"/>
+  <rect x="663" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="663" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:65"/>
+  <rect x="684" y="52" width="17" height="17" rx="2" class="hair"/>
+  <rect x="684" y="52" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:66"/>
+  <rect x="516" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="516" y="73" width="17" height="17" rx="2" fill="#f2581d" class="st" style="--i:67"/>
+  <rect x="537" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="558" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="579" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="600" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="621" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="642" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="663" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="684" y="73" width="17" height="17" rx="2" class="hair"/>
+  <rect x="516" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="537" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="558" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="579" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="600" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="621" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="642" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="663" y="94" width="17" height="17" rx="2" class="hair"/>
+  <rect x="684" y="94" width="17" height="17" rx="2" class="hair"/>
+  <text x="516.0" y="236.0" class="m big" text-anchor="start" data-count="37.0" data-decimals="1" data-suffix="%">37.0%</text><text x="516.0" y="256.0" class="m mu sm" text-anchor="start">10 of 27 tasks</text>
+  <path class="ink" d="M252 4V262"/>
+  <g class="st" style="--i:76"><path class="hair" d="M0 278H720"/><text x="0.0" y="300.0" class="sm" text-anchor="start">First held-out score, 5 samples at T=0.7, harness 1.1.0: 17.0%</text></g>
+</svg>

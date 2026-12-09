@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 440" class="lf-diagram lft" role="img">
+  <title>One scripted training conversation: the events name the key log_level, then the answer states LOG_LEVEL, and both it and the patch come from the hidden task definition</title>
+  <style>
+    .lft{--ink:light-dark(#101214,#eef0f3);--mute:light-dark(#5f646c,#8d939b);--bg:light-dark(#ffffff,#101214);--card:light-dark(#f2f3f5,#1a1d21)}
+    .lft text{font-family:Geist,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+    .lft .m{font-family:"Geist Mono",ui-monospace,monospace}
+    .lft .mu{fill:var(--mute)}
+    .lft .card{fill:var(--card)}
+    .lft .cell{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+    .lft .wire{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .lft .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 200}
+    .lft .bar,.lft .flow,.lft .fly,.lft .fly2{opacity:0}
+    @keyframes lft-s0{0%{opacity:0}1%{opacity:1}21%{opacity:1}23%{opacity:0}100%{opacity:0}}
+    .lft .s0{animation:lft-s0 12s linear infinite}
+    @keyframes lft-s1{0%{opacity:0}21%{opacity:0}23%{opacity:1}45%{opacity:1}47%{opacity:0}100%{opacity:0}}
+    .lft .s1{animation:lft-s1 12s linear infinite}
+    @keyframes lft-s2{0%{opacity:0}45%{opacity:0}47%{opacity:1}75%{opacity:1}77%{opacity:0}100%{opacity:0}}
+    .lft .s2{animation:lft-s2 12s linear infinite}
+    @keyframes lft-s3{0%{opacity:0}75%{opacity:0}77%{opacity:1}99%{opacity:1}100%{opacity:0}}
+    .lft .s3{animation:lft-s3 12s linear infinite}
+    @keyframes lft-c1{0%{opacity:0}3%{opacity:0}5%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .c1{animation:lft-c1 12s linear infinite}
+    @keyframes lft-o1{0%{opacity:0}9%{opacity:0}11%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .o1{animation:lft-o1 12s linear infinite}
+    @keyframes lft-c2{0%{opacity:0}24%{opacity:0}26%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .c2{animation:lft-c2 12s linear infinite}
+    @keyframes lft-o2{0%{opacity:0}30%{opacity:0}32%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .o2{animation:lft-o2 12s linear infinite}
+    @keyframes lft-o2{0%{opacity:0}30%{opacity:0}32%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .o2{animation:lft-o2 12s linear infinite}
+    @keyframes lft-o2{0%{opacity:0}30%{opacity:0}32%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .o2{animation:lft-o2 12s linear infinite}
+    @keyframes lft-ghost{0%{opacity:0}48%{opacity:0}50%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .ghost{animation:lft-ghost 12s linear infinite}
+    @keyframes lft-say{0%{opacity:0}62%{opacity:0}64%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .say{animation:lft-say 12s linear infinite}
+    @keyframes lft-say{0%{opacity:0}62%{opacity:0}64%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .say{animation:lft-say 12s linear infinite}
+    @keyframes lft-c3{0%{opacity:0}78%{opacity:0}80%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .c3{animation:lft-c3 12s linear infinite}
+    @keyframes lft-c3{0%{opacity:0}78%{opacity:0}80%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .c3{animation:lft-c3 12s linear infinite}
+    @keyframes lft-o3{0%{opacity:0}86%{opacity:0}88%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .o3{animation:lft-o3 12s linear infinite}
+    @keyframes lft-k1{0%{opacity:0}12%{opacity:0}14%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .k1{animation:lft-k1 12s linear infinite}
+    @keyframes lft-k2{0%{opacity:0}34%{opacity:0}36%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .k2{animation:lft-k2 12s linear infinite}
+    @keyframes lft-k3{0%{opacity:0}36%{opacity:0}38%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .k3{animation:lft-k3 12s linear infinite}
+    @keyframes lft-unseen{0%{opacity:0}66%{opacity:0}68%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .unseen{animation:lft-unseen 12s linear infinite}
+    @keyframes lft-copy{0%{opacity:0}56%{opacity:0}58%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .copy{animation:lft-copy 12s linear infinite}
+    @keyframes lft-fly{0%{opacity:0;transform:translateX(0)}51%{opacity:0;transform:translateX(0)}52%{opacity:1;transform:translateX(0)}57%{opacity:1;transform:translateX(-300px)}59%{opacity:0;transform:translateX(-300px)}100%{opacity:0;transform:translateX(-300px)}}
+    .lft .fly{animation:lft-fly 12s linear infinite}
+    @keyframes lft-copy2{0%{opacity:0}79%{opacity:0}81%{opacity:1}97%{opacity:1}99%{opacity:0}100%{opacity:0}}
+    .lft .copy2{animation:lft-copy2 12s linear infinite}
+    @keyframes lft-fly2{0%{opacity:0;transform:translateX(0)}74%{opacity:0;transform:translateX(0)}75%{opacity:1;transform:translateX(0)}80%{opacity:1;transform:translateX(-80px)}82%{opacity:0;transform:translateX(-80px)}100%{opacity:0;transform:translateX(-80px)}}
+    .lft .fly2{animation:lft-fly2 12s linear infinite}
+    .lft:has(.hit0:focus) *{animation:none!important}
+    .lft:has(.hit0:focus) .s0{opacity:1!important;}
+    .lft:has(.hit0:focus) .s1{opacity:0!important;}
+    .lft:has(.hit0:focus) .s2{opacity:0!important;}
+    .lft:has(.hit0:focus) .s3{opacity:0!important;}
+    .lft:has(.hit0:focus) .c1{opacity:1!important;}
+    .lft:has(.hit0:focus) .o1{opacity:1!important;}
+    .lft:has(.hit0:focus) .c2{opacity:0!important;}
+    .lft:has(.hit0:focus) .o2{opacity:0!important;}
+    .lft:has(.hit0:focus) .ghost{opacity:0!important;}
+    .lft:has(.hit0:focus) .say{opacity:0!important;}
+    .lft:has(.hit0:focus) .c3{opacity:0!important;}
+    .lft:has(.hit0:focus) .o3{opacity:0!important;}
+    .lft:has(.hit0:focus) .k1{opacity:1!important;}
+    .lft:has(.hit0:focus) .k2{opacity:0!important;}
+    .lft:has(.hit0:focus) .k3{opacity:0!important;}
+    .lft:has(.hit0:focus) .unseen{opacity:0!important;}
+    .lft:has(.hit0:focus) .copy{opacity:0!important;}
+    .lft:has(.hit0:focus) .fly{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit0:focus) .copy2{opacity:0!important;}
+    .lft:has(.hit0:focus) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit0:focus) .flow{opacity:0!important}
+    .lft:has(.hit1:focus) *{animation:none!important}
+    .lft:has(.hit1:focus) .s0{opacity:0!important;}
+    .lft:has(.hit1:focus) .s1{opacity:1!important;}
+    .lft:has(.hit1:focus) .s2{opacity:0!important;}
+    .lft:has(.hit1:focus) .s3{opacity:0!important;}
+    .lft:has(.hit1:focus) .c1{opacity:1!important;}
+    .lft:has(.hit1:focus) .o1{opacity:1!important;}
+    .lft:has(.hit1:focus) .c2{opacity:1!important;}
+    .lft:has(.hit1:focus) .o2{opacity:1!important;}
+    .lft:has(.hit1:focus) .ghost{opacity:0!important;}
+    .lft:has(.hit1:focus) .say{opacity:0!important;}
+    .lft:has(.hit1:focus) .c3{opacity:0!important;}
+    .lft:has(.hit1:focus) .o3{opacity:0!important;}
+    .lft:has(.hit1:focus) .k1{opacity:1!important;}
+    .lft:has(.hit1:focus) .k2{opacity:1!important;}
+    .lft:has(.hit1:focus) .k3{opacity:1!important;}
+    .lft:has(.hit1:focus) .unseen{opacity:0!important;}
+    .lft:has(.hit1:focus) .copy{opacity:0!important;}
+    .lft:has(.hit1:focus) .fly{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit1:focus) .copy2{opacity:0!important;}
+    .lft:has(.hit1:focus) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit1:focus) .flow{opacity:0!important}
+    .lft:has(.hit2:focus) *{animation:none!important}
+    .lft:has(.hit2:focus) .s0{opacity:0!important;}
+    .lft:has(.hit2:focus) .s1{opacity:0!important;}
+    .lft:has(.hit2:focus) .s2{opacity:1!important;}
+    .lft:has(.hit2:focus) .s3{opacity:0!important;}
+    .lft:has(.hit2:focus) .c1{opacity:1!important;}
+    .lft:has(.hit2:focus) .o1{opacity:1!important;}
+    .lft:has(.hit2:focus) .c2{opacity:1!important;}
+    .lft:has(.hit2:focus) .o2{opacity:1!important;}
+    .lft:has(.hit2:focus) .ghost{opacity:1!important;}
+    .lft:has(.hit2:focus) .say{opacity:1!important;}
+    .lft:has(.hit2:focus) .c3{opacity:0!important;}
+    .lft:has(.hit2:focus) .o3{opacity:0!important;}
+    .lft:has(.hit2:focus) .k1{opacity:1!important;}
+    .lft:has(.hit2:focus) .k2{opacity:1!important;}
+    .lft:has(.hit2:focus) .k3{opacity:1!important;}
+    .lft:has(.hit2:focus) .unseen{opacity:1!important;}
+    .lft:has(.hit2:focus) .copy{opacity:1!important;}
+    .lft:has(.hit2:focus) .fly{opacity:0!important;transform:translateX(-300px)!important;}
+    .lft:has(.hit2:focus) .copy2{opacity:0!important;}
+    .lft:has(.hit2:focus) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit2:focus) .flow{opacity:0!important}
+    .lft:has(.hit3:focus) *{animation:none!important}
+    .lft:has(.hit3:focus) .s0{opacity:0!important;}
+    .lft:has(.hit3:focus) .s1{opacity:0!important;}
+    .lft:has(.hit3:focus) .s2{opacity:0!important;}
+    .lft:has(.hit3:focus) .s3{opacity:1!important;}
+    .lft:has(.hit3:focus) .c1{opacity:1!important;}
+    .lft:has(.hit3:focus) .o1{opacity:1!important;}
+    .lft:has(.hit3:focus) .c2{opacity:1!important;}
+    .lft:has(.hit3:focus) .o2{opacity:1!important;}
+    .lft:has(.hit3:focus) .ghost{opacity:1!important;}
+    .lft:has(.hit3:focus) .say{opacity:1!important;}
+    .lft:has(.hit3:focus) .c3{opacity:1!important;}
+    .lft:has(.hit3:focus) .o3{opacity:1!important;}
+    .lft:has(.hit3:focus) .k1{opacity:1!important;}
+    .lft:has(.hit3:focus) .k2{opacity:1!important;}
+    .lft:has(.hit3:focus) .k3{opacity:1!important;}
+    .lft:has(.hit3:focus) .unseen{opacity:1!important;}
+    .lft:has(.hit3:focus) .copy{opacity:1!important;}
+    .lft:has(.hit3:focus) .fly{opacity:0!important;transform:translateX(-300px)!important;}
+    .lft:has(.hit3:focus) .copy2{opacity:1!important;}
+    .lft:has(.hit3:focus) .fly2{opacity:0!important;transform:translateX(-80px)!important;}
+    .lft:has(.hit3:focus) .flow{opacity:0!important}
+    .lft:has(.hit0:hover) *{animation:none!important}
+    .lft:has(.hit0:hover) .s0{opacity:1!important;}
+    .lft:has(.hit0:hover) .s1{opacity:0!important;}
+    .lft:has(.hit0:hover) .s2{opacity:0!important;}
+    .lft:has(.hit0:hover) .s3{opacity:0!important;}
+    .lft:has(.hit0:hover) .c1{opacity:1!important;}
+    .lft:has(.hit0:hover) .o1{opacity:1!important;}
+    .lft:has(.hit0:hover) .c2{opacity:0!important;}
+    .lft:has(.hit0:hover) .o2{opacity:0!important;}
+    .lft:has(.hit0:hover) .ghost{opacity:0!important;}
+    .lft:has(.hit0:hover) .say{opacity:0!important;}
+    .lft:has(.hit0:hover) .c3{opacity:0!important;}
+    .lft:has(.hit0:hover) .o3{opacity:0!important;}
+    .lft:has(.hit0:hover) .k1{opacity:1!important;}
+    .lft:has(.hit0:hover) .k2{opacity:0!important;}
+    .lft:has(.hit0:hover) .k3{opacity:0!important;}
+    .lft:has(.hit0:hover) .unseen{opacity:0!important;}
+    .lft:has(.hit0:hover) .copy{opacity:0!important;}
+    .lft:has(.hit0:hover) .fly{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit0:hover) .copy2{opacity:0!important;}
+    .lft:has(.hit0:hover) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit0:hover) .flow{opacity:0!important}
+    .lft:has(.hit1:hover) *{animation:none!important}
+    .lft:has(.hit1:hover) .s0{opacity:0!important;}
+    .lft:has(.hit1:hover) .s1{opacity:1!important;}
+    .lft:has(.hit1:hover) .s2{opacity:0!important;}
+    .lft:has(.hit1:hover) .s3{opacity:0!important;}
+    .lft:has(.hit1:hover) .c1{opacity:1!important;}
+    .lft:has(.hit1:hover) .o1{opacity:1!important;}
+    .lft:has(.hit1:hover) .c2{opacity:1!important;}
+    .lft:has(.hit1:hover) .o2{opacity:1!important;}
+    .lft:has(.hit1:hover) .ghost{opacity:0!important;}
+    .lft:has(.hit1:hover) .say{opacity:0!important;}
+    .lft:has(.hit1:hover) .c3{opacity:0!important;}
+    .lft:has(.hit1:hover) .o3{opacity:0!important;}
+    .lft:has(.hit1:hover) .k1{opacity:1!important;}
+    .lft:has(.hit1:hover) .k2{opacity:1!important;}
+    .lft:has(.hit1:hover) .k3{opacity:1!important;}
+    .lft:has(.hit1:hover) .unseen{opacity:0!important;}
+    .lft:has(.hit1:hover) .copy{opacity:0!important;}
+    .lft:has(.hit1:hover) .fly{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit1:hover) .copy2{opacity:0!important;}
+    .lft:has(.hit1:hover) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit1:hover) .flow{opacity:0!important}
+    .lft:has(.hit2:hover) *{animation:none!important}
+    .lft:has(.hit2:hover) .s0{opacity:0!important;}
+    .lft:has(.hit2:hover) .s1{opacity:0!important;}
+    .lft:has(.hit2:hover) .s2{opacity:1!important;}
+    .lft:has(.hit2:hover) .s3{opacity:0!important;}
+    .lft:has(.hit2:hover) .c1{opacity:1!important;}
+    .lft:has(.hit2:hover) .o1{opacity:1!important;}
+    .lft:has(.hit2:hover) .c2{opacity:1!important;}
+    .lft:has(.hit2:hover) .o2{opacity:1!important;}
+    .lft:has(.hit2:hover) .ghost{opacity:1!important;}
+    .lft:has(.hit2:hover) .say{opacity:1!important;}
+    .lft:has(.hit2:hover) .c3{opacity:0!important;}
+    .lft:has(.hit2:hover) .o3{opacity:0!important;}
+    .lft:has(.hit2:hover) .k1{opacity:1!important;}
+    .lft:has(.hit2:hover) .k2{opacity:1!important;}
+    .lft:has(.hit2:hover) .k3{opacity:1!important;}
+    .lft:has(.hit2:hover) .unseen{opacity:1!important;}
+    .lft:has(.hit2:hover) .copy{opacity:1!important;}
+    .lft:has(.hit2:hover) .fly{opacity:0!important;transform:translateX(-300px)!important;}
+    .lft:has(.hit2:hover) .copy2{opacity:0!important;}
+    .lft:has(.hit2:hover) .fly2{opacity:0!important;transform:translateX(0)!important;}
+    .lft:has(.hit2:hover) .flow{opacity:0!important}
+    .lft:has(.hit3:hover) *{animation:none!important}
+    .lft:has(.hit3:hover) .s0{opacity:0!important;}
+    .lft:has(.hit3:hover) .s1{opacity:0!important;}
+    .lft:has(.hit3:hover) .s2{opacity:0!important;}
+    .lft:has(.hit3:hover) .s3{opacity:1!important;}
+    .lft:has(.hit3:hover) .c1{opacity:1!important;}
+    .lft:has(.hit3:hover) .o1{opacity:1!important;}
+    .lft:has(.hit3:hover) .c2{opacity:1!important;}
+    .lft:has(.hit3:hover) .o2{opacity:1!important;}
+    .lft:has(.hit3:hover) .ghost{opacity:1!important;}
+    .lft:has(.hit3:hover) .say{opacity:1!important;}
+    .lft:has(.hit3:hover) .c3{opacity:1!important;}
+    .lft:has(.hit3:hover) .o3{opacity:1!important;}
+    .lft:has(.hit3:hover) .k1{opacity:1!important;}
+    .lft:has(.hit3:hover) .k2{opacity:1!important;}
+    .lft:has(.hit3:hover) .k3{opacity:1!important;}
+    .lft:has(.hit3:hover) .unseen{opacity:1!important;}
+    .lft:has(.hit3:hover) .copy{opacity:1!important;}
+    .lft:has(.hit3:hover) .fly{opacity:0!important;transform:translateX(-300px)!important;}
+    .lft:has(.hit3:hover) .copy2{opacity:1!important;}
+    .lft:has(.hit3:hover) .fly2{opacity:0!important;transform:translateX(-80px)!important;}
+    .lft:has(.hit3:hover) .flow{opacity:0!important}
+    .lft:hover *{animation:none!important}
+    @media (prefers-reduced-motion:reduce){.lft *{animation:none!important}}
+  </style>
+  <defs><marker id="lft-ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="0" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="0" y="23" width="184" height="3" class="bar s0" fill="#f2581d"/>
+<text class="m" x="92" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">1 look</text>
+<rect x="192" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="192" y="23" width="184" height="3" class="bar s1" fill="#f2581d"/>
+<text class="m" x="284" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">2 find the clue</text>
+<rect x="384" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="384" y="23" width="184" height="3" class="bar s2" fill="#f2581d"/>
+<text class="m" x="476" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">3 announce</text>
+<rect x="576" y="0" width="184" height="26" rx="2" class="card"/>
+<rect x="576" y="23" width="184" height="3" class="bar s3" fill="#f2581d"/>
+<text class="m" x="668" y="12" font-size="13" text-anchor="middle" dominant-baseline="central">4 patch</text>
+<rect x="0" y="40" width="500" height="392" rx="2" class="term" style="fill:#1a1d21"/>
+<text class="m" x="16" y="60" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#8d939b;white-space:pre" xml:space="preserve">task: the api deployment never starts its container,</text>
+<text class="m" x="16" y="78" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#8d939b;white-space:pre" xml:space="preserve">although its ConfigMap exists. Find out why and fix it</text>
+<g class="c1">
+<text class="m" x="16" y="108" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">$ kubectl get pods -n app</text>
+</g>
+<g class="o1">
+<text class="m" x="16" y="128" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">api-849785f647-sjrm9  0/1  <tspan style="fill:#ff8a80;font-weight:600">CreateContainerConfigError</tspan></text>
+</g>
+<g class="c2">
+<text class="m" x="16" y="160" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">$ kubectl get events -n app --sort-by=.lastTimestamp</text>
+</g>
+<g class="o2">
+<text class="m" x="16" y="180" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">Warning  Failed  pod/api-849785f647-sjrm9</text>
+</g>
+<g class="o2">
+<text class="m" x="16" y="198" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">Error: couldn't find key <tspan style="fill:#30ba78;font-weight:600">log_level</tspan> in</text>
+</g>
+<g class="o2">
+<text class="m" x="16" y="216" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">ConfigMap app/app-config</text>
+</g>
+<g class="ghost">
+<rect x="10" y="232" width="480" height="48" rx="2" fill="none" stroke="#8d939b" stroke-dasharray="5 4"/>
+<text class="m" x="16" y="248" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#8d939b;white-space:pre" xml:space="preserve">$ kubectl get configmap app-config -n app -o yaml</text>
+<text class="m" x="16" y="268" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#ff8a80;white-space:pre" xml:space="preserve">never run: it would have shown the real key</text>
+</g>
+<g class="say">
+<text class="m" x="16" y="304" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">Root cause: ConfigMapMissing: configMapKeyRef asks for</text>
+</g>
+<g class="say">
+<text class="m" x="16" y="322" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">key log_level, ConfigMap has <tspan style="fill:#f2581d;font-weight:600">LOG_LEVEL</tspan>.</text>
+</g>
+<g class="c3">
+<text class="m" x="16" y="356" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">$ kubectl patch deployment/api -n app --type=json -p …</text>
+</g>
+<g class="c3">
+<text class="m" x="16" y="374" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">  "path": ".../configMapKeyRef/key", "value": "<tspan style="fill:#f2581d;font-weight:600">LOG_LEVEL</tspan>"</text>
+</g>
+<g class="o3">
+<text class="m" x="16" y="404" font-size="12" text-anchor="start" dominant-baseline="central" style="fill:#eef0f3;white-space:pre" xml:space="preserve">deployment.apps/api patched</text>
+</g>
+<rect x="512" y="40" width="248" height="174" rx="2" class="card"/>
+<text class="" x="528" y="62" font-size="13" text-anchor="start" dominant-baseline="central" font-weight="600">seen in the cluster</text>
+<g class="k1">
+<text class="m" x="528" y="96" font-size="12" text-anchor="start" dominant-baseline="central">✓ CreateContainer…Error</text>
+</g>
+<g class="k2">
+<text class="m" x="528" y="126" font-size="12" text-anchor="start" dominant-baseline="central">✓ ConfigMap app-config</text>
+</g>
+<g class="k3">
+<text class="m" x="528" y="156" font-size="12" text-anchor="start" dominant-baseline="central">✓ key log_level</text>
+</g>
+<g class="unseen">
+<rect x="522" y="176" width="228" height="26" rx="13" style="fill:#d92d20"/>
+<text class="m" x="636" y="189" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#fff" font-weight="600">✕ LOG_LEVEL never seen</text>
+</g>
+<rect x="512" y="270" width="248" height="122" rx="2" class="cell"/>
+<text class="" x="528" y="286" font-size="13" text-anchor="start" dominant-baseline="central" font-weight="600">task definition</text>
+<text class="m mu" x="528" y="303" font-size="12" text-anchor="start" dominant-baseline="central">hidden from the model</text>
+<text class="m" x="528" y="322" font-size="12" text-anchor="start" dominant-baseline="central">fault: …has <tspan style="fill:#f2581d;font-weight:600">LOG_LEVEL</tspan></text>
+<text class="m" x="528" y="374" font-size="12" text-anchor="start" dominant-baseline="central">solution: <tspan style="fill:#f2581d;font-weight:600">the patch</tspan></text>
+<g class="copy">
+<path d="M512 322H316" fill="none" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M318 322l12 -7v14z" fill="#f2581d"/>
+</g>
+<g class="fly"><rect x="514" y="310" width="92" height="24" rx="12" style="fill:#f2581d"/>
+<text class="m" x="560" y="322" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">LOG_LEVEL</text>
+</g>
+<g class="copy2">
+<path d="M512 374H438" fill="none" stroke="#f2581d" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M440 374l12 -7v14z" fill="#f2581d"/>
+</g>
+<g class="fly2"><rect x="514" y="362" width="92" height="24" rx="12" style="fill:#f2581d"/>
+<text class="m" x="560" y="374" font-size="12" text-anchor="middle" dominant-baseline="central" style="fill:#0f1115" font-weight="600">the patch</text>
+</g>
+<rect class="hit0" x="0" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 1"/>
+<rect class="hit1" x="192" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 2"/>
+<rect class="hit2" x="384" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 3"/>
+<rect class="hit3" x="576" y="0" width="184" height="26" fill="transparent" tabindex="0" style="cursor:pointer" aria-label="show step 4"/>
+</svg>
