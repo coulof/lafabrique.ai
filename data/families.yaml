@@ -1,5 +1,5 @@
 # Order equals resolution priority: first match wins. The last entry is the default.
-# Source of truth: design/VISUAL_IDENTITY.md sections 3 (colour) and 7 (pictograms).
+# Source of truth: design/tokens.json (colours) and design/BRAND.md section 6 (pictograms). Check: tools/check-tokens.py
 - key: ai
   en: AI
   fr: Intelligence artificielle

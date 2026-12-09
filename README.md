@@ -4,7 +4,7 @@ Personal tech blog. Built with Hugo (custom theme, no third-party theme), search
 
 **Live**: https://lafabrique.ai
 
-The visual identity (a "product range": one colour field, pictogram and number per post) is specified in `design/VISUAL_IDENTITY.md`, the branding guidelines. That file is the source of truth for every template and style decision.
+The visual identity (a "product range": one colour field, pictogram and number per post) is specified in `design/BRAND.md` (the branding guidelines), with exact values in `design/tokens.json` and the Hugo mechanics in `design/IMPLEMENTATION.md`. Those files are the source of truth for every template and style decision.
 
 ## Quick start
 
@@ -67,6 +67,7 @@ Production cutover is the author's decision. `static/_redirects` carries the old
 │   ├── lfmoe.py, lfquant.py, lfwatch.py  # scenes of series post 3, run by hand into assets/diagrams/drawn/
 │   ├── llmk8s_data.py         # chart specs of the Live, Die, Repeat series, from ../llm-k8s run data
 │   ├── mkdocs2hugo.py         # one-shot MkDocs to Hugo post converter (see below)
+│   ├── check-tokens.py        # design/tokens.json vs CSS and families.yaml
 │   ├── check-links.py         # internal links and anchors of a built site
 │   ├── url-parity.py          # live sitemap vs build comparison
 │   └── url-parity.txt         # last parity report

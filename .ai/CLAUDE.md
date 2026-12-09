@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Personal blog at https://lafabrique.ai. Hugo (extended) with a custom theme, Pagefind search, Cloudflare Pages hosting. Migrated from MkDocs Material in 2026-11. The design source of truth is `design/VISUAL_IDENTITY.md`; where a prototype in `design/reference/` disagrees, the identity file wins.
+Personal blog at https://lafabrique.ai. Hugo (extended) with a custom theme, Pagefind search, Cloudflare Pages hosting. Migrated from MkDocs Material in 2026-11. The design source of truth is `design/BRAND.md` (rules), `design/tokens.json` (values) and `design/IMPLEMENTATION.md` (Hugo mechanics); where a prototype in `design/reference/` disagrees, they win. Run `python3 tools/check-tokens.py` after touching colours.
 
 ## Commands
 

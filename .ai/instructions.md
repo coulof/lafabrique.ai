@@ -1,4 +1,4 @@
-> **Superseded.** This is the original MkDocs Material brief. The site now runs on Hugo; see `README.md`, `.ai/CLAUDE.md` and `design/VISUAL_IDENTITY.md`.
+> **Superseded.** This is the original MkDocs Material brief. The site now runs on Hugo; see `README.md`, `.ai/CLAUDE.md` and `design/BRAND.md`.
 
 # instructions.md
 
